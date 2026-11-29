@@ -20,7 +20,12 @@ async function getJson(path) {
     (response.status === 502 && /exceeded D1's free tier daily row (read|write) limit/i.test(data.detail || ""));
   if (quotaError) {
     const quotaDescription = [data.message, data.detail].filter(Boolean).join(" ");
-    assert.match(quotaDescription, /D1's free tier daily row (read|write) limit/i);
+    assert.ok(
+      ["D1_DAILY_READ_LIMIT", "D1_DAILY_WRITE_LIMIT"].includes(data.code) ||
+      /exceeded D1's free tier daily row (read|write) limit/i.test(data.detail || ""),
+      "The service must identify the actual D1 daily quota condition"
+    );
+    assert.match(quotaDescription, /saved job listings are safe|exceeded D1's free tier daily row/i);
     return { ...data, quotaExceeded: true };
   }
   assert.equal(response.status, 200, path + " returned HTTP " + response.status + ": " + body.slice(0, 500));
