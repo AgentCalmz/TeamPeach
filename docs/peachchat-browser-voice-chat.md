@@ -1,6 +1,6 @@
 # PeachChat browser voice chat
 
-Voice Chat is a hands-free, turn-based mode inside the existing PeachChat widget.
+Voice Chat is a hands-free, turn-based mode inside the existing PeachChat widget. It has its own clearly labelled **Start Auto Voice Chat** button, separate from the microphone dictation button.
 
 1. The visitor starts Voice Chat and grants microphone permission.
 2. The browser speech-recognition service displays interim transcription while the visitor speaks.
