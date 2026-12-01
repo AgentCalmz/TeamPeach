@@ -61,4 +61,15 @@
  const adminForm=$("#admin-email-form");
  if(adminForm){(async()=>{try{const r=await fetch("/api/admin/email/stats",{credentials:"same-origin"}),d=await r.json().catch(()=>({}));if(r.status===401){location.href="/login/";return;}if(r.status===403){say($("#admin-page-feedback"),"This account is not on the administrator allowlist.","error");return;}if(!r.ok)throw new Error(d.message||"Admin data is unavailable.");$("#stat-opted-in").textContent=d.optedInRecipients;$("#stat-sent-today").textContent=d.sentToday;$("#stat-limit").textContent=d.dailySoftLimit;$("#admin-panel").hidden=false;await refreshAdmin();}catch(err){say($("#admin-feedback"),err.message,"error");}})();adminForm.elements.mode.addEventListener("change",()=>{const one=adminForm.elements.mode.value==="single";$("#single-recipient-fields").hidden=!one;$("#broadcast-confirm-wrap").hidden=one;});adminForm.addEventListener("submit",async e=>{e.preventDefault();const mode=adminForm.elements.mode.value;if(mode==="broadcast"&&!adminForm.elements.confirmBroadcast.checked){say($("#admin-feedback"),"Confirm this is appropriate for users who opted in.","error");return;}const b=adminForm.querySelector('button[type="submit"]');b.disabled=true;try{const d=await api("/api/admin/email","POST",{mode,email:adminForm.elements.email.value.trim().toLowerCase(),name:adminForm.elements.recipientName.value.trim(),subject:adminForm.elements.subject.value.trim(),bodyText:adminForm.elements.bodyText.value.trim(),confirmBroadcast:!!adminForm.elements.confirmBroadcast.checked});say($("#admin-feedback"),d.message+" Job ID: "+d.jobId,"success");adminForm.reset();$("#single-recipient-fields").hidden=false;$("#broadcast-confirm-wrap").hidden=true;await refreshAdmin();}catch(err){say($("#admin-feedback"),err.message,"error");}finally{b.disabled=false;}});$("#refresh-admin")?.addEventListener("click",refreshAdmin);}
  const unsub=$("#unsubscribe-form");if(unsub){const p=new URLSearchParams(location.search);unsub.elements.email.value=p.get("email")||"";unsub.elements.sig.value=p.get("sig")||"";unsub.addEventListener("submit",async e=>{e.preventDefault();const b=unsub.querySelector('button[type="submit"]');b.disabled=true;try{const r=await api("/api/unsubscribe","POST",{email:unsub.elements.email.value,sig:unsub.elements.sig.value});say($("#unsubscribe-feedback"),r.message,"success");b.hidden=true;}catch(err){say($("#unsubscribe-feedback"),err.message,"error");b.disabled=false;}});}
+
+ // Keep the public support address available from every TeamPeach footer.
+ const contactFooter=document.querySelector(".site-footer .footer-bottom, .workspace-footer");
+ if(contactFooter&&!contactFooter.querySelector("[data-teampeach-contact]")){
+  const contactLink=document.createElement("a");
+  contactLink.href="mailto:contact@teampeach.org";
+  contactLink.textContent="contact@teampeach.org";
+  contactLink.dataset.teampeachContact="true";
+  contactFooter.append(contactLink);
+ }
+
 })();
