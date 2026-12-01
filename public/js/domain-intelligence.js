@@ -735,9 +735,11 @@
 
   function changePage(direction){
     const count=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
-    currentPage=Math.max(1,Math.min(count,currentPage+direction));
+    const nextPage=Math.max(1,Math.min(count,currentPage+direction));
+    if(nextPage===currentPage)return;
+    currentPage=nextPage;
+    // Keep the visitor at the pagination controls instead of forcing a jump to the workspace heading.
     renderResults();
-    $("#di-explorer-title")?.scrollIntoView({behavior:"smooth",block:"start"});
   }
 
   const form=$("#di-search-form");
