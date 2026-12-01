@@ -261,4 +261,15 @@
   });
   loadWorkspace();
   loadSupportUnreadCount();
+
+ // Keep the public support address available from every TeamPeach footer.
+ const contactFooter=document.querySelector(".site-footer .footer-bottom, .workspace-footer");
+ if(contactFooter&&!contactFooter.querySelector("[data-teampeach-contact]")){
+  const contactLink=document.createElement("a");
+  contactLink.href="mailto:contact@teampeach.org";
+  contactLink.textContent="contact@teampeach.org";
+  contactLink.dataset.teampeachContact="true";
+  contactFooter.append(contactLink);
+ }
+
 })();
