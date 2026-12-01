@@ -22,7 +22,7 @@ test("Standalone Business Radar reuses the existing browser feed and bounded AI 
  const page=read("public/tools/business-radar/index.html");
  const script=read("public/js/domain-intelligence.js");
  for(const id of ["di-load-domains","di-ai-criteria","di-ai-search","di-ai-search-results","di-ai-run","di-ai-results","di-explorer-results","di-pagination"])assert.ok(page.includes('id="'+id+'"'),"missing "+id);
- assert.match(page,/domain-intelligence\.js\?v=5/);
+ assert.match(page,/domain-intelligence\.js\?v=6/);
  assert.match(script,/\/v1\/new-domains/);
  assert.match(script,/indexedDB\.open/);
  assert.match(script,/collectIntentCandidates/);
