@@ -68,7 +68,7 @@ test("Premium intent search ranks a bounded browser-generated candidate set and 
 test("Domain Intelligence can load the compressed feed when the latest summary endpoint fails",()=>{
  const page=read("public/tools/domain-intelligence/index.html");
  const script=read("public/js/domain-intelligence.js");
- assert.match(page,/domain-intelligence\.js\?v=5/);
+ assert.match(page,/domain-intelligence\.js\?v=6/);
  assert.match(script,/return\{blob,cached:false,date:feedDate\}/);
  assert.match(script,/const requestedSnapshotDate=summary&&summary\.date\|\|""/);
  assert.match(script,/if\(!summary\|\|!summary\.date\)summary=\{date:snapshotDate\}/);
