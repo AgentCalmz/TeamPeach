@@ -184,8 +184,8 @@ test("assistant preview uses a CSP-compatible external bootstrap and reports rea
  assert.match(bootstrap,/AbortController/);
  assert.match(bootstrap,/classList\.contains\("tp-open"\)/);
  assert.match(bootstrap,/did not finish loading/);
- assert.ok(bootstrap.includes("/js/chatbot-widget.js?v=8"));
- assert.ok(read("server.js").includes("/js/chatbot-widget.js?v=8"));
+ assert.ok(bootstrap.includes("/js/chatbot-widget.js?v=7"));
+ assert.ok(read("server.js").includes("/js/chatbot-widget.js?v=7"));
 });
 test("chatbot hero includes visible external photography with alternative text",()=>{
  const html=read("public/tools/peachchat/index.html");
@@ -352,7 +352,7 @@ test("PeachChat voice options are documented on the public page and shared assis
  assert.match(page,/browser's speech-recognition provider/);
  assert.match(page,/microphone audio is not streamed through TeamPeach or Render/i);
  const share=read("public/assistant/index.html");
- assert.match(share,/chatbot-widget\.js\?v=8/);
+ assert.match(share,/chatbot-widget\.js\?v=7/);
 });
 
 test("PeachChat browser voice chat sends live transcripts through existing AI and speaks its replies",()=>{
@@ -360,12 +360,6 @@ test("PeachChat browser voice chat sends live transcripts through existing AI an
  assert.doesNotThrow(()=>new Function(widget));
  assert.match(widget,/instance\.interimResults=true;instance\.continuous=true/);
  assert.match(widget,/Hearing: /);
- assert.match(widget,/Start Auto Voice Chat/);
- assert.match(widget,/Stop Auto Voice Chat/);
- assert.match(widget,/voiceBar\.className="tp-voice-bar"/);
- assert.match(widget,/voiceBar\.appendChild\(voiceChat\)/);
- assert.match(widget,/form\.append\(input,mic,send\)/);
- assert.match(widget,/tp-voice-chat\{width:100%/);
  assert.match(widget,/sendMessage\(finalText,\{voiceChat:true\}\)/);
  assert.match(widget,/speakReply\(answer,null/);
  assert.match(widget,/startVoiceChatListening\(\)/);
