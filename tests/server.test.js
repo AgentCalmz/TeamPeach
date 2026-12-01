@@ -47,7 +47,7 @@ test("administrator sign-in has a dedicated page and checks the allowlist",funct
  const customerLogin=fs.readFileSync(path.join(root,"public","login","index.html"),"utf8");
  assert.match(html,/name="robots" content="noindex,nofollow"/);
  assert.match(html,/id="admin-login-form"/);
- assert.ok(html.includes("/js/admin-login.js?v=1"));
+ assert.ok(html.includes("/js/admin-login.js?v=2"));
  assert.ok(customerLogin.includes('href="/admin/login/"'));
  assert.ok(shell.includes("/admin/login/?next="));
  assert.ok(shell.includes("/admin/login/?denied=1&next="));
