@@ -253,14 +253,16 @@ test("PeachBrief appears in the workspace and explains its deployment configurat
  const publicCopy=overview+tools+read("public/tools/index.html")+read("public/tools/peachbrief/index.html")+read("public/js/brief-builder.js");
  assert.doesNotMatch(publicCopy,/DeepSeek|deepseek/i);
 });
-test("homepage share metadata uses TeamPeach's own brand mark, not stock photography",()=>{
+test("homepage share metadata uses the dedicated TeamPeach logo preview",()=>{
  const home=read("public/index.html");
- assert.ok(home.includes('property="og:image" content="https://teampeach.org/assets/teampeach-social.png"'));
+ const image="https://teampeach.org/assets/teampeach-whatsapp.png";
+ assert.ok(home.includes('property="og:image" content="'+image+'"'));
  assert.ok(home.includes('property="og:image:type" content="image/png"'));
- assert.ok(home.includes('property="og:image:width" content="600"'));
+ assert.ok(home.includes('property="og:image:width" content="1200"'));
+ assert.ok(home.includes('property="og:image:height" content="630"'));
  assert.ok(home.includes('name="twitter:card" content="summary_large_image"'));
- assert.ok(home.includes('name="twitter:image" content="https://teampeach.org/assets/teampeach-social.png"'));
- assert.ok(read("public/assets/teampeach-social.png").length>1000);
+ assert.ok(home.includes('name="twitter:image" content="'+image+'"'));
+ assert.ok(read("public/assets/teampeach-whatsapp.png").length>1000);
 });
 test("PeachChat canonical route is published and the previous URL permanently redirects",()=>{
  const page=read("public/tools/peachchat/index.html"),old=read("public/tools/ai-chatbot/index.html"),server=read("server.js");
