@@ -2383,7 +2383,15 @@ app.get(/^\/tool\/?$/ ,(_q,r)=>r.redirect(301,"/tools/"));
 app.get("/dashboard/projects/",(_q,r)=>r.redirect(302,"/dashboard/custom-requests/"));
 app.get("/dashboard/tasks/",(_q,r)=>r.redirect(302,"/dashboard/custom-requests/"));
 app.use((q,r,n)=>{if(!["GET","HEAD"].includes(q.method)||!/\.html$/i.test(q.path))return n();let t=/\/index\.html$/i.test(q.path)?(q.path.slice(0,-10)||"/"):q.path.slice(0,-5);if(!t.startsWith("/"))t="/"+t;if(t!=="/"&&!t.endsWith("/"))t+="/";r.redirect(301,t+(q.url.includes("?")?q.url.slice(q.url.indexOf("?")):""));});
-app.use(express.static(PUBLIC_DIR,{index:"index.html",extensions:["html"],setHeaders(res,file){res.setHeader("Cache-Control",/\.html$/i.test(file)?"no-cache":"public, max-age=3600");if(path.basename(file)==="chatbot-widget.js")res.setHeader("Cross-Origin-Resource-Policy","cross-origin");}}));
+app.use(express.static(PUBLIC_DIR,{index:"index.html",extensions:["html"],setHeaders(res,file){
+ const isHtml=/\.html$/i.test(file);
+ const requestUrl=res.req?.originalUrl||res.req?.url||"";
+ const hasVersionQuery=/[?&]v=[^&#]+/.test(requestUrl);
+ const stableShareImage=path.basename(file)==="teampeach-whatsapp.png";
+ const cachePolicy=isHtml?"no-cache":(hasVersionQuery||stableShareImage)?"public, max-age=31536000, immutable":"public, max-age=3600";
+ res.setHeader("Cache-Control",cachePolicy);
+ if(path.basename(file)==="chatbot-widget.js")res.setHeader("Cross-Origin-Resource-Policy","cross-origin");
+}}));
 app.use((q,r,n)=>q.path.startsWith("/api/")?errorJson(r,404,"API_ROUTE_NOT_FOUND","This API route does not exist."):n());
 app.use((_q,r)=>r.status(404).sendFile(path.join(PUBLIC_DIR,"404.html")));
 app.use((e,q,r,_n)=>{const s=e&&e.status===413?413:500;logFailure("request",e);if(q.path.startsWith("/api/"))return errorJson(r,s,s===413?"REQUEST_TOO_LARGE":"INTERNAL_ERROR",s===413?"That request is too large.":"Something went wrong.");r.status(s).sendFile(path.join(PUBLIC_DIR,"404.html"));});
