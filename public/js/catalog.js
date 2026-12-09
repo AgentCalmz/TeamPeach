@@ -74,7 +74,7 @@
    c.append(node("div","commerce-notice",p.hostedEnabled?"Hosted use requires sign-in, an eligible membership and usage credits.":"Review licence scope, delivery notes and supported payment options before purchase."));
    if(p.hostedEnabled)c.append(signedIn?signedInLink("Open in workspace ↗","/dashboard/tools/"):guestLink("Sign in to open ↗","/dashboard/tools/"));
    if(p.selfHostedEnabled){
-    if(signedIn)c.append(checkoutButtons("tool_license",p.slug,catalogGateways));
+    if(signedIn)c.append(checkoutButtons("tool_license",p.slug,p.availableGateways||{}));
     else c.append(guestLink("Sign in to purchase ↗","/dashboard/billing/#commerce-products"));
    }
    root.append(c);
@@ -86,7 +86,7 @@
   packs.forEach(p=>{
    const c=node("article","commerce-catalog-card"),k=node("span","commerce-label","ONE-TIME TOP-UP"),h=node("h3","",p.name),desc=node("p","",p.description||"Additional hosted-tool usage credits."),price=node("div","commerce-price",money(p.priceMinor,p.currency)),credits=node("span","commerce-status-pill",Number(p.credits).toLocaleString()+" credits");
    c.append(k,h,desc,price,credits);
-   if(signedIn)c.append(checkoutButtons("credit_topup",p.slug,catalogGateways));
+   if(signedIn)c.append(checkoutButtons("credit_topup",p.slug,p.availableGateways||{}));
    else c.append(guestLink("Sign in to buy credits ↗","/dashboard/billing/#commerce-topups"));
    root.append(c);
   });
