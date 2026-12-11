@@ -116,3 +116,15 @@
  .pj-filter-guidance{text-align:left}
  .pj-search-heading{align-items:flex-start;flex-direction:column}
 }
+
+
+/* Clear service status and graceful saved-results fallback */
+.pj-search-notice{margin:0 0 16px;padding:15px 18px;border:1px solid #e5ded2;border-left:3px solid #9a8064;border-radius:11px;background:#fffdf9;color:#526174}
+.pj-search-notice[hidden]{display:none}
+.pj-search-notice strong,.pj-service-unavailable strong{display:block;color:#35445a;font-size:12px;font-weight:800}
+.pj-search-notice p,.pj-service-unavailable p{margin:5px 0 0;color:#78818c;font-size:10px;line-height:1.7}
+.pj-search-notice[data-state="saved"]{border-left-color:#6d9878;background:#f7faf6}
+.pj-search-notice[data-state="unavailable"]{border-left-color:#b98a61;background:#fffbf6}
+.pj-service-unavailable strong{margin-bottom:6px}
+.pj-retry-button{margin-top:14px;padding:9px 15px;border:1px solid #ddd3c6;border-radius:8px;background:#fff;color:#80563f;font:700 10px var(--body);cursor:pointer}
+.pj-retry-button:hover{background:#fbf6ef}

@@ -3,7 +3,11 @@
  const API="https://teampeach-domain-api.creatorletofficial.workers.dev";
  const $=id=>document.getElementById(id);
  const number=new Intl.NumberFormat();
+ const JOB_CACHE_KEY="teampeach.peachjobs.saved-listings.v1";
+ const JOB_CACHE_MAX=400;
+ const PAGE_SIZE=20;
  let page=1,hasMore=false,searchRequest=0,activeController=null,inputTimer=null;
+ let localMode=false,localResults=[];
  const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
  function setText(id,value){const node=$(id);if(node)node.textContent=value;}
  function ago(value){
@@ -87,6 +91,85 @@
    chip.append(name,close);container.appendChild(chip);
   }
  }
+ function savedJobKey(job){
+  const identity=[job.ats,job.board_key,job.external_id].filter(Boolean).join("|");
+  return identity||String(job.job_url||job.apply_url||"");
+ }
+ function readSavedJobs(){
+  try{
+   const value=JSON.parse(localStorage.getItem(JOB_CACHE_KEY)||"[]");
+   return Array.isArray(value)?value.filter(item=>item&&typeof item==="object"):[];
+  }catch{return [];}
+ }
+ function saveJobs(items){
+  const merged=new Map();
+  for(const job of [...readSavedJobs(),...(Array.isArray(items)?items:[])]){
+   const key=savedJobKey(job);if(key)merged.set(key,job);
+  }
+  const cutoff=Date.now()-45*86400000;
+  const ordered=[...merged.values()].filter(job=>{
+   const stamp=Date.parse(job.published_at||"");
+   return !Number.isFinite(stamp)||stamp>=cutoff;
+  }).sort((a,b)=>(Date.parse(b.published_at||"")||0)-(Date.parse(a.published_at||"")||0)).slice(0,JOB_CACHE_MAX);
+  try{localStorage.setItem(JOB_CACHE_KEY,JSON.stringify(ordered));}catch{}
+ }
+ function filterSavedJobs(jobs,filters){
+  const terms=filters.q.toLowerCase().split(/[\\s,]+/).filter(Boolean);
+  const locations=filters.location.toLowerCase().split(/[\\s,]+/).filter(Boolean);
+  const cutoff=Date.now()-Number(filters.days||30)*86400000;
+  const typeTerms={full:["full"],part:["part"],contract:["contract"],intern:["intern"],temporary:["temporary","temp"]};
+  return jobs.filter(job=>{
+   const published=Date.parse(job.published_at||"");
+   if(!Number.isFinite(published)||published<cutoff)return false;
+   const searchable=[job.title,job.company,job.department,job.team,job.location].map(value=>String(value||"").toLowerCase());
+   if(!terms.every(term=>searchable.some(value=>value.includes(term))))return false;
+   const location=String(job.location||"").toLowerCase();
+   if(!locations.every(term=>location.includes(term)))return false;
+   if(filters.remote&&filters.remote!=="any"&&String(job.remote_status||"")!==filters.remote)return false;
+   if(filters.type){
+    const value=String(job.employment_type||"").toLowerCase();
+    const aliases=typeTerms[filters.type]||[filters.type];
+    if(!aliases.some(alias=>value.includes(alias)))return false;
+   }
+   return true;
+  }).sort((a,b)=>(Date.parse(b.published_at||"")||0)-(Date.parse(a.published_at||"")||0));
+ }
+ function clearSearchNotice(){
+  const notice=$("pj-search-notice");if(notice){notice.hidden=true;notice.replaceChildren();}
+ }
+ function showSearchNotice(title,message,kind){
+  const notice=$("pj-search-notice");if(!notice)return;
+  notice.hidden=false;notice.dataset.state=kind||"info";notice.replaceChildren();
+  const heading=document.createElement("strong");heading.textContent=title;
+  const copy=document.createElement("p");copy.textContent=message;
+  notice.append(heading,copy);
+ }
+ function showUnavailableResult(message){
+  const target=$("pj-results");target.replaceChildren();
+  const panel=document.createElement("div");panel.className="pj-empty pj-service-unavailable";
+  const heading=document.createElement("strong");heading.textContent="Search is temporarily unavailable";
+  const copy=document.createElement("p");copy.textContent=message;
+  const retry=document.createElement("button");retry.type="button";retry.className="pj-retry-button";retry.textContent="Try again";
+  retry.addEventListener("click",()=>search(false));
+  panel.append(heading,copy,retry);target.appendChild(panel);
+ }
+ function renderLocalFallback(matches){
+  localMode=true;localResults=matches;page=1;
+  render(matches.slice(0,PAGE_SIZE),false);
+  hasMore=matches.length>PAGE_SIZE;
+  $("pj-load-more").hidden=!hasMore;
+  const count=matches.length;
+  setText("pj-result-count",number.format(count)+" saved match"+(count===1?"":"es")+" · this device");
+  setText("pj-filter-summary",activeFilterList().length?activeFilterList().length+" filter"+(activeFilterList().length===1?"":"s")+" applied · "+number.format(count)+" saved matches":"Saved opportunities · "+number.format(count)+" matches");
+  setText("pj-index-status","Saved results");
+  showSearchNotice("Using saved opportunities","Live search is temporarily unavailable. Your filters have been applied to listings previously saved on this device. This is a limited snapshot and may not include every current opening.","saved");
+ }
+ function loadMoreLocal(){
+  const start=page*PAGE_SIZE;
+  render(localResults.slice(start,start+PAGE_SIZE),true);
+  page+=1;hasMore=localResults.length>page*PAGE_SIZE;
+  $("pj-load-more").hidden=!hasMore;
+ }
  function render(items,append){
   const target=$("pj-results");
   if(!append)target.replaceChildren();
@@ -128,35 +211,41 @@
   updateActiveFilters();search(false);
  }
  async function search(append){
-  if(!append)page=1;
+  if(!append){page=1;localMode=false;localResults=[];clearSearchNotice();}
   if(activeController)activeController.abort();
   const controller=new AbortController();activeController=controller;
   const request=++searchRequest,button=$("pj-search-button"),results=$("pj-results");
   button.disabled=true;button.textContent="Searching…";
   results.classList.add("pj-loading");
   if(!append)results.innerHTML='<div class="pj-empty">Applying your filters and finding matching listings…</div>';
-  setText("pj-result-count","Searching the job index…");
+  setText("pj-result-count","Searching recent opportunities…");
   updateActiveFilters();
   try{
    const data=await api("/v1/jobs?"+makeParams().toString(),controller.signal);
    if(request!==searchRequest)return;
-   if(!Array.isArray(data.results))throw new Error("The job service response is missing its results list.");
+   if(!Array.isArray(data.results))throw new Error("Invalid search response");
+   saveJobs(data.results);
+   localMode=false;localResults=[];
    render(data.results,!!append);
-   const total=Number(data.total)||0;
-   setText("pj-result-count",number.format(total)+" matching listing"+(total===1?"":"s")+" · newest first");
-   setText("pj-filter-summary",activeFilterList().length?activeFilterList().length+" filter"+(activeFilterList().length===1?"":"s")+" applied · "+number.format(total)+" matches":"All recent opportunities · "+number.format(total)+" matches");
+   const total=Number(data.total)||data.results.length;
+   const countLabel=number.format(total)+(data.total_is_estimate?"+":"");
+   setText("pj-result-count",countLabel+" matching listing"+(total===1?"":"s")+" · newest first");
+   setText("pj-filter-summary",activeFilterList().length?activeFilterList().length+" filter"+(activeFilterList().length===1?"":"s")+" applied · "+countLabel+" matches":"All recent opportunities · "+countLabel+" matches");
    hasMore=!!data.has_more;$("pj-load-more").hidden=!hasMore;
+   setText("pj-index-status","Connected");
   }catch(error){
    if(request!==searchRequest||error&&error.name==="AbortError")return;
-   console.error("[PeachJobs] Search failed",error);
-   if(!append){
-    const message=String(error&&error.message||"Unknown error").slice(0,220);
-    const quotaError=error&&["D1_DAILY_READ_LIMIT","D1_DAILY_WRITE_LIMIT"].includes(error.code);
-    const storageError=error&&error.code==="D1_STORAGE_LIMIT";
-    const heading=quotaError?message:storageError?message:"We could not complete this search. Please try again.";
-    results.innerHTML='<div class="pj-empty">'+esc(heading)+'<small class="pj-search-diagnostic">'+(quotaError||storageError?'Your saved listings have not been deleted. ':'Diagnostic: ')+esc(message)+'</small><br><a href="'+API+'/v1/jobs/health" target="_blank" rel="noopener noreferrer">Check service status</a></div>';
+   console.warn("[PeachJobs] Live search is temporarily unavailable.");
+   const saved=filterSavedJobs(readSavedJobs(),readFilters());
+   if(saved.length){
+    renderLocalFallback(saved);
+   }else{
+    localMode=false;localResults=[];hasMore=false;$("pj-load-more").hidden=true;
+    if(!append)showUnavailableResult("We couldn't refresh job listings right now. Please try again shortly. Previously saved opportunities remain on this device.");
+    showSearchNotice("Search is temporarily unavailable","We couldn't refresh the latest opportunities. Please try again in a little while.","unavailable");
+    setText("pj-result-count","Search temporarily unavailable");
+    setText("pj-index-status","Temporarily unavailable");
    }
-   setText("pj-result-count","Search unavailable");
   }finally{
    if(request===searchRequest){
     results.classList.remove("pj-loading");
@@ -175,9 +264,9 @@
    setText("pj-last-run",date?new Date(date).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"}):"Awaiting first collection");
    setText("pj-index-status",stats.database==="ready"?"Connected":"Not ready");
   }catch(error){
-   console.error("[PeachJobs] Index status failed",error);
-   setText("pj-index-status",error.code==="D1_DAILY_READ_LIMIT"?"Daily quota reached":"Not connected");
-   if(error.code==="D1_DAILY_READ_LIMIT"||error.code==="D1_DAILY_WRITE_LIMIT")setText("pj-last-run","Search resumes after 00:00 UTC");
+   console.warn("[PeachJobs] Index status is temporarily unavailable.");
+   setText("pj-index-status","Search status unavailable");
+   setText("pj-last-run","Latest update information is temporarily unavailable");
   }
  }
  const form=$("pj-search-form");
@@ -201,6 +290,6 @@
   const chip=event.target.closest("button[data-filter]");
   if(chip)clearOneFilter(chip.dataset.filter);
  });
- $("pj-load-more").addEventListener("click",()=>{if(hasMore){page++;search(true);}});
+ $("pj-load-more").addEventListener("click",()=>{if(!hasMore)return;if(localMode){loadMoreLocal();return;}page++;search(true);});
  updateActiveFilters();metrics();search(false);
 })();
