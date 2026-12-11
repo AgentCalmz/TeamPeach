@@ -24,13 +24,17 @@ test("PeachJobs browser script is valid JavaScript and uses the existing Cloudfl
   assert.match(js, /\/v1\/jobs\?/);
   assert.match(js, /\/v1\/jobs\/stats/);
   assert.match(js, /attempt<2/);
-  assert.match(js, /D1_DAILY_READ_LIMIT/);
+  assert.match(js, /teampeach\.peachjobs\.saved-listings\.v1/);
+  assert.match(js, /localStorage\.setItem/);
+  assert.match(js, /filterSavedJobs/);
+  assert.match(js, /Using saved opportunities/);
+  assert.match(js, /Search is temporarily unavailable/);
   assert.match(js, /cache:"default"/);
   assert.match(js, /data.message\|\|data.error\|\|data.detail/);
   assert.match(js, /stats=await api\("\/v1\/jobs\/stats"\)/);
   assert.match(js, /filters\.remote&&filters\.remote!=="any"/);
   assert.match(js, /if\(filters\.type\)params\.set\("type",filters\.type\)/);
-  assert.match(js, /pj-search-diagnostic/);
+  assert.doesNotMatch(js, /pj-search-diagnostic/);
   assert.match(js, /searchRequest/);
   assert.match(js, /pj-clear-filters/);
   assert.match(js, /pj-filter-chips/);
@@ -38,9 +42,9 @@ test("PeachJobs browser script is valid JavaScript and uses the existing Cloudfl
   assert.match(js, /setTimeout\(\(\)=>search\(false\),450\)/);
   assert.match(read("public/tools/peachjobs/index.html"), /pj-filter-panel/);
   assert.match(read("public/tools/peachjobs/index.html"), /id="pj-result-count"/);
-  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.css\?v=3/);
+  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.css\?v=4/);
   assert.doesNotMatch(js, /first Cloudflare collection/);
-  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.js\?v=5/);
+  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.js\?v=6/);
   assert.doesNotMatch(js, /render\.com|supabase/i);
 });
 
@@ -53,10 +57,13 @@ test("PeachJobs is linked from public and workspace tool directories and the sit
   assert.match(workspace, /href="\/tools\/peachjobs\//);
   assert.match(sitemap, /https:\/\/teampeach\.org\/tools\/peachjobs\//);
 });
-test("PeachJobs surfaces D1 quota/storage limits without retrying unavailable reads",()=>{
+test("PeachJobs presents a professional service message and filters saved listings locally",()=>{
  const js=read("public/js/peachjobs.js");
- assert.match(js,/error.status===429\|\|error.status===507/);
- assert.match(js,/D1_DAILY_WRITE_LIMIT/);
- assert.match(js,/D1_STORAGE_LIMIT/);
- assert.match(js,/Search resumes after 00:00 UTC/);
+ const html=read("public/tools/peachjobs/index.html");
+ assert.match(html,/id="pj-search-notice"/);
+ assert.match(js,/showSearchNotice/);
+ assert.match(js,/filterSavedJobs/);
+ assert.match(js,/loadMoreLocal/);
+ assert.match(js,/Try again/);
+ assert.doesNotMatch(js,/Daily quota reached|Search resumes after 00:00 UTC|pj-search-diagnostic/);
 });
