@@ -689,7 +689,19 @@ const STORE_CURRENCIES=Object.freeze({USD:"US Dollar",NGN:"Nigerian Naira",EUR:"
 const FLUTTERWAVE_CURRENCIES=new Set(["USD","NGN","EUR","GBP","GHS","ZAR","MWK","KES","TZS","EGP"]);
 function supportsGatewayCurrency(gateway,currency){const code=String(currency||"").toUpperCase();if(gateway==="paystack")return ["NGN","USD"].includes(code);return gateway==="flutterwave"&&FLUTTERWAVE_CURRENCIES.has(code);}
 function minimumPaymentMinor(gateway,currency){if(gateway!=="paystack")return 1;return ({NGN:5000,USD:200})[String(currency||"").toUpperCase()]||Number.POSITIVE_INFINITY;}
-async function getStoreSettingsRow(){const result=await db.from("tp_store_settings").select("id,currency,payment_gateway,updated_at").eq("id","store").maybeSingle();if(result.error)throw result.error;return result.data||{id:"store",currency:"USD",payment_gateway:"flutterwave",updated_at:null};}
+async function getStoreSettingsRow(){
+ const result=await db.from("tp_store_settings").select("id,currency,payment_gateway,updated_at").eq("id","store").maybeSingle();
+ if(result.error){
+  const message=String(result.error.message||"");
+  if(/payment_gateway/i.test(message)&&/(column|schema cache|does not exist)/i.test(message)){
+   const legacy=await db.from("tp_store_settings").select("id,currency,updated_at").eq("id","store").maybeSingle();
+   if(legacy.error)throw legacy.error;
+   return {...(legacy.data||{id:"store",currency:"USD",updated_at:null}),payment_gateway:"flutterwave",payment_gateway_configured:false};
+  }
+  throw result.error;
+ }
+ return {...(result.data||{id:"store",currency:"USD",payment_gateway:"flutterwave",updated_at:null}),payment_gateway_configured:true};
+}
 function currencyMajor(minor){return Number((Number(minor||0)/100).toFixed(2));}
 function newPaymentReference(gateway){
  const prefix=gateway==="paystack"?"TPPSK":"TPFLW";
@@ -2004,7 +2016,7 @@ app.get("/api/admin/commerce/settings",authenticated,isAdmin,asyncRoute(async(_q
   const settings=await getStoreSettingsRow();
   r.json({ok:true,settings:{currency:settings.currency,paymentGateway:settings.payment_gateway||"flutterwave",
    paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},
-   paymentMode:paymentMode(),updatedAt:settings.updated_at||null,currencies:STORE_CURRENCIES}});
+   paymentProviderSettingReady:settings.payment_gateway_configured!==false,paymentMode:paymentMode(),updatedAt:settings.updated_at||null,currencies:STORE_CURRENCIES}});
  }catch(error){logFailure("admin-store-settings-read",error);errorJson(r,503,"STORE_SETTINGS_UNAVAILABLE","Apply migrations 009_store_currency.sql and 010_payment_provider.sql in Supabase before using store settings.");}
 }));
 app.patch("/api/admin/commerce/payment-provider",csrf,authLimit,authenticated,isAdmin,asyncRoute(async(q,r)=>{
@@ -2014,11 +2026,12 @@ app.patch("/api/admin/commerce/payment-provider",csrf,authLimit,authenticated,is
  if(!paymentReady(gateway))return errorJson(r,409,"PAYMENT_PROVIDER_NOT_CONFIGURED","Add this provider secret key to Render for the current test/live mode before selecting it.");
  try{
   const current=await getStoreSettingsRow();
+  if(current.payment_gateway_configured===false)return errorJson(r,409,"PAYMENT_PROVIDER_MIGRATION_REQUIRED","Apply migration 010_payment_provider.sql in Supabase before changing the selected payment provider.");
   if(!supportsGatewayCurrency(gateway,current.currency))return errorJson(r,409,"PAYMENT_PROVIDER_CURRENCY_UNSUPPORTED","This provider does not support the current store currency. Change the store currency or select another configured provider.");
-  if(current.payment_gateway===gateway)return r.json({ok:true,settings:{currency:current.currency,paymentGateway:gateway,paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},paymentMode:paymentMode(),updatedAt:current.updated_at||null},message:"This provider is already selected."});
+  if(current.payment_gateway===gateway)return r.json({ok:true,settings:{currency:current.currency,paymentGateway:gateway,paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},paymentProviderSettingReady:current.payment_gateway_configured!==false,paymentMode:paymentMode(),updatedAt:current.updated_at||null},message:"This provider is already selected."});
   const saved=await db.from("tp_store_settings").update({payment_gateway:gateway,updated_at:new Date().toISOString()}).eq("id","store").select("id,currency,payment_gateway,updated_at").single();
   if(saved.error)throw saved.error;
-  r.json({ok:true,settings:{currency:saved.data.currency,paymentGateway:saved.data.payment_gateway,paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},paymentMode:paymentMode(),updatedAt:saved.data.updated_at||null},
+  r.json({ok:true,settings:{currency:saved.data.currency,paymentGateway:saved.data.payment_gateway,paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},paymentProviderSettingReady:true,paymentMode:paymentMode(),updatedAt:saved.data.updated_at||null},
    message:"Payment provider updated. New checkouts will use "+(gateway==="paystack"?"Paystack":"Flutterwave")+". Existing payments and memberships continue with their original provider. Sync active membership plans with the selected provider before offering new subscriptions."});
  }catch(error){logFailure("admin-payment-provider-update",error);errorJson(r,503,"PAYMENT_PROVIDER_UPDATE_FAILED","The payment provider could not be updated. Confirm migration 010_payment_provider.sql is applied and try again.");}
 }));
@@ -2034,7 +2047,7 @@ app.patch("/api/admin/commerce/settings",csrf,authLimit,authenticated,isAdmin,as
   if(changed.error)throw changed.error;
   const settings=await getStoreSettingsRow();
   r.json({ok:true,settings:{currency:settings.currency,paymentGateway:settings.payment_gateway||"flutterwave",updatedAt:settings.updated_at||null},conversion:changed.data||null,message:"Store currency updated. Review catalogue prices and sync new recurring plans with the selected payment provider."});
- }catch(error){logFailure("admin-store-currency-change",error);errorJson(r,503,"STORE_CURRENCY_CHANGE_FAILED","The currency could not be changed. Confirm migration 009_store_currency.sql is applied and try again.");}
+ }catch(error){logFailure("admin-store-currency-change",error);errorJson(r,503,"STORE_CURRENCY_CHANGE_FAILED","The currency could not be changed. Confirm migrations 009_store_currency.sql and 010_payment_provider.sql are applied and try again.");}
 }));
 app.get("/api/admin/commerce/catalog",authenticated,isAdmin,asyncRoute(async(_q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","Commerce storage is not configured.");
