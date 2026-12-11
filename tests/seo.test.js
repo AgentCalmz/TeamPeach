@@ -5,6 +5,14 @@ const fs=require("node:fs");
 const path=require("node:path");
 const root=path.join(__dirname,"..");
 const read=relative=>fs.readFileSync(path.join(root,relative),"utf8");
+function pngCrc32(data){
+ let crc=0xffffffff;
+ for(const byte of data){
+  crc^=byte;
+  for(let bit=0;bit<8;bit++)crc=(crc&1)?(crc>>>1)^0xedb88320:crc>>>1;
+ }
+ return (crc^0xffffffff)>>>0;
+}
 
 const indexablePages=[
  ["public/index.html","https://teampeach.org/"],
@@ -57,7 +65,7 @@ test("sitemap lists canonical public pages and omits legacy, private and noindex
 test("robots rules expose the public site to Google, Bing and OpenAI search discovery",()=>{
  for(const file of ["robots.txt","public/robots.txt"]){
   const robots=read(file);
-  for(const agent of ["*","Bingbot","OAI-SearchBot"]){
+  for(const agent of ["*","Bingbot","OAI-SearchBot","facebookexternalhit","WhatsApp"]){
    const group=robots.split(/\n(?=User-agent:)/i).find(section=>section.split("\n",1)[0]==="User-agent: "+agent);
    assert.ok(group,"missing "+agent+" group in "+file);
    assert.match(group,/Allow: \//);
@@ -139,7 +147,7 @@ test("homepage metadata and answer copy describe the complete published tools co
 
 
 test("WhatsApp and social previews use one dedicated 1200x630 TeamPeach logo image",()=>{
- const shareImage="https://teampeach.org/assets/teampeach-whatsapp.png";
+ const shareImage="https://teampeach.org/assets/teampeach-whatsapp-v2.png";
  for(const [file] of indexablePages){
   const head=(read(file).match(/<head[\s\S]*?<\/head>/i)||[])[0]||"";
   assert.ok(head.includes('<meta property="og:image" content="'+shareImage+'">'),file+" should use the TeamPeach logo image");
@@ -148,10 +156,21 @@ test("WhatsApp and social previews use one dedicated 1200x630 TeamPeach logo ima
   assert.ok(head.includes('<meta name="twitter:image" content="'+shareImage+'">'),file+" should use the same social image");
   assert.equal((head.match(/property=["']og:image["']/gi)||[]).length,1,file+" should have one Open Graph image");
  }
- const image=fs.readFileSync(path.join(root,"public/assets/teampeach-whatsapp.png"));
+ const image=fs.readFileSync(path.join(root,"public/assets/teampeach-whatsapp-v2.png"));
+ assert.equal(image.subarray(0,8).toString("hex"),"89504e470d0a1a0a","share image must be a PNG");
  assert.equal(image.readUInt32BE(16),1200);
  assert.equal(image.readUInt32BE(20),630);
  assert.ok(image.length<20000,"the logo-only share image should stay lightweight");
+ let offset=8,foundEnd=false;
+ while(offset<image.length){
+  const length=image.readUInt32BE(offset),type=image.subarray(offset+4,offset+8).toString("ascii"),end=offset+12+length;
+  assert.ok(end<=image.length,"PNG chunk "+type+" must fit inside the file");
+  assert.equal(pngCrc32(image.subarray(offset+4,offset+8+length)),image.readUInt32BE(offset+8+length),"PNG chunk "+type+" must have a valid CRC");
+  offset=end;
+  if(type==="IEND"){foundEnd=true;break;}
+ }
+ assert.equal(foundEnd,true,"PNG must include an IEND chunk");
+ assert.equal(offset,image.length,"PNG must not have trailing data");
 });
 
 test("versioned static assets receive long-lived immutable caching while HTML remains revalidated",()=>{

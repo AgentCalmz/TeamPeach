@@ -2454,8 +2454,8 @@ app.use(express.static(PUBLIC_DIR,{index:"index.html",extensions:["html"],setHea
  const isHtml=/\.html$/i.test(file);
  const requestUrl=res.req?.originalUrl||res.req?.url||"";
  const hasVersionQuery=/[?&]v=[^&#]+/.test(requestUrl);
- const stableShareImage=path.basename(file)==="teampeach-whatsapp.png";
- const cachePolicy=isHtml?"no-cache":(hasVersionQuery||stableShareImage)?"public, max-age=31536000, immutable":"public, max-age=3600";
+ const stableShareImage=/^teampeach-whatsapp-v\d+\.png$/.test(path.basename(file));
+ const cachePolicy=isHtml?"no-cache":stableShareImage?"public, max-age=86400, stale-while-revalidate=604800":hasVersionQuery?"public, max-age=31536000, immutable":"public, max-age=3600";
  res.setHeader("Cache-Control",cachePolicy);
  if(path.basename(file)==="chatbot-widget.js")res.setHeader("Cross-Origin-Resource-Policy","cross-origin");
 }}));
