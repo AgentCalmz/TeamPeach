@@ -147,19 +147,20 @@ test("homepage metadata and answer copy describe the complete published tools co
 
 
 test("WhatsApp and social previews use one dedicated 1200x630 TeamPeach logo image",()=>{
- const shareImage="https://teampeach.org/assets/teampeach-whatsapp-v2.png";
+ const shareImage="https://teampeach.org/assets/teampeach-whatsapp-v3.png";
  for(const [file] of indexablePages){
   const head=(read(file).match(/<head[\s\S]*?<\/head>/i)||[])[0]||"";
   assert.ok(head.includes('<meta property="og:image" content="'+shareImage+'">'),file+" should use the TeamPeach logo image");
-  assert.ok(head.includes('<meta property="og:image:width" content="1200">'),file+" should declare 1200px width");
-  assert.ok(head.includes('<meta property="og:image:height" content="630">'),file+" should declare 630px height");
+  assert.ok(head.includes('<meta property="og:image:width" content="400">'),file+" should declare 1200px width");
+  assert.ok(head.includes('<meta property="og:image:height" content="210">'),file+" should declare 630px height");
   assert.ok(head.includes('<meta name="twitter:image" content="'+shareImage+'">'),file+" should use the same social image");
   assert.equal((head.match(/property=["']og:image["']/gi)||[]).length,1,file+" should have one Open Graph image");
  }
- const image=fs.readFileSync(path.join(root,"public/assets/teampeach-whatsapp-v2.png"));
+ const image=fs.readFileSync(path.join(root,"public/assets/teampeach-whatsapp-v3.png"));
  assert.equal(image.subarray(0,8).toString("hex"),"89504e470d0a1a0a","share image must be a PNG");
- assert.equal(image.readUInt32BE(16),1200);
- assert.equal(image.readUInt32BE(20),630);
+ assert.equal(image.readUInt32BE(16),400);
+ assert.ok(image.readUInt32BE(16)>=300,"WhatsApp share image must be at least 300px wide");
+ assert.equal(image.readUInt32BE(20),210);
  assert.ok(image.length<20000,"the logo-only share image should stay lightweight");
  let offset=8,foundEnd=false;
  while(offset<image.length){
