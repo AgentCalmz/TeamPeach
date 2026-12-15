@@ -45,6 +45,6 @@ test("admin and public catalogues use the selected currency and hide unsupported
  assert.match(adminJs,/priceAmount/);
  assert.match(adminJs,/admin\/commerce\/settings/);
  assert.match(adminJs,/data-store-currency-label/);
- assert.match(products,/p\.availableGateways\|\|\{\}/);
- assert.match(billing,/p\.availableGateways\|\|g/);
+ assert.match(products,/p\.checkoutAvailable/);
+ assert.match(billing,/p\.checkoutAvailable/);
 });

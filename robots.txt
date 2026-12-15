@@ -13,6 +13,36 @@ Disallow: /verify-email/
 Disallow: /forgot-password/
 Disallow: /unsubscribe/
 
+User-agent: facebookexternalhit
+Allow: /
+Allow: /journal/
+Allow: /products/
+Allow: /tools/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /account/
+Disallow: /login/
+Disallow: /register/
+Disallow: /verify-email/
+Disallow: /forgot-password/
+Disallow: /unsubscribe/
+
+User-agent: WhatsApp
+Allow: /
+Allow: /journal/
+Allow: /products/
+Allow: /tools/
+Disallow: /api/
+Disallow: /admin/
+Disallow: /dashboard/
+Disallow: /account/
+Disallow: /login/
+Disallow: /register/
+Disallow: /verify-email/
+Disallow: /forgot-password/
+Disallow: /unsubscribe/
+
 User-agent: Bingbot
 Allow: /
 Allow: /journal/

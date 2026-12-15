@@ -689,7 +689,19 @@ const STORE_CURRENCIES=Object.freeze({USD:"US Dollar",NGN:"Nigerian Naira",EUR:"
 const FLUTTERWAVE_CURRENCIES=new Set(["USD","NGN","EUR","GBP","GHS","ZAR","MWK","KES","TZS","EGP"]);
 function supportsGatewayCurrency(gateway,currency){const code=String(currency||"").toUpperCase();if(gateway==="paystack")return ["NGN","USD"].includes(code);return gateway==="flutterwave"&&FLUTTERWAVE_CURRENCIES.has(code);}
 function minimumPaymentMinor(gateway,currency){if(gateway!=="paystack")return 1;return ({NGN:5000,USD:200})[String(currency||"").toUpperCase()]||Number.POSITIVE_INFINITY;}
-async function getStoreSettingsRow(){const result=await db.from("tp_store_settings").select("id,currency,updated_at").eq("id","store").maybeSingle();if(result.error)throw result.error;return result.data||{id:"store",currency:"USD",updated_at:null};}
+async function getStoreSettingsRow(){
+ const result=await db.from("tp_store_settings").select("id,currency,payment_gateway,updated_at").eq("id","store").maybeSingle();
+ if(result.error){
+  const message=String(result.error.message||"");
+  if(/payment_gateway/i.test(message)&&/(column|schema cache|does not exist)/i.test(message)){
+   const legacy=await db.from("tp_store_settings").select("id,currency,updated_at").eq("id","store").maybeSingle();
+   if(legacy.error)throw legacy.error;
+   return {...(legacy.data||{id:"store",currency:"USD",updated_at:null}),payment_gateway:"flutterwave",payment_gateway_configured:false};
+  }
+  throw result.error;
+ }
+ return {...(result.data||{id:"store",currency:"USD",payment_gateway:"flutterwave",updated_at:null}),payment_gateway_configured:true};
+}
 function currencyMajor(minor){return Number((Number(minor||0)/100).toFixed(2));}
 function newPaymentReference(gateway){
  const prefix=gateway==="paystack"?"TPPSK":"TPFLW";
@@ -714,20 +726,18 @@ async function gatewayRequest(gateway,url,method,body){
 function cleanProviderText(value,max){
  return cleanText(typeof value==="string"?value:"",max||200);
 }
-function publicProduct(row){
+function publicProduct(row,gateway){
  return {id:row.id,slug:row.slug,name:row.name,summary:row.summary,description:row.description,category:row.category,productType:row.product_type,hostedPath:row.hosted_path||"",
   priceMinor:Number(row.price_minor),currency:row.currency,hostedEnabled:row.hosted_enabled,selfHostedEnabled:row.self_hosted_enabled,
   creditCostPerRun:row.credit_cost_per_run,memberDiscountPercent:row.member_discount_percent,includedSetupHours:Number(row.included_setup_hours||0),
-  availableGateways:{paystack:paymentReady("paystack")&&supportsGatewayCurrency("paystack",row.currency),flutterwave:paymentReady("flutterwave")&&supportsGatewayCurrency("flutterwave",row.currency)},
+  checkoutAvailable:Boolean(gateway&&paymentReady(gateway)&&supportsGatewayCurrency(gateway,row.currency)),
   features:Array.isArray(row.features)?row.features:[]};
 }
-function publicPlan(row){
+function publicPlan(row,gateway){
+ const synced=gateway==="paystack"?Boolean(row.paystack_plan_code):gateway==="flutterwave"&&Boolean(row.flutterwave_payment_plan_id);
  return {id:row.id,slug:row.slug,name:row.name,description:row.description,priceMinor:Number(row.price_minor),currency:row.currency,
   monthlyCredits:row.monthly_credits,memberDiscountPercent:row.member_discount_percent,sortOrder:row.sort_order,
-  availableGateways:{
-   paystack:Boolean(row.paystack_plan_code)&&paymentReady("paystack")&&supportsGatewayCurrency("paystack",row.currency),
-   flutterwave:Boolean(row.flutterwave_payment_plan_id)&&paymentReady("flutterwave")&&supportsGatewayCurrency("flutterwave",row.currency)
-  }};
+  checkoutAvailable:Boolean(gateway&&synced&&paymentReady(gateway)&&supportsGatewayCurrency(gateway,row.currency))};
 }
 async function currentSubscription(userId){
  const now=new Date().toISOString();
@@ -944,46 +954,50 @@ async function handlePaymentWebhook(gateway,event){
 
 app.get("/api/commerce/catalog",asyncRoute(async(_q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","The product catalogue is not configured yet.");
- const [products,plans,packs]=await Promise.all([
-  db.from("tp_products").select(publicProductFields).eq("active",true).eq("visible_publicly",true).order("created_at",{ascending:false}).limit(100),
-  db.from("tp_subscription_plans").select(publicPlanFields).eq("active",true).order("sort_order",{ascending:true}).limit(50),
-  db.from("tp_credit_packs").select("id,slug,name,description,credits,price_minor,currency").eq("active",true).order("price_minor",{ascending:true}).limit(50)
- ]);
- if(products.error||plans.error||packs.error){logFailure("commerce-catalog",products.error||plans.error||packs.error);return errorJson(r,503,"CATALOG_UNAVAILABLE","The product catalogue could not be loaded.");}
- r.json({ok:true,paymentMode:paymentMode(),products:(products.data||[]).map(publicProduct),plans:(plans.data||[]).map(publicPlan),
-  creditPacks:(packs.data||[]).map(p=>({id:p.id,slug:p.slug,name:p.name,description:p.description,credits:p.credits,priceMinor:Number(p.price_minor),currency:p.currency,availableGateways:{paystack:paymentReady("paystack")&&supportsGatewayCurrency("paystack",p.currency),flutterwave:paymentReady("flutterwave")&&supportsGatewayCurrency("flutterwave",p.currency)}})),
-  gateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")}});
+ try{
+  const settings=await getStoreSettingsRow(),gateway=settings.payment_gateway;
+  const [products,plans,packs]=await Promise.all([
+   db.from("tp_products").select(publicProductFields).eq("active",true).eq("visible_publicly",true).order("created_at",{ascending:false}).limit(100),
+   db.from("tp_subscription_plans").select(publicPlanFields).eq("active",true).order("sort_order",{ascending:true}).limit(50),
+   db.from("tp_credit_packs").select("id,slug,name,description,credits,price_minor,currency").eq("active",true).order("price_minor",{ascending:true}).limit(50)
+  ]);
+  if(products.error||plans.error||packs.error){logFailure("commerce-catalog",products.error||plans.error||packs.error);return errorJson(r,503,"CATALOG_UNAVAILABLE","The product catalogue could not be loaded.");}
+  r.json({ok:true,products:(products.data||[]).map(row=>publicProduct(row,gateway)),plans:(plans.data||[]).map(row=>publicPlan(row,gateway)),
+   creditPacks:(packs.data||[]).map(p=>({id:p.id,slug:p.slug,name:p.name,description:p.description,credits:p.credits,priceMinor:Number(p.price_minor),currency:p.currency,checkoutAvailable:Boolean(gateway&&paymentReady(gateway)&&supportsGatewayCurrency(gateway,p.currency))}))});
+ }catch(error){logFailure("commerce-catalog-settings",error);errorJson(r,503,"CATALOG_UNAVAILABLE","The product catalogue is temporarily unavailable. Please try again shortly.");}
 }));
 app.get("/api/commerce/overview",authenticated,asyncRoute(async(q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","Billing and usage records are not configured yet.");
  try{
-  const [sub,balance,ledger,payments,licenses,deployments,catalog,runs]=await Promise.all([
+  const [sub,balance,ledger,payments,licenses,deployments,catalog,runs,storeSettings]=await Promise.all([
    currentSubscription(q.user.id),
    db.rpc("tp_credit_balance",{p_user_id:q.user.id}),
    db.from("tp_credit_ledger").select("id,amount,entry_type,description,idempotency_key,payment_id,created_at").eq("user_id",q.user.id).order("created_at",{ascending:false}).limit(50),
-   db.from("tp_payments").select("id,gateway,reference,payment_type,amount_minor,currency,status,created_at,fulfilled_at,product_id,plan_id,credit_pack_id").eq("user_id",q.user.id).order("created_at",{ascending:false}).limit(30),
+   db.from("tp_payments").select("id,reference,payment_type,amount_minor,currency,status,created_at,fulfilled_at,product_id,plan_id,credit_pack_id").eq("user_id",q.user.id).order("created_at",{ascending:false}).limit(30),
    db.from("tp_tool_licenses").select("id,license_key,status,deployment_mode,delivery_status,source_code_url,delivery_notes,included_setup_hours,purchased_at,updated_at,product_id,tp_products(name,slug,description)").eq("user_id",q.user.id).order("purchased_at",{ascending:false}).limit(50),
    db.from("tp_deployments").select("id,license_id,hosting_provider,deployment_url,status,notes,created_at,updated_at").eq("user_id",q.user.id).order("updated_at",{ascending:false}).limit(50),
    db.from("tp_products").select(publicProductFields).eq("active",true).eq("visible_publicly",true).order("created_at",{ascending:false}).limit(100),
-   db.from("tp_tool_runs").select("id,reference,credits_charged,status,metadata,created_at,tp_products(name,slug)").eq("user_id",q.user.id).order("created_at",{ascending:false}).limit(50)
+   db.from("tp_tool_runs").select("id,reference,credits_charged,status,metadata,created_at,tp_products(name,slug)").eq("user_id",q.user.id).order("created_at",{ascending:false}).limit(50),
+   getStoreSettingsRow()
   ]);
   const failure=[ledger,payments,licenses,deployments,catalog,runs].find(x=>x.error);
   if(failure||balance.error){logFailure("commerce-overview",failure&&failure.error||balance.error);return errorJson(r,503,"COMMERCE_OVERVIEW_UNAVAILABLE","Your billing dashboard could not be loaded.");}
   const subEnd=sub&&sub.current_period_end;
   const memberActive=Boolean(subEnd&&new Date(subEnd).getTime()>Date.now()&&["active","past_due","cancelled"].includes(sub.status));
-  r.json({ok:true,user:{id:q.user.id,email:q.user.email,fullName:q.user.full_name},subscription:sub?{id:sub.id,status:sub.status,gateway:sub.gateway,currentPeriodStart:sub.current_period_start,currentPeriodEnd:sub.current_period_end,cancelAtPeriodEnd:sub.cancel_at_period_end,plan:sub.tp_subscription_plans||null}:null,
+  r.json({ok:true,user:{id:q.user.id,email:q.user.email,fullName:q.user.full_name},subscription:sub?{id:sub.id,status:sub.status,currentPeriodStart:sub.current_period_start,currentPeriodEnd:sub.current_period_end,cancelAtPeriodEnd:sub.cancel_at_period_end,plan:sub.tp_subscription_plans||null}:null,
    membershipActive:memberActive,credits:Number(balance.data||0),ledger:ledger.data||[],payments:(payments.data||[]).map(p=>({...p,amount_minor:Number(p.amount_minor)})),
    licenses:(licenses.data||[]).map(l=>({...l,product:l.tp_products||null})),deployments:deployments.data||[],runs:(runs.data||[]).map(run=>({...run,credits_charged:Number(run.credits_charged),product:run.tp_products||null})),
-   products:(catalog.data||[]).map(publicProduct),gateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave"),mode:paymentMode()}});
+   products:(catalog.data||[]).map(row=>publicProduct(row,storeSettings.payment_gateway))});
  }catch(e){logFailure("commerce-overview",e);errorJson(r,503,"COMMERCE_OVERVIEW_UNAVAILABLE","Your billing dashboard could not be loaded.");}
 }));
 app.post("/api/commerce/checkout",csrf,authLimit,authenticated,asyncRoute(async(q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","Checkout is not configured yet.");
- const body=q.body||{},gateway=String(body.gateway||""),type=String(body.type||"");
- if(!["paystack","flutterwave"].includes(gateway))return errorJson(r,400,"INVALID_PAYMENT_GATEWAY","Choose Paystack or Flutterwave.");
- if(!paymentReady(gateway))return errorJson(r,503,"PAYMENT_GATEWAY_NOT_CONFIGURED","This payment option is not configured for the current test/live mode. Add its secret key in Render Environment.");
+ const body=q.body||{},type=String(body.type||"");
  if(!paymentTypeValues.includes(type))return errorJson(r,400,"INVALID_PURCHASE_TYPE","Choose a membership, credit pack or tool licence.");
  try{
+  const storeSettings=await getStoreSettingsRow(),gateway=String(storeSettings.payment_gateway||"").toLowerCase();
+  if(!["paystack","flutterwave"].includes(gateway))return errorJson(r,503,"PAYMENT_PROVIDER_UNAVAILABLE","Online checkout is temporarily unavailable. Please contact support.");
+  if(!paymentReady(gateway))return errorJson(r,503,"PAYMENT_PROVIDER_NOT_CONFIGURED","Online checkout is temporarily unavailable. Please contact support.");
   let amountMinor=0,currency="USD",planId=null,productId=null,packId=null,planRow=null,productRow=null,packRow=null,discountPercent=0;
   const subscription=await currentSubscription(q.user.id);
   if(type==="membership"){
@@ -993,8 +1007,8 @@ app.post("/api/commerce/checkout",csrf,authLimit,authenticated,asyncRoute(async(
    if(result.error)throw result.error;
    planRow=result.data;
    if(!planRow)return errorJson(r,404,"PLAN_NOT_FOUND","That membership plan is not currently available.");
-   if(gateway==="paystack"&&!planRow.paystack_plan_code)return errorJson(r,409,"SUBSCRIPTION_GATEWAY_PLAN_MISSING","The administrator must sync this monthly plan with Paystack before it can be purchased.");
-   if(gateway==="flutterwave"&&!planRow.flutterwave_payment_plan_id)return errorJson(r,409,"SUBSCRIPTION_GATEWAY_PLAN_MISSING","The administrator must sync this monthly plan with Flutterwave before it can be purchased.");
+   if(gateway==="paystack"&&!planRow.paystack_plan_code)return errorJson(r,409,"SUBSCRIPTION_GATEWAY_PLAN_MISSING","This membership plan is not ready for online checkout yet. Please contact support.");
+   if(gateway==="flutterwave"&&!planRow.flutterwave_payment_plan_id)return errorJson(r,409,"SUBSCRIPTION_GATEWAY_PLAN_MISSING","This membership plan is not ready for online checkout yet. Please contact support.");
    planId=planRow.id;amountMinor=Number(planRow.price_minor);currency=planRow.currency;
   }else if(type==="credit_topup"){
    const slug=cleanText(body.packSlug,80);
@@ -1014,7 +1028,7 @@ app.post("/api/commerce/checkout",csrf,authLimit,authenticated,asyncRoute(async(
    amountMinor=Math.round(amountMinor*(100-discountPercent)/100);
   }
   if(amountMinor<1||!Object.hasOwn(STORE_CURRENCIES,currency))return errorJson(r,409,"PRICE_NOT_CONFIGURED","This item needs a valid supported store currency before checkout can start.");
-  if(!supportsGatewayCurrency(gateway,currency))return errorJson(r,409,"CURRENCY_NOT_SUPPORTED_BY_GATEWAY",gateway==="paystack"?"Paystack is not available for this store currency on a Nigerian account. Choose Flutterwave or switch the store to NGN or USD.":"Flutterwave does not currently support this store currency for TeamPeach checkout.");
+  if(!supportsGatewayCurrency(gateway,currency))return errorJson(r,409,"CURRENCY_NOT_SUPPORTED_BY_PROVIDER","The selected payment provider cannot process this item currency. Please contact support.");
   const minimumMinor=minimumPaymentMinor(gateway,currency);
   if(amountMinor<minimumMinor)return errorJson(r,409,"PAYMENT_MINIMUM_NOT_MET","This transaction is below the payment gateway minimum for "+currency+".");
   const reference=newPaymentReference(gateway);
@@ -1045,9 +1059,9 @@ app.post("/api/commerce/checkout",csrf,authLimit,authenticated,asyncRoute(async(
   }catch(e){
    logFailure("payment-checkout-provider",e);
    await db.from("tp_payments").update({status:"failed",updated_at:new Date().toISOString()}).eq("id",inserted.data.id).eq("status","pending");
-   return errorJson(r,502,"CHECKOUT_INITIALIZATION_FAILED","The payment provider could not start checkout. Try the other gateway or contact support.");
+   return errorJson(r,502,"CHECKOUT_INITIALIZATION_FAILED","The selected payment service could not start checkout. Please try again shortly or contact support.");
   }
-  r.status(201).json({ok:true,reference,checkoutUrl,gateway,type,amountMinor,currency,discountPercent,
+  r.status(201).json({ok:true,reference,checkoutUrl,type,amountMinor,currency,discountPercent,
    message:"Checkout is ready. Your account will be updated only after the payment is verified."});
  }catch(e){logFailure("payment-checkout",e);errorJson(r,503,"CHECKOUT_UNAVAILABLE","Checkout could not be prepared. Please try again.");}
 }));
@@ -1067,9 +1081,9 @@ app.post("/api/commerce/verify-payment",csrf,authLimit,authenticated,asyncRoute(
   r.json({ok:true,reference,fulfilled:true,paymentType:payment.payment_type,result:completed,message:"Payment verified. Your account has been updated."});
  }catch(e){
   logFailure("payment-verify",{code:e.code||e.message||e.name,responseCode:e.responseCode,providerCode:e.providerCode});
-  if(e.message==="PAYMENT_PROCESSING")return errorJson(r,409,"PAYMENT_PROCESSING","Flutterwave has not finished publishing the final transaction status yet. Your payment is not being charged again. Refresh this page shortly to retry verification.");
+  if(e.message==="PAYMENT_PROCESSING")return errorJson(r,409,"PAYMENT_PROCESSING","Your payment provider has not finished publishing the final transaction status yet. Your payment is not being charged again. Refresh this page shortly to retry verification.");
   if(["PAYMENT_NOT_SUCCESSFUL","PAYMENT_AMOUNT_MISMATCH"].includes(e.message))
-   return errorJson(r,400,e.message,"Flutterwave could not confirm a matching successful payment. Your account has not been credited. Contact support with the payment reference before attempting another payment.");
+   return errorJson(r,400,e.message,"Your payment provider could not confirm a matching successful payment. Your account has not been credited. Contact support with the payment reference before attempting another payment.");
   if(e.message==="PAYMENT_GATEWAY_NOT_CONFIGURED")return errorJson(r,503,e.message,"Payment verification is not configured in the server environment.");
   errorJson(r,503,"PAYMENT_VERIFICATION_UNAVAILABLE","We could not verify this payment right now. Refresh and try again; no credits or licence will be granted until verification succeeds.");
  }
@@ -1998,8 +2012,28 @@ app.post("/api/commerce/subscription/cancel",csrf,authLimit,authenticated,asyncR
 }));
 app.get("/api/admin/commerce/settings",authenticated,isAdmin,asyncRoute(async(_q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","Commerce storage is not configured.");
- try{const settings=await getStoreSettingsRow();r.json({ok:true,settings:{currency:settings.currency,updatedAt:settings.updated_at||null,currencies:STORE_CURRENCIES}});}
- catch(error){logFailure("admin-store-currency-read",error);errorJson(r,503,"STORE_SETTINGS_UNAVAILABLE","Apply migration 009_store_currency.sql in Supabase before using store-currency settings.");}
+ try{
+  const settings=await getStoreSettingsRow();
+  r.json({ok:true,settings:{currency:settings.currency,paymentGateway:settings.payment_gateway||"flutterwave",
+   paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},
+   paymentProviderSettingReady:settings.payment_gateway_configured!==false,paymentMode:paymentMode(),updatedAt:settings.updated_at||null,currencies:STORE_CURRENCIES}});
+ }catch(error){logFailure("admin-store-settings-read",error);errorJson(r,503,"STORE_SETTINGS_UNAVAILABLE","Apply migrations 009_store_currency.sql and 010_payment_provider.sql in Supabase before using store settings.");}
+}));
+app.patch("/api/admin/commerce/payment-provider",csrf,authLimit,authenticated,isAdmin,asyncRoute(async(q,r)=>{
+ if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","Commerce storage is not configured.");
+ const gateway=String(q.body&&q.body.gateway||"").trim().toLowerCase();
+ if(!["paystack","flutterwave"].includes(gateway))return errorJson(r,400,"INVALID_PAYMENT_PROVIDER","Choose a supported payment provider.");
+ if(!paymentReady(gateway))return errorJson(r,409,"PAYMENT_PROVIDER_NOT_CONFIGURED","Add this provider secret key to Render for the current test/live mode before selecting it.");
+ try{
+  const current=await getStoreSettingsRow();
+  if(current.payment_gateway_configured===false)return errorJson(r,409,"PAYMENT_PROVIDER_MIGRATION_REQUIRED","Apply migration 010_payment_provider.sql in Supabase before changing the selected payment provider.");
+  if(!supportsGatewayCurrency(gateway,current.currency))return errorJson(r,409,"PAYMENT_PROVIDER_CURRENCY_UNSUPPORTED","This provider does not support the current store currency. Change the store currency or select another configured provider.");
+  if(current.payment_gateway===gateway)return r.json({ok:true,settings:{currency:current.currency,paymentGateway:gateway,paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},paymentProviderSettingReady:current.payment_gateway_configured!==false,paymentMode:paymentMode(),updatedAt:current.updated_at||null},message:"This provider is already selected."});
+  const saved=await db.from("tp_store_settings").update({payment_gateway:gateway,updated_at:new Date().toISOString()}).eq("id","store").select("id,currency,payment_gateway,updated_at").single();
+  if(saved.error)throw saved.error;
+  r.json({ok:true,settings:{currency:saved.data.currency,paymentGateway:saved.data.payment_gateway,paymentGateways:{paystack:paymentReady("paystack"),flutterwave:paymentReady("flutterwave")},paymentProviderSettingReady:true,paymentMode:paymentMode(),updatedAt:saved.data.updated_at||null},
+   message:"Payment provider updated. New checkouts will use "+(gateway==="paystack"?"Paystack":"Flutterwave")+". Existing payments and memberships continue with their original provider. Sync active membership plans with the selected provider before offering new subscriptions."});
+ }catch(error){logFailure("admin-payment-provider-update",error);errorJson(r,503,"PAYMENT_PROVIDER_UPDATE_FAILED","The payment provider could not be updated. Confirm migration 010_payment_provider.sql is applied and try again.");}
 }));
 app.patch("/api/admin/commerce/settings",csrf,authLimit,authenticated,isAdmin,asyncRoute(async(q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","Commerce storage is not configured.");
@@ -2008,12 +2042,12 @@ app.patch("/api/admin/commerce/settings",csrf,authLimit,authenticated,isAdmin,as
  if(!Number.isFinite(conversionRate)||conversionRate<=0||conversionRate>10000000)return errorJson(r,400,"INVALID_CONVERSION_RATE","Enter a positive exchange rate no greater than 10,000,000.");
  try{
   const current=await getStoreSettingsRow();
-  if(current.currency===currency)return r.json({ok:true,settings:{currency:current.currency,updatedAt:current.updated_at||null},message:"The store already uses this currency."});
+  if(current.currency===currency)return r.json({ok:true,settings:{currency:current.currency,paymentGateway:current.payment_gateway||"flutterwave",updatedAt:current.updated_at||null},message:"The store already uses this currency."});
   const changed=await db.rpc("tp_change_store_currency",{p_currency:currency,p_conversion_rate:conversionRate});
   if(changed.error)throw changed.error;
   const settings=await getStoreSettingsRow();
-  r.json({ok:true,settings:{currency:settings.currency,updatedAt:settings.updated_at||null},conversion:changed.data||null,message:"Store currency updated. Review catalogue prices and sync new recurring plans with your payment gateways."});
- }catch(error){logFailure("admin-store-currency-change",error);errorJson(r,503,"STORE_CURRENCY_CHANGE_FAILED","The currency could not be changed. Confirm migration 009_store_currency.sql is applied and try again.");}
+  r.json({ok:true,settings:{currency:settings.currency,paymentGateway:settings.payment_gateway||"flutterwave",updatedAt:settings.updated_at||null},conversion:changed.data||null,message:"Store currency updated. Review catalogue prices and sync new recurring plans with the selected payment provider."});
+ }catch(error){logFailure("admin-store-currency-change",error);errorJson(r,503,"STORE_CURRENCY_CHANGE_FAILED","The currency could not be changed. Confirm migrations 009_store_currency.sql and 010_payment_provider.sql are applied and try again.");}
 }));
 app.get("/api/admin/commerce/catalog",authenticated,isAdmin,asyncRoute(async(_q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","Commerce storage is not configured.");
@@ -2145,7 +2179,7 @@ app.post("/api/admin/commerce/plans/:id/sync-gateway",csrf,authLimit,authenticat
   const minimum=minimumPaymentMinor(gateway,result.data.currency);
   if(Number(result.data.price_minor)<minimum)return errorJson(r,409,"PLAN_BELOW_GATEWAY_MINIMUM","This plan is below the payment gateway's minimum monthly amount of "+(minimum/100)+" "+result.data.currency+".");
   const synced=await createGatewayPlan(result.data,gateway);
-  r.json({ok:true,gateway,plan:publicPlan(synced),message:"A monthly "+gateway+" billing plan was created for this membership."});
+  r.json({ok:true,gateway,plan:publicPlan(synced,gateway),message:"A monthly "+gateway+" billing plan was created for this membership."});
  }catch(e){logFailure("admin-plan-sync",e);errorJson(r,502,"PLAN_SYNC_FAILED","The recurring plan could not be created in the payment provider. Check the gateway test key and try again.");}
 }));
 app.post("/api/admin/commerce/credit-packs",csrf,authLimit,authenticated,isAdmin,asyncRoute(async(q,r)=>{
@@ -2420,8 +2454,8 @@ app.use(express.static(PUBLIC_DIR,{index:"index.html",extensions:["html"],setHea
  const isHtml=/\.html$/i.test(file);
  const requestUrl=res.req?.originalUrl||res.req?.url||"";
  const hasVersionQuery=/[?&]v=[^&#]+/.test(requestUrl);
- const stableShareImage=path.basename(file)==="teampeach-whatsapp.png";
- const cachePolicy=isHtml?"no-cache":(hasVersionQuery||stableShareImage)?"public, max-age=31536000, immutable":"public, max-age=3600";
+ const stableShareImage=/^teampeach-whatsapp-v\d+\.png$/.test(path.basename(file));
+ const cachePolicy=isHtml?"no-cache":stableShareImage?"public, max-age=86400, stale-while-revalidate=604800":hasVersionQuery?"public, max-age=31536000, immutable":"public, max-age=3600";
  res.setHeader("Cache-Control",cachePolicy);
  if(path.basename(file)==="chatbot-widget.js")res.setHeader("Cross-Origin-Resource-Policy","cross-origin");
 }}));

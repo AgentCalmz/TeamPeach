@@ -4,7 +4,7 @@
  const money=(minor,currency="USD")=>new Intl.NumberFormat(undefined,{style:"currency",currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(minor||0)/100);
  const node=(tag,cls,value)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=String(value);return n;};
  const empty=message=>node("div","commerce-empty",message);
- let signedIn=false, overview=null, catalogGateways={}, csrf="";
+ let signedIn=false, overview=null, csrf="";
  function say(message,state){const el=$("#catalog-feedback");if(el){el.textContent=message||"";el.dataset.state=state||"";}}
  async function token(){
   if(csrf)return csrf;
@@ -12,32 +12,28 @@
   if(!response.ok||!body.token)throw new Error(body.message||"Secure checkout could not be prepared. Refresh the page and retry.");
   csrf=body.token;return csrf;
  }
- async function checkout(type,slug,gateway,button){
-  if(button)button.disabled=true;say("Preparing secure "+gateway+" checkout…","");
+ async function checkout(type,slug,button){
+  if(button)button.disabled=true;say("Preparing secure checkout…","");
   try{
-   const body={type,gateway};
+   const body={type};
    if(type==="membership")body.planSlug=slug;
    if(type==="credit_topup")body.packSlug=slug;
    if(type==="tool_license")body.productSlug=slug;
    const response=await fetch("/api/commerce/checkout",{method:"POST",credentials:"same-origin",cache:"no-store",headers:{"Content-Type":"application/json","X-CSRF-Token":await token()},body:JSON.stringify(body)});
    const result=await response.json().catch(()=>({}));
    if(!response.ok)throw new Error(result.message||"Checkout could not be started.");
-   if(typeof result.checkoutUrl!=="string"||!/^https:\/\//i.test(result.checkoutUrl))throw new Error("The payment provider returned an invalid checkout address.");
+   if(typeof result.checkoutUrl!=="string"||!/^https:\/\//i.test(result.checkoutUrl))throw new Error("A secure checkout address could not be prepared.");
    location.assign(result.checkoutUrl);
   }catch(error){say(error.message,"error");if(button)button.disabled=false;}
  }
- function checkoutButtons(type,slug,available){
+ function checkoutButton(type,slug,available){
   const wrap=node("div","commerce-actions");
-  const gateways=catalogGateways;
-  const options=[["paystack","Paystack"],["flutterwave","Flutterwave"]].filter(([key])=>Boolean(gateways[key]&&available[key]));
-  if(!options.length){
-   const info=node("p","commerce-notice","Online checkout for this item is not fully configured yet. You can still review membership and billing in your workspace.");
-   wrap.append(info);
-   const a=node("a","commerce-btn primary","Open billing ↗");a.href="/dashboard/billing/";wrap.append(a);return wrap;
+  if(!available){
+   wrap.append(node("p","commerce-notice","Secure checkout is temporarily unavailable for this item. Please contact support for assistance."));
+   return wrap;
   }
-  options.forEach(([key,label])=>{
-   const button=node("button","commerce-btn primary","Pay with "+label+" ↗");button.type="button";button.addEventListener("click",()=>checkout(type,slug,key,button));wrap.append(button);
-  });
+  const button=node("button","commerce-btn primary","Continue to secure checkout ↗");
+  button.type="button";button.addEventListener("click",()=>checkout(type,slug,button));wrap.append(button);
   return wrap;
  }
  function signedInLink(label,destination){
@@ -54,7 +50,7 @@
    price.append(per);c.append(k,h,desc,price,credits);
    if(!signedIn)c.append(guestLink("Sign in to continue ↗","/dashboard/billing/#commerce-plans"));
    else if(overview&&overview.membershipActive)c.append(signedInLink("View membership ↗","/dashboard/billing/#commerce-membership"));
-   else c.append(checkoutButtons("membership",p.slug,p.availableGateways||{}));
+   else c.append(checkoutButton("membership",p.slug,p.checkoutAvailable));
    root.append(c);
   });
  }
@@ -74,7 +70,7 @@
    c.append(node("div","commerce-notice",p.hostedEnabled?"Hosted use requires sign-in, an eligible membership and usage credits.":"Review licence scope, delivery notes and supported payment options before purchase."));
    if(p.hostedEnabled)c.append(signedIn?signedInLink("Open in workspace ↗","/dashboard/tools/"):guestLink("Sign in to open ↗","/dashboard/tools/"));
    if(p.selfHostedEnabled){
-    if(signedIn)c.append(checkoutButtons("tool_license",p.slug,p.availableGateways||{}));
+    if(signedIn)c.append(checkoutButton("tool_license",p.slug,p.checkoutAvailable));
     else c.append(guestLink("Sign in to purchase ↗","/dashboard/billing/#commerce-products"));
    }
    root.append(c);
@@ -86,7 +82,7 @@
   packs.forEach(p=>{
    const c=node("article","commerce-catalog-card"),k=node("span","commerce-label","ONE-TIME TOP-UP"),h=node("h3","",p.name),desc=node("p","",p.description||"Additional hosted-tool usage credits."),price=node("div","commerce-price",money(p.priceMinor,p.currency)),credits=node("span","commerce-status-pill",Number(p.credits).toLocaleString()+" credits");
    c.append(k,h,desc,price,credits);
-   if(signedIn)c.append(checkoutButtons("credit_topup",p.slug,p.availableGateways||{}));
+   if(signedIn)c.append(checkoutButton("credit_topup",p.slug,p.checkoutAvailable));
    else c.append(guestLink("Sign in to buy credits ↗","/dashboard/billing/#commerce-topups"));
    root.append(c);
   });
@@ -99,7 +95,7 @@
    ]);
    const data=await catalogResponse.json().catch(()=>({}));
    if(!catalogResponse.ok)throw new Error(data.message||"Catalogue is temporarily unavailable.");
-   catalogGateways=data.gateways||{};
+   
    const session=sessionResponse&&sessionResponse.ok?await sessionResponse.json().catch(()=>null):null;
    signedIn=Boolean(session&&session.user);
    if(signedIn){
