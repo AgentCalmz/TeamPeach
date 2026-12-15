@@ -255,14 +255,14 @@ test("PeachBrief appears in the workspace and explains its deployment configurat
 });
 test("homepage share metadata uses the dedicated TeamPeach logo preview",()=>{
  const home=read("public/index.html");
- const image="https://teampeach.org/assets/teampeach-whatsapp.png";
+ const image="https://teampeach.org/assets/teampeach-whatsapp-v3.png";
  assert.ok(home.includes('property="og:image" content="'+image+'"'));
  assert.ok(home.includes('property="og:image:type" content="image/png"'));
- assert.ok(home.includes('property="og:image:width" content="1200"'));
- assert.ok(home.includes('property="og:image:height" content="630"'));
+ assert.ok(home.includes('property="og:image:width" content="400"'));
+ assert.ok(home.includes('property="og:image:height" content="210"'));
  assert.ok(home.includes('name="twitter:card" content="summary_large_image"'));
  assert.ok(home.includes('name="twitter:image" content="'+image+'"'));
- assert.ok(read("public/assets/teampeach-whatsapp.png").length>1000);
+ assert.ok(read("public/assets/teampeach-whatsapp-v3.png").length>1000);
 });
 test("PeachChat canonical route is published and the previous URL permanently redirects",()=>{
  const page=read("public/tools/peachchat/index.html"),old=read("public/tools/ai-chatbot/index.html"),server=read("server.js");
