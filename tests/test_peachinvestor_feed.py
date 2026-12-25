@@ -1,7 +1,14 @@
+import io
+import json
+import tempfile
 import unittest
+import zipfile
+from pathlib import Path
 
 from scripts.peachinvestor.update_feed import (
     extract_report_period,
+    import_bulk_13f_zip,
+    normalize_accession,
     parse_13f_xml,
     parse_atom_feed,
     parse_form4_xml,
@@ -79,6 +86,62 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
         self.assertEqual(holdings[0]["cusip"], "037833100")
         self.assertEqual(holdings[0]["shares"], 1_000_000)
         self.assertEqual(holdings[0]["valueUsd"], 125_000_000)
+
+    def test_bulk_13f_dataset_indexes_all_selected_managers_and_their_latest_original_report(self):
+        files = {
+            "SUBMISSION.tsv": (
+                "ACCESSION_NUMBER\tFILING_DATE\tSUBMISSIONTYPE\tCIK\tPERIODOFREPORT\n"
+                "000000123426000001\t14-NOV-2026\t13F-HR\t0000001234\t30-SEP-2026\n"
+                "0000001234-26-000002\t20-NOV-2026\t13F-HR/A\t0000001234\t30-SEP-2026\n"
+                "0000001234-26-000003\t14-AUG-2026\t13F-HR\t0000001234\t30-JUN-2026\n"
+                "0000005678-26-000001\t14-NOV-2026\t13F-HR\t0000005678\t30-SEP-2026\n"
+            ),
+            "COVERPAGE.tsv": (
+                "ACCESSION_NUMBER\tFILINGMANAGER_NAME\n"
+                "0000001234-26-000001\tExample Capital LLC\n"
+                "0000001234-26-000002\tExample Capital LLC\n"
+                "0000001234-26-000003\tExample Capital LLC\n"
+                "0000005678-26-000001\tAlpha Investment Partners\n"
+            ),
+            "INFOTABLE.tsv": (
+                "ACCESSION_NUMBER\tINFOTABLE_SK\tNAMEOFISSUER\tTITLEOFCLASS\tCUSIP\tVALUE\tSSHPRNAMT\tSSHPRNAMTTYPE\tPUTCALL\n"
+                "0000001234-26-000001\t1\tACME INC\tCOM\t111111111\t1250\t100\tSH\t\n"
+                "0000001234-26-000002\t1\tAMENDMENT ONLY\tCOM\t222222222\t9999\t200\tSH\t\n"
+                "0000001234-26-000003\t1\tOLDER REPORT\tCOM\t333333333\t500\t50\tSH\t\n"
+                "0000005678-26-000001\t1\tBETA CORP\tCOM\t444444444\t2500\t400\tSH\t\n"
+            ),
+        }
+        payload = io.BytesIO()
+        with zipfile.ZipFile(payload, "w", zipfile.ZIP_DEFLATED) as archive:
+            for name, content in files.items():
+                archive.writestr(name, content)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir)
+            index = {"investors": [], "activities": []}
+            imported = import_bulk_13f_zip(
+                payload.getvalue(),
+                output,
+                index,
+                "https://www.sec.gov/example_form13f.zip",
+            )
+            self.assertEqual(imported, 2)
+            self.assertEqual(len(index["investors"]), 2)
+            example = next(item for item in index["investors"] if item["cik"] == "1234")
+            self.assertEqual(example["name"], "Example Capital LLC")
+            self.assertEqual(example["latestReportPeriod"], "2026-09-30")
+            portfolio_path = output / example["portfolios"][0]["portfolioPath"]
+            self.assertTrue(portfolio_path.exists())
+            portfolio = json.loads(portfolio_path.read_text(encoding="utf-8"))
+            self.assertEqual(portfolio["holdingsCount"], 1)
+            self.assertEqual(portfolio["portfolioValueUsd"], 1_250_000)
+            self.assertEqual(portfolio["holdings"][0]["issuer"], "ACME INC")
+            self.assertTrue(portfolio["filingUrl"].endswith("0000001234-26-000001-index.htm"))
+            self.assertEqual(index["bulk13fDataset"], "https://www.sec.gov/example_form13f.zip")
+
+    def test_bulk_accessions_are_normalised_for_archive_paths(self):
+        self.assertEqual(normalize_accession("000000123426000001"), "0000001234-26-000001")
+        self.assertEqual(normalize_accession("0000001234-26-000001"), "0000001234-26-000001")
 
     def test_report_period_can_be_extracted_from_cover_document(self):
         document = "<edgarSubmission><reportCalendarOrQuarter>2025-09-30</reportCalendarOrQuarter></edgarSubmission>"
