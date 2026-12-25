@@ -1,0 +1,89 @@
+import unittest
+
+from scripts.peachinvestor.update_feed import (
+    extract_report_period,
+    parse_13f_xml,
+    parse_atom_feed,
+    parse_form4_xml,
+)
+
+
+class PeachInvestorSECParsingTests(unittest.TestCase):
+    def test_atom_feed_extracts_accession_from_unpadded_archive_cik(self):
+        payload = b"""<?xml version="1.0" encoding="UTF-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <entry>
+            <title>4 - ACME CORP. (0001234567) (Issuer)</title>
+            <link href="https://www.sec.gov/Archives/edgar/data/1234567/000123456725000001/0001234567-25-000001-index.htm" />
+            <summary>Filed: 2025-02-03</summary>
+            <updated>2025-02-03T14:02:00-05:00</updated>
+          </entry>
+        </feed>"""
+        entries = parse_atom_feed(payload)
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["cik"], "1234567")
+        self.assertEqual(entries[0]["accession"], "0001234567-25-000001")
+        self.assertEqual(entries[0]["form"], "4")
+        self.assertEqual(entries[0]["filedAt"], "2025-02-03")
+        self.assertTrue(entries[0]["filingUrl"].startswith("https://www.sec.gov/"))
+
+    def test_form4_reads_nested_value_elements_and_computes_transaction_value(self):
+        payload = b"""<?xml version="1.0"?>
+        <ownershipDocument>
+          <issuer><issuerName>Acme Corporation</issuerName><issuerTradingSymbol>ACME</issuerTradingSymbol></issuer>
+          <reportingOwner><reportingOwnerId><rptOwnerName>Jane Doe</rptOwnerName><rptOwnerCik>0000001234</rptOwnerCik></reportingOwnerId></reportingOwner>
+          <nonDerivativeTable><nonDerivativeTransaction>
+            <securityTitle><value>Common Stock</value></securityTitle>
+            <transactionDate><value>2025-02-01</value></transactionDate>
+            <transactionCoding><transactionCode><value>P</value></transactionCode></transactionCoding>
+            <transactionAmounts>
+              <transactionShares><value>10</value></transactionShares>
+              <transactionPricePerShare><value>12.50</value></transactionPricePerShare>
+            </transactionAmounts>
+            <postTransactionAmounts><sharesOwnedFollowingTransaction><value>110</value></sharesOwnedFollowingTransaction></postTransactionAmounts>
+            <ownershipNature><directOrIndirectOwnership><value>D</value></directOrIndirectOwnership></ownershipNature>
+          </nonDerivativeTransaction></nonDerivativeTable>
+        </ownershipDocument>"""
+        filing = {"company": "Acme Corporation", "cik": "1234", "accession": "0000001234-25-000001", "form": "4"}
+        parsed = parse_form4_xml(payload, filing)
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed["issuerName"], "Acme Corporation")
+        self.assertEqual(parsed["symbol"], "ACME")
+        self.assertEqual(parsed["ownerName"], "Jane Doe")
+        transaction = parsed["transactions"][0]
+        self.assertEqual(transaction["code"], "P")
+        self.assertEqual(transaction["action"], "Open-market purchase")
+        self.assertEqual(transaction["date"], "2025-02-01")
+        self.assertEqual(transaction["shares"], 10)
+        self.assertEqual(transaction["price"], 12.5)
+        self.assertEqual(transaction["valueUsd"], 125)
+        self.assertEqual(transaction["sharesAfter"], 110)
+        self.assertEqual(transaction["ownership"], "D")
+
+    def test_13f_information_table_converts_reported_thousands_to_dollars(self):
+        payload = b"""<?xml version="1.0"?>
+        <edgarSubmission>
+          <coverPage><reportCalendarOrQuarter>2025-12-31</reportCalendarOrQuarter></coverPage>
+          <informationTable><infoTable>
+            <nameOfIssuer>APPLE INC</nameOfIssuer>
+            <titleOfClass>COM</titleOfClass>
+            <cusip>037833100</cusip>
+            <value>125000</value>
+            <shrsOrPrnAmt><sshPrnamt>1000000</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+          </infoTable></informationTable>
+        </edgarSubmission>"""
+        holdings, report_period = parse_13f_xml(payload)
+        self.assertEqual(report_period, "2025-12-31")
+        self.assertEqual(len(holdings), 1)
+        self.assertEqual(holdings[0]["issuer"], "APPLE INC")
+        self.assertEqual(holdings[0]["cusip"], "037833100")
+        self.assertEqual(holdings[0]["shares"], 1_000_000)
+        self.assertEqual(holdings[0]["valueUsd"], 125_000_000)
+
+    def test_report_period_can_be_extracted_from_cover_document(self):
+        document = "<edgarSubmission><reportCalendarOrQuarter>2025-09-30</reportCalendarOrQuarter></edgarSubmission>"
+        self.assertEqual(extract_report_period(document), "2025-09-30")
+
+
+if __name__ == "__main__":
+    unittest.main()
