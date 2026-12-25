@@ -17,7 +17,7 @@ test("PeachInvestor page exposes three SEC research sections and clear disclosur
  assert.ok(page.includes('rel="canonical" href="https://teampeach.org/tools/peachinvestor/"'));
  assert.ok(page.includes("application/ld+json"));
  assert.ok(page.includes("/css/peachinvestor.css?v=2"),"updated PeachInvestor styles must bypass immutable v1 cache");
- assert.ok(page.includes("/js/peachinvestor.js?v=2"),"updated PeachInvestor script must bypass immutable v1 cache");
+ assert.ok(page.includes("/js/peachinvestor.js?v=3"),"updated PeachInvestor script must bypass immutable v2 cache");
 });
 
 test("PeachInvestor browser processing uses the static public data feed, not a server API",()=>{
@@ -26,6 +26,8 @@ test("PeachInvestor browser processing uses the static public data feed, not a s
  assert.match(script,/localStorage\.setItem\("tp_peachinvestor_watchlist"/);
  assert.match(script,/function comparePortfolios/);
  assert.match(script,/function exportCsv/);
+ assert.match(script,/Portfolio and holding values are shown in US dollars as reported/);
+ assert.doesNotMatch(script,/Form 13F values are reported in thousands/);
  assert.match(script,/No reported positions match that filter/);
  assert.match(script,/The SEC filing collector has not published its first update yet/);
  assert.match(script,/pi-refresh-feed/);
