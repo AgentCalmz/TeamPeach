@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-\"""Collect public SEC EDGAR investment disclosures for PeachInvestor.
+"""Collect public SEC EDGAR investment disclosures for PeachInvestor.
 
 The collector runs in GitHub Actions. It publishes static JSON only; the
 TeamPeach visitor's browser performs search, filtering and comparisons.
 No SEC API key, database, Worker or application server is required.
-\"""
+"""
 
 from __future__ import annotations
 
