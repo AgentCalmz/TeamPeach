@@ -48,5 +48,5 @@ test("PeachInvestor collector identifies SEC filings and observes fair-access pa
  assert.match(collector,/13F-HR/);
  assert.match(collector,/SC 13D/);
  assert.match(collector,/SC 13G/);
- assert.match(collector,/Form 4/);
+ assert.match(collector,/\("4", "only", "insider", 1\)/);
 });
