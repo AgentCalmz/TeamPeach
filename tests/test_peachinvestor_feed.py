@@ -86,7 +86,7 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
         self.assertEqual(holdings[0]["issuer"], "APPLE INC")
         self.assertEqual(holdings[0]["cusip"], "037833100")
         self.assertEqual(holdings[0]["shares"], 1_000_000)
-        self.assertEqual(holdings[0]["valueUsd"], 125_000_000)
+        self.assertEqual(holdings[0]["valueUsd"], 125_000)
 
     def test_bulk_13f_dataset_indexes_all_selected_managers_and_their_latest_original_report(self):
         files = {
@@ -135,17 +135,68 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
             self.assertTrue(portfolio_path.exists())
             portfolio = json.loads(portfolio_path.read_text(encoding="utf-8"))
             self.assertEqual(portfolio["holdingsCount"], 1)
-            self.assertEqual(portfolio["portfolioValueUsd"], 1_250_000)
+            self.assertEqual(portfolio["portfolioValueUsd"], 1_250)
             self.assertEqual(portfolio["holdings"][0]["issuer"], "ACME INC")
             self.assertTrue(portfolio["filingUrl"].endswith("0000001234-26-000001-index.htm"))
             self.assertEqual(index["bulk13fDataset"], "https://www.sec.gov/example_form13f.zip")
             self.assertEqual(index["bulk13fManagerLimit"], 2500)
+            self.assertEqual(index["bulk13fValueUnitVersion"], 2)
+            self.assertEqual(portfolio["valueUnits"], "USD")
 
     def test_quarterly_dataset_reimports_when_manager_index_limit_increases(self):
         url = "https://www.sec.gov/example_form13f.zip"
         self.assertTrue(bulk_13f_dataset_needs_import({"bulk13fDataset": url, "bulk13fManagerLimit": 1000}, url))
-        self.assertFalse(bulk_13f_dataset_needs_import({"bulk13fDataset": url, "bulk13fManagerLimit": 2500}, url))
+        self.assertTrue(bulk_13f_dataset_needs_import({"bulk13fDataset": url, "bulk13fManagerLimit": 2500}, url))
+        self.assertFalse(bulk_13f_dataset_needs_import({"bulk13fDataset": url, "bulk13fManagerLimit": 2500, "bulk13fValueUnitVersion": 2}, url))
         self.assertTrue(bulk_13f_dataset_needs_import({"bulk13fDataset": "old.zip", "bulk13fManagerLimit": 2500}, url))
+
+
+    def test_existing_portfolio_summary_is_refreshed_when_reimported(self):
+        from scripts.peachinvestor.update_feed import add_investor
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir)
+            index = {
+                "investors": [{
+                    "cik": "1234",
+                    "name": "Example Capital",
+                    "portfolios": [{
+                        "accession": "0000001234-26-000001",
+                        "form": "13F-HR",
+                        "filedAt": "2026-11-16",
+                        "reportPeriod": "2026-09-30",
+                        "portfolioPath": "portfolios/old.json",
+                        "portfolioValueUsd": 1250000,
+                        "holdingsCount": 1,
+                        "filingUrl": "https://www.sec.gov/old",
+                    }],
+                }],
+            }
+            portfolio = {
+                "investorName": "Example Capital",
+                "accession": "0000001234-26-000001",
+                "form": "13F-HR",
+                "filedAt": "2026-11-16",
+                "reportPeriod": "2026-09-30",
+                "portfolioValueUsd": 1250,
+                "holdingsCount": 1,
+                "holdings": [],
+            }
+            filing = {
+                "cik": "1234",
+                "accession": "0000001234-26-000001",
+                "accessionNoDash": "000000123426000001",
+                "form": "13F-HR",
+                "filedAt": "2026-11-16",
+                "filingUrl": "https://www.sec.gov/new",
+            }
+            add_investor(index, filing, portfolio, output)
+            investor = index["investors"][0]
+            self.assertEqual(len(investor["portfolios"]), 1)
+            self.assertEqual(investor["portfolioValueUsd"], 1250)
+            self.assertEqual(investor["portfolios"][0]["portfolioValueUsd"], 1250)
+            refreshed = json.loads((output / "portfolios/1234-000000123426000001.json").read_text(encoding="utf-8"))
+            self.assertEqual(refreshed["portfolioValueUsd"], 1250)
 
     def test_bulk_accessions_are_normalised_for_archive_paths(self):
         self.assertEqual(normalize_accession("000000123426000001"), "0000001234-26-000001")
