@@ -205,7 +205,7 @@
    $("pi-detail-metrics").replaceChildren(metric(formatMoney(current.portfolioValueUsd),"Reported portfolio value"),metric(formatNumber(state.holdings.length),"Reported positions"),metric(current.reportPeriod?formatDate(current.reportPeriod):"Not extracted","Quarter-end report date"));
    renderCompare(current,previous);
    $("pi-holdings-search").value="";$("pi-holdings-sort").value="value";$("pi-export-csv").disabled=!state.holdings.length;renderHoldingRows();
-   $("pi-detail-footnote").textContent="Form 13F values are reported in thousands of US dollars in the SEC information table and are converted here to dollars. Filing period: "+(current.reportPeriod?formatDate(current.reportPeriod):"not extracted from the filing")+". The filing may be amended; check the SEC source for the authoritative document.";
+   $("pi-detail-footnote").textContent="Portfolio and holding values are shown in US dollars as reported in the current SEC filing dataset. Filing period: "+(current.reportPeriod?formatDate(current.reportPeriod):"not extracted from the filing")+". Holdings may be truncated in this display when a filing is unusually large; check the original SEC document for the complete, authoritative filing.";
    setNotice("Loaded "+state.holdings.length+" reported positions for "+(investor.name||"this manager")+".","success");
   }catch(error){
    $("pi-detail-head").replaceChildren(el("h3","","Portfolio unavailable"));

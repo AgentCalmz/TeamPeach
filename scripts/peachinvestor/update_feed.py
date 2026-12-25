@@ -349,7 +349,7 @@ def parse_13f_xml(payload: bytes | str) -> tuple[list[dict[str, Any]], str]:
         put_call = child_text(node, "putCall")
         if not issuer and not cusip:
             continue
-        value_usd = round(raw_value * 1000) if raw_value is not None else None
+        value_usd = round(raw_value) if raw_value is not None else None
         holdings.append({
             "issuer": clean_text(issuer, 180),
             "titleOfClass": clean_text(title, 100),
@@ -396,6 +396,7 @@ def parse_13f_portfolio(filing: dict[str, Any], investor_name: str) -> dict[str,
     total_value = sum(number for number in (item["valueUsd"] for item in holdings) if number is not None)
     return {
         "schemaVersion": SCHEMA_VERSION,
+        "valueUnits": "USD",
         "cik": filing["cik"],
         "investorName": clean_text(investor_name or filing.get("company") or "Institutional manager", 200),
         "accession": filing["accession"],
@@ -477,17 +478,25 @@ def add_investor(index: dict[str, Any], filing: dict[str, Any], portfolio: dict[
         investor = {"cik": cik, "name": portfolio["investorName"], "portfolios": []}
         investors.append(investor)
     history = investor.setdefault("portfolios", [])
-    if not any(item.get("accession") == filing["accession"] for item in history):
-        history.append({
-            "accession": filing["accession"],
-            "form": filing["form"],
-            "filedAt": filing.get("filedAt", ""),
-            "reportPeriod": portfolio.get("reportPeriod"),
-            "portfolioPath": relative_path,
-            "portfolioValueUsd": portfolio["portfolioValueUsd"],
-            "holdingsCount": portfolio["holdingsCount"],
-            "filingUrl": filing["filingUrl"],
-        })
+    portfolio_summary = {
+        "accession": filing["accession"],
+        "form": filing["form"],
+        "filedAt": filing.get("filedAt", ""),
+        "reportPeriod": portfolio.get("reportPeriod"),
+        "portfolioPath": relative_path,
+        "portfolioValueUsd": portfolio["portfolioValueUsd"],
+        "holdingsCount": portfolio["holdingsCount"],
+        "filingUrl": filing["filingUrl"],
+    }
+    existing_summary = next(
+        (item for item in history if item.get("accession") == filing["accession"]),
+        None,
+    )
+    if existing_summary is None:
+        history.append(portfolio_summary)
+    else:
+        # Re-imports can correct filing values or refresh a portfolio parser.
+        existing_summary.update(portfolio_summary)
     history.sort(key=lambda item: str(item.get("filedAt") or ""), reverse=True)
     investor["portfolios"] = history[:3]
     latest = investor["portfolios"][0]
@@ -611,7 +620,7 @@ def import_bulk_13f_zip(
                 "cusip": cusip,
                 "shares": shares,
                 "shareType": clean_text(row.get("SSHPRNAMTTYPE", ""), 10),
-                "valueUsd": round(raw_value * 1000) if raw_value is not None else None,
+                "valueUsd": round(raw_value) if raw_value is not None else None,
                 "putCall": clean_text(row.get("PUTCALL", ""), 10),
             })
 
@@ -626,6 +635,7 @@ def import_bulk_13f_zip(
         )
         portfolio = {
             "schemaVersion": SCHEMA_VERSION,
+            "valueUnits": "USD",
             "sourceDataset": dataset_url,
             "cik": filing["cik"],
             "investorName": name,
@@ -657,6 +667,7 @@ def import_bulk_13f_zip(
         raise ValueError("The SEC 13F dataset did not contain usable information tables")
     index["bulk13fDataset"] = dataset_url
     index["bulk13fManagerLimit"] = MAX_INVESTORS
+    index["bulk13fValueUnitVersion"] = 2
     index["bulk13fImportedAt"] = utc_now()
     return imported
 
@@ -666,7 +677,11 @@ def bulk_13f_dataset_needs_import(index: dict[str, Any], dataset_url: str) -> bo
         imported_limit = int(index.get("bulk13fManagerLimit") or 0)
     except (TypeError, ValueError):
         imported_limit = 0
-    return dataset_url != index.get("bulk13fDataset") or imported_limit < MAX_INVESTORS
+    try:
+        unit_version = int(index.get("bulk13fValueUnitVersion") or 0)
+    except (TypeError, ValueError):
+        unit_version = 0
+    return dataset_url != index.get("bulk13fDataset") or imported_limit < MAX_INVESTORS or unit_version < 2
 
 
 def import_latest_bulk_13f_dataset(output: Path, index: dict[str, Any]) -> int:
