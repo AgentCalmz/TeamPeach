@@ -25,7 +25,7 @@ The quarterly bulk dataset supplies searchable Form 13F institutional managers a
 - A position difference between two 13F reports is a reported holding change, not proof of a particular buy, sell or current position.
 - 13F data does not show every asset or short position held by a manager.
 
-Every user-facing record should preserve its report period, filing date and original SEC filing link. Do not market this tool as showing private or live trades.
+Every user-facing record should preserve its report period, filing date and original SEC filing link. The current SEC 2026 quarterly information-table values are already dollar amounts; do not multiply those values by 1,000. The importer records the value unit version and reprocesses the same quarterly ZIP when that parsing rule changes. Do not market this tool as showing private or live trades.
 
 ## Repository visibility
 
