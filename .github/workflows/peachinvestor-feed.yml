@@ -1,6 +1,12 @@
 name: PeachInvestor SEC disclosure feed
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/peachinvestor-feed.yml'
+      - 'scripts/peachinvestor/**'
+      - 'tests/test_peachinvestor_feed.py'
   schedule:
     # SEC EDGAR is monitored every 15 minutes on weekdays.
     - cron: "*/15 * * * 1-5"
