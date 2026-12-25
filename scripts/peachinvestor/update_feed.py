@@ -515,6 +515,7 @@ def collect(output: Path) -> dict[str, Any]:
         ("SC 13D", "include", "ownership", 1),
         ("SC 13G", "include", "ownership", 1),
         ("13F-HR", "include", "institutional", 5),
+        ("13F-HR/A", "include", "institutional", 2),
     ]
     new_data = False
     new_filings: list[tuple[dict[str, Any], str]] = []
@@ -552,7 +553,7 @@ def collect(output: Path) -> dict[str, Any]:
                         break
             except Exception:
                 activity["parseStatus"] = "unavailable"
-        elif kind == "institutional" and filing["form"] == "13F-HR":
+        elif kind == "institutional" and filing["form"].startswith("13F-HR"):
             if filing["accession"] not in portfolio_accessions:
                 if processed_13f >= 15:
                     # Leave excess 13F filings for a later run.
