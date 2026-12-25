@@ -514,8 +514,8 @@ def collect(output: Path) -> dict[str, Any]:
         ("4", "only", "insider", 1),
         ("SC 13D", "include", "ownership", 1),
         ("SC 13G", "include", "ownership", 1),
-        ("13F-HR", "include", "institutional", 5),
-        ("13F-HR/A", "include", "institutional", 2),
+        ("13F-HR", "include", "institutional", 10),
+        ("13F-HR/A", "include", "institutional", 5),
     ]
     new_data = False
     new_filings: list[tuple[dict[str, Any], str]] = []
@@ -529,13 +529,13 @@ def collect(output: Path) -> dict[str, Any]:
             warnings.append("The " + form_type + " filing feed could not be refreshed (" + type(exc).__name__ + ").")
     new_filings.sort(key=lambda pair: str(pair[0].get("filedAt") or ""), reverse=True)
 
-    # Keep work bounded. Subsequent scheduled runs continue through the latest SEC feed pages.
+    # Process a larger batch so the searchable manager index fills quickly, while keeping requests paced.
     processed_13f = 0
     processed_form4 = 0
     for filing, kind in new_filings:
         activity = make_activity(filing, kind)
         if kind == "insider":
-            if processed_form4 >= 25:
+            if processed_form4 >= 50:
                 # Leave this accession out of the index so a later scheduled run
                 # can parse it instead of permanently recording a metadata-only row.
                 continue
@@ -555,7 +555,7 @@ def collect(output: Path) -> dict[str, Any]:
                 activity["parseStatus"] = "unavailable"
         elif kind == "institutional" and filing["form"].startswith("13F-HR"):
             if filing["accession"] not in portfolio_accessions:
-                if processed_13f >= 15:
+                if processed_13f >= 100:
                     # Leave excess 13F filings for a later run.
                     continue
                 processed_13f += 1
