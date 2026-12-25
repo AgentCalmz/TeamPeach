@@ -1,4 +1,4 @@
-"#!/usr/bin/env python3
+#!/usr/bin/env python3
 \"""Collect public SEC EDGAR investment disclosures for PeachInvestor.
 
 The collector runs in GitHub Actions. It publishes static JSON only; the
