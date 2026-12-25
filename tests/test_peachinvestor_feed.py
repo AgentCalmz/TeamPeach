@@ -85,5 +85,16 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
         self.assertEqual(extract_report_period(document), "2025-09-30")
 
 
+    def test_collector_processes_a_large_but_bounded_batch_each_run(self):
+        import inspect
+        from scripts.peachinvestor import update_feed
+
+        source = inspect.getsource(update_feed.collect)
+        self.assertIn('("13F-HR", "include", "institutional", 10)', source)
+        self.assertIn('("13F-HR/A", "include", "institutional", 5)', source)
+        self.assertIn("processed_13f >= 100", source)
+        self.assertIn("processed_form4 >= 50", source)
+
+
 if __name__ == "__main__":
     unittest.main()
