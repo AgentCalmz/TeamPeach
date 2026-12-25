@@ -113,7 +113,7 @@ test("domain intelligence prioritises new-domain discovery with transparent busi
  assert.match(script,/\/v1\/domain\?domain=/,"the secondary exact-domain lookup should remain available");
 });
 
-test("the public tools catalogue consistently reports eight published tools",()=>{
+test("the public tools catalogue consistently reports nine published tools",()=>{
  const page=read("public/tools/index.html");
  assert.ok(page.includes("<strong>09</strong>"));
  assert.match(page,/"numberOfItems"\s*:\s*9/);
@@ -140,7 +140,7 @@ test("homepage metadata and answer copy describe the complete published tools co
  assert.match(html,/<title>TeamPeach \| Practical AI Tools, Business Research &amp; Automation<\/title>/);
  assert.match(html,/nine TeamPeach AI and business tools/i);
  assert.match(html,/property="og:locale" content="en_NG"/);
- assert.match(html,/job discovery, domain intelligence, business research, market trends and brand protection/i);
+ assert.match(html,/job discovery, domain intelligence, investor research, market trends and brand protection/i);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(item=>JSON.parse(item[1]));
  assert.ok(schemas.some(item=>item["@type"]==="Organization"&&item.areaServed?.name==="Nigeria"));
  assert.ok(schemas.some(item=>item["@type"]==="WebSite"&&item.inLanguage==="en-NG"));
