@@ -31,7 +31,7 @@
   $("pi-stat-insiders").textContent=formatNumber(activity.filter(item=>item.kind==="insider").length);
   $("pi-stat-ownership").textContent=formatNumber(activity.filter(item=>item.kind==="ownership").length);
   $("pi-updated-at").textContent=index.updatedAt?fullDate(index.updatedAt):"No update yet";
-  $("pi-feed-status").textContent=index.updatedAt?"SEC filing data loaded. Latest indexed update: "+fullDate(index.updatedAt)+".":"The data feed is online but has not recorded a filing yet.";
+  $("pi-feed-status").textContent=index.updatedAt?"SEC filing data loaded. Latest indexed update: "+fullDate(index.updatedAt)+".":"The first SEC filing collection has not run yet.";
   $("pi-status-dot").classList.toggle("is-live",Boolean(index.updatedAt));
   $("pi-watch-count").textContent=String(state.watch.size);
  }
@@ -63,7 +63,15 @@
   else if(state.sort==="value")investors.sort((a,b)=>number(b.portfolioValueUsd)-number(a.portfolioValueUsd));
   else investors.sort((a,b)=>String(b.latestFiledAt||"").localeCompare(String(a.latestFiledAt||"")));
   $("pi-results-count").textContent=investors.length+" managers in the current index";
-  if(!investors.length){noResults(results,state.watchOnly&&!state.watch.size?"Your watchlist is empty. Select the star on an investor to save it on this device.":query?"No managers match that search. Try another name or CIK.":"The first institutional filing collection is still being prepared. The scheduled SEC collection will populate this list.");return;}
+  if(!investors.length){
+   let message;
+   if(!state.index.updatedAt)message="The SEC filing collector has not published its first update yet. The first collection is pending; use Refresh data to check again.";
+   else if(state.watchOnly&&!state.watch.size)message="Your watchlist is empty. Select the star on an investor to save it on this device.";
+   else if(state.watchOnly)message="No saved investors match this view. Turn off the Watchlist filter or add an investor to your list.";
+   else if(query)message="No indexed managers match “"+state.query+"”. Try another name or CIK, or check again after the next SEC collection.";
+   else message="No institutional portfolios are available in the current index yet. Refresh the SEC data feed to check for new filings.";
+   noResults(results,message);return;
+  }
   results.replaceChildren();investors.slice(0,300).forEach(item=>results.append(renderInvestorCard(item)));
  }
  function activityMatches(item,query){return matchesQuery([item.company,item.issuerName,item.symbol,item.ownerName,item.filerName,item.cik,item.form,item.title],query);}
@@ -94,7 +102,13 @@
   const kind=state.tab==="insiders"?"insider":"ownership";
   const items=all.filter(item=>item.kind===kind&&activityMatches(item,query)).sort((a,b)=>String(b.filedAt||"").localeCompare(String(a.filedAt||"")));
   $("pi-results-count").textContent=items.length+" disclosures in the current index";
-  if(!items.length){noResults(results,query?"No disclosures match that search. Try a company name, ticker or reporting person.":kind==="insider"?"No Form 4 filings have been indexed yet. New disclosures appear after the SEC publishes them.":"No Schedule 13D or 13G filings have been indexed yet.");return;}
+  if(!items.length){
+   let message;
+   if(!state.index.updatedAt)message="The SEC filing collector has not published its first update yet. The first collection is pending; use Refresh data to check again.";
+   else if(query)message="No indexed disclosures match “"+state.query+"”. Try a company name, ticker, filer or reporting person.";
+   else message=kind==="insider"?"No Form 4 filings are available in the current index yet. Check again after the next SEC collection.":"No Schedule 13D or 13G filings are available in the current index yet. Check again after the next SEC collection.";
+   noResults(results,message);return;
+  }
   results.replaceChildren();items.slice(0,250).forEach(item=>results.append(renderActivityCard(item)));
  }
  function render(){
@@ -109,12 +123,15 @@
   return response.json();
  }
  async function loadIndex(){
+  const refreshButton=$("pi-refresh-feed");
+  if(refreshButton){refreshButton.disabled=true;refreshButton.textContent="Refreshing…";}
   try{
    const index=await fetchJson(FEED_BASE+"/index.json?ts="+Date.now());
    if(!index||index.schemaVersion!==1)throw new Error("The feed format is not recognised.");
    state.index=index;setStats();
    const warnings=Array.isArray(index.warnings)?index.warnings:[];
-   if(warnings.length)setNotice("The latest SEC collection completed with a source warning. Some filing categories may be less current than others.", "error");
+   if(!index.updatedAt)setNotice("The SEC filing collector has not published its first update yet. The initial data collection is pending.", "error");
+   else if(warnings.length)setNotice("The latest SEC collection completed with a source warning. Some filing categories may be less current than others.", "error");
    else setNotice("Showing public disclosures indexed by TeamPeach. Open any SEC source link to verify the original filing.", "success");
    render();
   }catch(error){
@@ -124,6 +141,8 @@
    setNotice("The SEC disclosure feed is not available yet. The page is ready; check again after the first scheduled GitHub collection completes.", "error");
    noResults($("pi-investor-results"),"The public SEC index has not been published yet. Please check again after the first scheduled collection.");
    $("pi-stat-investors").textContent="—";$("pi-stat-insiders").textContent="—";$("pi-stat-ownership").textContent="—";
+  }finally{
+   if(refreshButton){refreshButton.disabled=false;refreshButton.textContent="↻ Refresh data";}
   }
  }
  function safePortfolioPath(path){
@@ -211,6 +230,7 @@
  $("pi-holdings-search").addEventListener("input",renderHoldingRows);
  $("pi-holdings-sort").addEventListener("change",renderHoldingRows);
  $("pi-export-csv").addEventListener("click",exportCsv);
+ $("pi-refresh-feed").addEventListener("click",loadIndex);
  document.addEventListener("click",event=>{
   const watch=event.target.closest("[data-watch-cik]");if(watch){const cik=watch.dataset.watchCik;if(state.watch.has(cik))state.watch.delete(cik);else state.watch.add(cik);persistWatch();render();return;}
   const open=event.target.closest("[data-open-cik]");if(open)openInvestor(open.dataset.openCik);
