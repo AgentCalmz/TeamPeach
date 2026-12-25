@@ -9,7 +9,9 @@ No SEC API key, database, Worker or application server is required.
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime as dt
+import io
 import html
 import json
 import os
@@ -20,6 +22,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -500,6 +503,184 @@ def add_investor(index: dict[str, Any], filing: dict[str, Any], portfolio: dict[
     del investors[MAX_INVESTORS:]
 
 
+def normalize_accession(value: str) -> str:
+    value = clean_text(value, 40)
+    digits = re.sub(r"\D", "", value)
+    if len(digits) == 18:
+        return digits[:10] + "-" + digits[10:12] + "-" + digits[12:]
+    return value
+
+
+def parse_sec_date(value: str) -> str:
+    value = (value or "").strip()
+    if not value:
+        return ""
+    for pattern in ("%d-%b-%Y", "%Y-%m-%d", "%m/%d/%Y"):
+        try:
+            return dt.datetime.strptime(value.upper(), pattern).date().isoformat()
+        except ValueError:
+            continue
+    return ""
+
+
+def zip_tsv_rows(archive: zipfile.ZipFile, filename: str):
+    member = next(
+        (name for name in archive.namelist() if Path(name).name.upper() == filename.upper()),
+        None,
+    )
+    if not member:
+        raise ValueError("SEC 13F dataset is missing " + filename)
+    with archive.open(member, "r") as raw:
+        text_stream = io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")
+        yield from csv.DictReader(text_stream, delimiter="\t")
+
+
+def import_bulk_13f_zip(
+    payload: bytes,
+    output: Path,
+    index: dict[str, Any],
+    dataset_url: str,
+) -> int:
+    """Import the SEC quarterly Form 13F bulk dataset into per-manager JSON files."""
+    with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+        submissions: dict[str, dict[str, Any]] = {}
+        for row in zip_tsv_rows(archive, "SUBMISSION.tsv"):
+            form = clean_text(row.get("SUBMISSIONTYPE", "")).upper()
+            if form != "13F-HR":
+                # Only original holdings reports are used for the broad baseline.
+                # Amendments are collected separately through the current-filing feed.
+                continue
+            cik_raw = clean_text(row.get("CIK", ""))
+            accession = normalize_accession(row.get("ACCESSION_NUMBER", ""))
+            report_period = parse_sec_date(row.get("PERIODOFREPORT", ""))
+            filed_at = parse_sec_date(row.get("FILING_DATE", ""))
+            if not cik_raw or not accession or not report_period or not filed_at:
+                continue
+            try:
+                cik = str(int(cik_raw))
+            except ValueError:
+                continue
+            candidate = {
+                "cik": cik,
+                "accession": accession,
+                "accessionNoDash": re.sub(r"\D", "", accession),
+                "form": form,
+                "filedAt": filed_at,
+                "reportPeriod": report_period,
+            }
+            previous = submissions.get(cik)
+            if previous is None or (report_period, filed_at) > (previous["reportPeriod"], previous["filedAt"]):
+                submissions[cik] = candidate
+
+        if not submissions:
+            raise ValueError("The SEC 13F dataset contained no original 13F-HR submissions")
+
+        # Keep the latest filing managers first, within the supported public index size.
+        selected = sorted(
+            submissions.values(),
+            key=lambda item: (item["filedAt"], item["reportPeriod"]),
+            reverse=True,
+        )[:MAX_INVESTORS]
+        selected_accessions = {item["accession"] for item in selected}
+        filing_names: dict[str, str] = {}
+        for row in zip_tsv_rows(archive, "COVERPAGE.tsv"):
+            accession = clean_text(row.get("ACCESSION_NUMBER", ""))
+            if accession not in selected_accessions:
+                continue
+            name = clean_text(row.get("FILINGMANAGER_NAME", ""), 200)
+            if name:
+                filing_names[accession] = name
+
+        holdings_by_accession: dict[str, list[dict[str, Any]]] = {
+            accession: [] for accession in selected_accessions
+        }
+        for row in zip_tsv_rows(archive, "INFOTABLE.tsv"):
+            accession = clean_text(row.get("ACCESSION_NUMBER", ""))
+            holdings = holdings_by_accession.get(accession)
+            if holdings is None or len(holdings) >= MAX_HOLDINGS_PER_PORTFOLIO:
+                continue
+            issuer = clean_text(row.get("NAMEOFISSUER", ""), 180)
+            cusip = clean_text(row.get("CUSIP", ""), 20)
+            if not issuer and not cusip:
+                continue
+            raw_value = parse_number(row.get("VALUE", ""))
+            shares = parse_number(row.get("SSHPRNAMT", ""))
+            holdings.append({
+                "issuer": issuer,
+                "titleOfClass": clean_text(row.get("TITLEOFCLASS", ""), 100),
+                "cusip": cusip,
+                "shares": shares,
+                "shareType": clean_text(row.get("SSHPRNAMTTYPE", ""), 10),
+                "valueUsd": round(raw_value * 1000) if raw_value is not None else None,
+                "putCall": clean_text(row.get("PUTCALL", ""), 10),
+            })
+
+    imported = 0
+    for filing in selected:
+        holdings = holdings_by_accession.get(filing["accession"], [])
+        if not holdings:
+            continue
+        name = filing_names.get(filing["accession"], "Institutional manager " + filing["cik"])
+        total_value = sum(
+            value for value in (item["valueUsd"] for item in holdings) if value is not None
+        )
+        portfolio = {
+            "schemaVersion": SCHEMA_VERSION,
+            "sourceDataset": dataset_url,
+            "cik": filing["cik"],
+            "investorName": name,
+            "accession": filing["accession"],
+            "form": filing["form"],
+            "filedAt": filing["filedAt"],
+            "reportPeriod": filing["reportPeriod"],
+            "filingUrl": "",
+            "portfolioValueUsd": round(total_value),
+            "holdingsCount": len(holdings),
+            "holdingsTruncated": len(holdings) >= MAX_HOLDINGS_PER_PORTFOLIO,
+            "holdings": holdings,
+        }
+        filing_base = (
+            SEC_ARCHIVES + "/" + filing["cik"] + "/" + filing["accessionNoDash"]
+        )
+        filing_url = filing_base + "/" + filing["accession"] + "-index.htm"
+        portfolio["filingUrl"] = filing_url
+        filing_record = {
+            **filing,
+            "company": name,
+            "filingUrl": filing_url,
+            "filingBase": filing_base,
+        }
+        add_investor(index, filing_record, portfolio, output)
+        imported += 1
+
+    if not imported:
+        raise ValueError("The SEC 13F dataset did not contain usable information tables")
+    index["bulk13fDataset"] = dataset_url
+    index["bulk13fImportedAt"] = utc_now()
+    return imported
+
+
+def import_latest_bulk_13f_dataset(output: Path, index: dict[str, Any]) -> int:
+    page_url = "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
+    page = sec_get(page_url, accept="text/html,application/xhtml+xml")
+    html_page = page.decode("utf-8", "ignore")
+    matches = re.findall(r"""href=["']([^"']+_form13f\.zip)["']""", html_page, re.I)
+    dataset_url = next(
+        (
+            urllib.parse.urljoin(page_url, html.unescape(href))
+            for href in matches
+            if "form-13f-data-sets" in href.lower()
+        ),
+        "",
+    )
+    if not dataset_url:
+        raise ValueError("The SEC quarterly 13F dataset download link was not found")
+    if dataset_url == index.get("bulk13fDataset"):
+        return 0
+    payload = sec_get(dataset_url, accept="application/zip,application/octet-stream,*/*")
+    return import_bulk_13f_zip(payload, output, index, dataset_url)
+
+
 def collect(output: Path) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=True)
     index = load_existing(output)
@@ -510,6 +691,13 @@ def collect(output: Path) -> dict[str, Any]:
         for item in investor.get("portfolios", [])
     }
     warnings: list[str] = []
+    bulk_imported = 0
+    try:
+        bulk_imported = import_latest_bulk_13f_dataset(output, index)
+        if bulk_imported:
+            print("Imported " + str(bulk_imported) + " institutional portfolios from the SEC quarterly dataset.")
+    except Exception as exc:
+        warnings.append("The SEC quarterly Form 13F dataset could not be refreshed (" + type(exc).__name__ + ").")
     feeds: list[tuple[str, str, str, int]] = [
         ("4", "only", "insider", 1),
         ("SC 13D", "include", "ownership", 1),
@@ -517,7 +705,7 @@ def collect(output: Path) -> dict[str, Any]:
         ("13F-HR", "include", "institutional", 10),
         ("13F-HR/A", "include", "institutional", 5),
     ]
-    new_data = False
+    new_data = bool(bulk_imported)
     new_filings: list[tuple[dict[str, Any], str]] = []
     for form_type, owner, kind, pages in feeds:
         try:

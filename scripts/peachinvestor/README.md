@@ -5,7 +5,7 @@ PeachInvestor uses public EDGAR disclosures and keeps most user-facing work in t
 ## How updates work
 
 - `.github/workflows/peachinvestor-feed.yml` polls SEC filing feeds every 15 minutes on weekdays.
-- `update_feed.py` uses the official public EDGAR filing feeds and filing archives. It does not require an API key or a database.
+- `update_feed.py` imports the SEC quarterly Form 13F bulk dataset to build a broad manager-and-holdings index, then supplements it with current EDGAR filing feeds and filing archives. The quarterly SEC dataset is refreshed by the SEC every three months. It does not require an API key or a database.
 - The workflow writes static JSON to the `peachinvestor-data` branch. That branch is fetched by the public tool page from `raw.githubusercontent.com`.
 - The browser handles search, sorting, watchlists, portfolio comparisons and CSV exports. The watchlist stays in the visitor's local browser storage.
 - The data branch is intentionally separate from `main`, so routine data refreshes do not trigger the normal TeamPeach application deployment.
@@ -14,7 +14,7 @@ PeachInvestor uses public EDGAR disclosures and keeps most user-facing work in t
 
 The collector sends a descriptive User-Agent with a contact address and pauses between requests. It retries temporary SEC responses and processes a bounded number of filing documents per scheduled run.
 
-The first release indexes recent Form 4 insider filings, Schedule 13D/13G ownership disclosures and Form 13F-HR / 13F-HR/A institutional reports. The information table is saved as a per-filing JSON portfolio.
+The quarterly bulk dataset supplies searchable Form 13F institutional managers and their original quarter-end holdings. Recent Form 13F-HR/A amendments, Form 4 insider filings and Schedule 13D/13G ownership disclosures are supplemented through the current EDGAR feed. Each portfolio is saved as per-filing JSON.
 
 ## Interpret the data carefully
 
