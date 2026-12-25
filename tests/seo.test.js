@@ -138,7 +138,7 @@ test("all nine tool pages expose WebApplication and FAQ structured data",()=>{
 test("homepage metadata and answer copy describe the complete published tools collection",()=>{
  const html=read("public/index.html");
  assert.match(html,/<title>TeamPeach \| Practical AI Tools, Business Research &amp; Automation<\/title>/);
- assert.match(html,/nine TeamPeach AI and business tools/i);
+ assert.match(html,/nine TeamPeach tools/i);
  assert.match(html,/property="og:locale" content="en_NG"/);
  assert.match(html,/job discovery, domain intelligence, investor research, market trends and brand protection/i);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(item=>JSON.parse(item[1]));
