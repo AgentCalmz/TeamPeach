@@ -65,6 +65,21 @@ def child_text(node: ET.Element | None, wanted: str) -> str:
     return ""
 
 
+def field_value(node: ET.Element | None, wanted: str) -> str:
+    """Read a SEC XML value element, supporting text and nested <value> layouts."""
+    if node is None:
+        return ""
+    for field in node.iter():
+        if local_name(field.tag) != wanted:
+            continue
+        for child in list(field):
+            if local_name(child.tag) == "value" and child.text:
+                return child.text.strip()
+        if field.text and field.text.strip():
+            return field.text.strip()
+    return ""
+
+
 def parse_number(value: str) -> float | None:
     value = (value or "").strip().replace(",", "")
     if not value:
@@ -145,7 +160,7 @@ def parse_atom_feed(payload: bytes | str) -> list[dict[str, Any]]:
                     break
         identifier = child_text(entry, "id")
         combined = " ".join((href, identifier, title, summary))
-        accession_match = re.search(r"/(\d{10})/(\d{18})(?:/|[-?])", combined)
+        accession_match = re.search(r"/(\d{1,10})/(\d{18})(?:/|[-?])", combined)
         accession = accession_match.group(2) if accession_match else ""
         cik = str(int(accession_match.group(1))) if accession_match else ""
         if not accession:
@@ -273,13 +288,13 @@ def parse_form4_xml(payload: bytes | str, filing: dict[str, Any]) -> dict[str, A
         kind = local_name(node.tag)
         if kind not in ("nonDerivativeTransaction", "derivativeTransaction"):
             continue
-        security = child_text(node, "securityTitle")
-        code = child_text(node, "transactionCode").upper()
-        date = child_text(node, "transactionDate")
-        shares = parse_number(child_text(node, "transactionShares"))
-        price = parse_number(child_text(node, "transactionPricePerShare"))
-        post_shares = parse_number(child_text(node, "sharesOwnedFollowingTransaction"))
-        direct = child_text(node, "directOrIndirectOwnership")
+        security = field_value(node, "securityTitle")
+        code = field_value(node, "transactionCode").upper()
+        date = field_value(node, "transactionDate")
+        shares = parse_number(field_value(node, "transactionShares"))
+        price = parse_number(field_value(node, "transactionPricePerShare"))
+        post_shares = parse_number(field_value(node, "sharesOwnedFollowingTransaction"))
+        direct = field_value(node, "directOrIndirectOwnership")
         value_usd = round(shares * price, 2) if shares is not None and price is not None else None
         transactions.append({
             "security": clean_text(security, 120),
@@ -519,7 +534,11 @@ def collect(output: Path) -> dict[str, Any]:
     processed_form4 = 0
     for filing, kind in new_filings:
         activity = make_activity(filing, kind)
-        if kind == "insider" and processed_form4 < 25:
+        if kind == "insider":
+            if processed_form4 >= 25:
+                # Leave this accession out of the index so a later scheduled run
+                # can parse it instead of permanently recording a metadata-only row.
+                continue
             processed_form4 += 1
             try:
                 items = archive_items(filing)
@@ -534,8 +553,11 @@ def collect(output: Path) -> dict[str, Any]:
                         break
             except Exception:
                 activity["parseStatus"] = "unavailable"
-        elif kind == "institutional" and filing["form"] == "13F-HR" and processed_13f < 15:
+        elif kind == "institutional" and filing["form"] == "13F-HR":
             if filing["accession"] not in portfolio_accessions:
+                if processed_13f >= 15:
+                    # Leave excess 13F filings for a later run.
+                    continue
                 processed_13f += 1
                 try:
                     portfolio = parse_13f_portfolio(filing, filing.get("company") or "Institutional manager")
