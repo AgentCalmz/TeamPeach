@@ -1,0 +1,52 @@
+"use strict";
+const test=require("node:test");
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.join(__dirname,"..");
+const read=relative=>fs.readFileSync(path.join(root,relative),"utf8");
+
+test("PeachInvestor page exposes three SEC research sections and clear disclosure dates",()=>{
+ const page=read("public/tools/peachinvestor/index.html");
+ for(const value of [
+  "Institutional portfolios","Insider activity","Major ownership",
+  "pi-search-input","pi-investor-results","pi-activity-results",
+  "pi-investor-detail","pi-export-csv","pi-watch-filter",
+  "quarter-end","not a live trading feed"
+ ])assert.ok(page.toLowerCase().includes(value.toLowerCase()),"missing PeachInvestor content: "+value);
+ assert.ok(page.includes('rel="canonical" href="https://teampeach.org/tools/peachinvestor/"'));
+ assert.ok(page.includes("application/ld+json"));
+});
+
+test("PeachInvestor browser processing uses the static public data feed, not a server API",()=>{
+ const script=read("public/js/peachinvestor.js");
+ assert.match(script,/raw\.githubusercontent\.com\/AgentCalmz\/TeamPeach\/peachinvestor-data\/public\/data\/peachinvestor/);
+ assert.match(script,/localStorage\.setItem\("tp_peachinvestor_watchlist"/);
+ assert.match(script,/function comparePortfolios/);
+ assert.match(script,/function exportCsv/);
+ assert.match(script,/No reported positions match that filter/);
+ assert.doesNotMatch(script,/innerHTML\s*=/);
+ assert.doesNotMatch(script,/workers\.dev|supabase|\/api\//i);
+});
+
+test("PeachInvestor scheduled collector publishes data on its separate public branch",()=>{
+ const workflow=read(".github/workflows/peachinvestor-feed.yml");
+ assert.match(workflow,/cron: "\*\/15 \* \* \* 1-5"/);
+ assert.match(workflow,/workflow_dispatch/);
+ assert.match(workflow,/ref: peachinvestor-data/);
+ assert.match(workflow,/git push origin HEAD:peachinvestor-data/);
+ assert.match(workflow,/contents: write/);
+ assert.doesNotMatch(workflow,/cloudflare|wrangler|render/i);
+});
+
+test("PeachInvestor collector identifies SEC filings and observes fair-access pacing",()=>{
+ const collector=read("scripts/peachinvestor/update_feed.py");
+ assert.match(collector,/data\.sec\.gov|www\.sec\.gov/);
+ assert.match(collector,/User-Agent/);
+ assert.match(collector,/REQUEST_INTERVAL_SECONDS\s*=\s*0\.13/);
+ assert.match(collector,/MAX_ACTIVITIES\s*=\s*1200/);
+ assert.match(collector,/13F-HR/);
+ assert.match(collector,/SC 13D/);
+ assert.match(collector,/SC 13G/);
+ assert.match(collector,/Form 4/);
+});
