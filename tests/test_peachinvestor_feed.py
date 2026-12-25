@@ -165,7 +165,8 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
         self.assertIn('("13F-HR/A", "include", "institutional", 5)', source)
         self.assertIn("processed_13f >= 100", source)
         self.assertIn("processed_form4 >= 50", source)
-        self.assertIn("MAX_INVESTORS = 2500", source)
+        from scripts.peachinvestor import update_feed
+        self.assertEqual(update_feed.MAX_INVESTORS, 2500)
 
 
 if __name__ == "__main__":
