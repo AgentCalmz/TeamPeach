@@ -30,4 +30,6 @@ jobs:
       - run: node --check public/js/commerce.js
       - run: node --check public/js/admin-commerce.js
       - run: node --check public/js/catalog.js
+      - run: node --check public/js/peachinvestor.js
+      - run: python -m unittest discover -s tests -p "test_peachinvestor_feed.py" -v
       - run: node --check scripts/generate-sitemap.js
