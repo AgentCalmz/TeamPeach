@@ -108,7 +108,6 @@ def sec_get(url: str, *, accept: str = "*/*") -> bytes:
         headers={
             "User-Agent": USER_AGENT,
             "Accept": accept,
-            "Accept-Encoding": "gzip, deflate",
             "Host": "www.sec.gov" if "sec.gov" in urllib.parse.urlparse(url).netloc else urllib.parse.urlparse(url).netloc,
         },
     )
