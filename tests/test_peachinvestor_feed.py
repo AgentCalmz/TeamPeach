@@ -7,6 +7,7 @@ from pathlib import Path
 
 from scripts.peachinvestor.update_feed import (
     extract_report_period,
+    bulk_13f_dataset_needs_import,
     import_bulk_13f_zip,
     normalize_accession,
     parse_13f_xml,
@@ -138,6 +139,13 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
             self.assertEqual(portfolio["holdings"][0]["issuer"], "ACME INC")
             self.assertTrue(portfolio["filingUrl"].endswith("0000001234-26-000001-index.htm"))
             self.assertEqual(index["bulk13fDataset"], "https://www.sec.gov/example_form13f.zip")
+            self.assertEqual(index["bulk13fManagerLimit"], 2500)
+
+    def test_quarterly_dataset_reimports_when_manager_index_limit_increases(self):
+        url = "https://www.sec.gov/example_form13f.zip"
+        self.assertTrue(bulk_13f_dataset_needs_import({"bulk13fDataset": url, "bulk13fManagerLimit": 1000}, url))
+        self.assertFalse(bulk_13f_dataset_needs_import({"bulk13fDataset": url, "bulk13fManagerLimit": 2500}, url))
+        self.assertTrue(bulk_13f_dataset_needs_import({"bulk13fDataset": "old.zip", "bulk13fManagerLimit": 2500}, url))
 
     def test_bulk_accessions_are_normalised_for_archive_paths(self):
         self.assertEqual(normalize_accession("000000123426000001"), "0000001234-26-000001")
@@ -157,6 +165,7 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
         self.assertIn('("13F-HR/A", "include", "institutional", 5)', source)
         self.assertIn("processed_13f >= 100", source)
         self.assertIn("processed_form4 >= 50", source)
+        self.assertIn("MAX_INVESTORS = 2500", source)
 
 
 if __name__ == "__main__":
