@@ -16,6 +16,8 @@ test("PeachInvestor page exposes three SEC research sections and clear disclosur
  ])assert.ok(page.toLowerCase().includes(value.toLowerCase()),"missing PeachInvestor content: "+value);
  assert.ok(page.includes('rel="canonical" href="https://teampeach.org/tools/peachinvestor/"'));
  assert.ok(page.includes("application/ld+json"));
+ assert.ok(page.includes("/css/peachinvestor.css?v=2"),"updated PeachInvestor styles must bypass immutable v1 cache");
+ assert.ok(page.includes("/js/peachinvestor.js?v=2"),"updated PeachInvestor script must bypass immutable v1 cache");
 });
 
 test("PeachInvestor browser processing uses the static public data feed, not a server API",()=>{
