@@ -503,6 +503,14 @@ def add_investor(index: dict[str, Any], filing: dict[str, Any], portfolio: dict[
     del investors[MAX_INVESTORS:]
 
 
+def normalize_accession(value: str) -> str:
+    value = clean_text(value, 40)
+    digits = re.sub(r"\D", "", value)
+    if len(digits) == 18:
+        return digits[:10] + "-" + digits[10:12] + "-" + digits[12:]
+    return value
+
+
 def parse_sec_date(value: str) -> str:
     value = (value or "").strip()
     if not value:
@@ -524,7 +532,7 @@ def zip_tsv_rows(archive: zipfile.ZipFile, filename: str):
         raise ValueError("SEC 13F dataset is missing " + filename)
     with archive.open(member, "r") as raw:
         text_stream = io.TextIOWrapper(raw, encoding="utf-8-sig", newline="")
-        yield from csv.DictReader(text_stream, delimiter="\\t")
+        yield from csv.DictReader(text_stream, delimiter="\t")
 
 
 def import_bulk_13f_zip(
@@ -543,7 +551,7 @@ def import_bulk_13f_zip(
                 # Amendments are collected separately through the current-filing feed.
                 continue
             cik_raw = clean_text(row.get("CIK", ""))
-            accession = clean_text(row.get("ACCESSION_NUMBER", ""))
+            accession = normalize_accession(row.get("ACCESSION_NUMBER", ""))
             report_period = parse_sec_date(row.get("PERIODOFREPORT", ""))
             filed_at = parse_sec_date(row.get("FILING_DATE", ""))
             if not cik_raw or not accession or not report_period or not filed_at:
@@ -555,7 +563,7 @@ def import_bulk_13f_zip(
             candidate = {
                 "cik": cik,
                 "accession": accession,
-                "accessionNoDash": accession.replace("-", ""),
+                "accessionNoDash": re.sub(r"\D", "", accession),
                 "form": form,
                 "filedAt": filed_at,
                 "reportPeriod": report_period,
@@ -656,7 +664,7 @@ def import_latest_bulk_13f_dataset(output: Path, index: dict[str, Any]) -> int:
     page_url = "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
     page = sec_get(page_url, accept="text/html,application/xhtml+xml")
     html_page = page.decode("utf-8", "ignore")
-    matches = re.findall(r"""href=["']([^"']+_form13f\\.zip)["']""", html_page, re.I)
+    matches = re.findall(r"""href=["']([^"']+_form13f\.zip)["']""", html_page, re.I)
     dataset_url = next(
         (
             urllib.parse.urljoin(page_url, html.unescape(href))
@@ -683,6 +691,7 @@ def collect(output: Path) -> dict[str, Any]:
         for item in investor.get("portfolios", [])
     }
     warnings: list[str] = []
+    bulk_imported = 0
     try:
         bulk_imported = import_latest_bulk_13f_dataset(output, index)
         if bulk_imported:
@@ -696,7 +705,7 @@ def collect(output: Path) -> dict[str, Any]:
         ("13F-HR", "include", "institutional", 10),
         ("13F-HR/A", "include", "institutional", 5),
     ]
-    new_data = False
+    new_data = bool(bulk_imported)
     new_filings: list[tuple[dict[str, Any], str]] = []
     for form_type, owner, kind, pages in feeds:
         try:
