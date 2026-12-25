@@ -31,7 +31,7 @@ SEC_CURRENT_URL = "https://www.sec.gov/cgi-bin/browse-edgar"
 SEC_ARCHIVES = "https://www.sec.gov/Archives/edgar/data"
 SCHEMA_VERSION = 1
 MAX_ACTIVITIES = 1200
-MAX_INVESTORS = 1000
+MAX_INVESTORS = 2500
 MAX_HOLDINGS_PER_PORTFOLIO = 25000
 REQUEST_INTERVAL_SECONDS = 0.13
 _LAST_REQUEST_AT = 0.0
@@ -656,8 +656,17 @@ def import_bulk_13f_zip(
     if not imported:
         raise ValueError("The SEC 13F dataset did not contain usable information tables")
     index["bulk13fDataset"] = dataset_url
+    index["bulk13fManagerLimit"] = MAX_INVESTORS
     index["bulk13fImportedAt"] = utc_now()
     return imported
+
+
+def bulk_13f_dataset_needs_import(index: dict[str, Any], dataset_url: str) -> bool:
+    try:
+        imported_limit = int(index.get("bulk13fManagerLimit") or 0)
+    except (TypeError, ValueError):
+        imported_limit = 0
+    return dataset_url != index.get("bulk13fDataset") or imported_limit < MAX_INVESTORS
 
 
 def import_latest_bulk_13f_dataset(output: Path, index: dict[str, Any]) -> int:
@@ -675,7 +684,7 @@ def import_latest_bulk_13f_dataset(output: Path, index: dict[str, Any]) -> int:
     )
     if not dataset_url:
         raise ValueError("The SEC quarterly 13F dataset download link was not found")
-    if dataset_url == index.get("bulk13fDataset"):
+    if not bulk_13f_dataset_needs_import(index, dataset_url):
         return 0
     payload = sec_get(dataset_url, accept="application/zip,application/octet-stream,*/*")
     return import_bulk_13f_zip(payload, output, index, dataset_url)
