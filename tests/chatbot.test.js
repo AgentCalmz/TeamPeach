@@ -205,7 +205,7 @@ test("chatbot hero includes visible external photography with alternative text",
 
 test("public tools catalogue lists all nine published tools with capability notes",()=>{
  const html=read("public/tools/index.html");
- assert.match(html,/<title>8 Business &amp; AI Tools \| TeamPeach<\/title>/);
+ assert.match(html,/<title>9 Business &amp; AI Tools \| TeamPeach<\/title>/);
  assert.match(html,/rel="canonical" href="https:\/\/teampeach\.org\/tools\//);
  assert.match(html,/@type":"CollectionPage/);
  assert.match(html,/@type":"ItemList/);
