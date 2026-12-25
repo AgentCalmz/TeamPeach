@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f4ee">
+<title>PeachInvestor — SEC Investor &amp; Stock Ownership Research | TeamPeach</title>
+<meta name="description" content="Research institutional investment portfolios, disclosed insider transactions and major ownership filings using public SEC EDGAR disclosures.">
+<link rel="canonical" href="https://teampeach.org/tools/peachinvestor/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TeamPeach">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="PeachInvestor — SEC Investor &amp; Stock Ownership Research">
+<meta property="og:description" content="Explore institutional 13F portfolios, insider Form 4 disclosures and major ownership filings from SEC EDGAR.">
+<meta property="og:url" content="https://teampeach.org/tools/peachinvestor/">
+<meta property="og:image" content="https://teampeach.org/assets/teampeach-whatsapp-v3.png">
+<meta property="og:image:secure_url" content="https://teampeach.org/assets/teampeach-whatsapp-v3.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="400">
+<meta property="og:image:height" content="210">
+<meta property="og:image:alt" content="TeamPeach logo on a warm cream background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PeachInvestor — SEC Investor &amp; Stock Ownership Research">
+<meta name="twitter:description" content="Explore institutional 13F portfolios, insider Form 4 disclosures and major ownership filings from SEC EDGAR.">
+<meta name="twitter:image" content="https://teampeach.org/assets/teampeach-whatsapp-v3.png">
+<meta name="twitter:image:alt" content="TeamPeach logo on a warm cream background">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css?v=7">
+<link rel="stylesheet" href="/css/peachinvestor.css?v=1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://teampeach.org/#organization","name":"TeamPeach","url":"https://teampeach.org/"},{"@type":"WebApplication","@id":"https://teampeach.org/tools/peachinvestor/#application","name":"PeachInvestor","url":"https://teampeach.org/tools/peachinvestor/","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"A browser-side research interface for public SEC EDGAR disclosures, including institutional Form 13F holdings, insider Form 4 transactions and Schedule 13D/13G ownership filings.","provider":{"@id":"https://teampeach.org/#organization"},"featureList":["Search reported institutional investment managers","Inspect disclosed Form 13F portfolio holdings","Compare reported holdings across available filings","Review insider Form 4 transaction disclosures","Explore Schedule 13D and 13G major ownership filings","Save a local investor watchlist","Export portfolio holdings as CSV"],"inLanguage":"en-NG"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://teampeach.org/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://teampeach.org/tools/"},{"@type":"ListItem","position":3,"name":"PeachInvestor","item":"https://teampeach.org/tools/peachinvestor/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does PeachInvestor show what investors are buying right now?","acceptedAnswer":{"@type":"Answer","text":"No. PeachInvestor shows public disclosures after they are filed with the SEC. Form 13F reports a manager's reportable holdings as of a quarter-end date and is generally filed within 45 days after that quarter. Form 4 reports covered insider transactions after they occur. Neither filing type provides a live view of every investor's trades."}},{"@type":"Question","name":"What does a Form 13F portfolio show?","acceptedAnswer":{"@type":"Answer","text":"A Form 13F filing reports certain reportable securities over which an institutional investment manager exercises investment discretion. The information is a historical snapshot and does not include every asset, short position or investment held by the manager."}},{"@type":"Question","name":"Are the stock tickers always available?","acceptedAnswer":{"@type":"Answer","text":"No. Form 13F information tables commonly identify securities by issuer name, security class and CUSIP. PeachInvestor therefore supports issuer and CUSIP search and does not invent ticker symbols where the filing does not provide one."}},{"@type":"Question","name":"Does PeachInvestor provide investment advice?","acceptedAnswer":{"@type":"Answer","text":"No. It organises public regulatory disclosures for research and education. A reported position change is not proof of a recent trade or a recommendation to buy or sell a security."}}]}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="nav-wrap">
+<a class="brand" href="/" aria-label="TeamPeach home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 11h20c6 0 9 4 9 9s-3 9-9 9h-8v9M21 38V17h10c7 0 11 4 11 10s-4 10-11 10H21" fill="none" stroke="currentColor" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="8" r="4" fill="#ff936f"/></svg></span><span class="brand-name">Team<span>Peach</span></span></a>
+<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="pi-navigation"><span></span><span></span></button>
+<nav class="nav-links" id="pi-navigation" aria-label="Main navigation"><a href="/">Home</a><a href="/tools/" aria-current="page">Tools</a><a href="/products/">Plans &amp; pricing</a><a href="/journal/">Journal</a><a class="nav-auth-link" href="/dashboard/">Workspace</a><a class="nav-auth-link nav-auth-create" href="/register/">Create account</a></nav>
+</div></header>
+<main id="main" class="pi-page">
+<section class="page-wrap pi-hero">
+ <div class="pi-hero-copy">
+  <p class="eyebrow"><span></span> PEACHINVESTOR / SEC DISCLOSURE INTELLIGENCE</p>
+  <h1>Follow disclosed positions.<br><em>Understand the filings.</em></h1>
+  <p class="pi-lede">Explore institutional portfolios, insider transactions and major ownership disclosures published through the SEC's EDGAR system. Search the filings, compare reported positions and open the original SEC documents.</p>
+  <div class="pi-trust"><span>Public SEC disclosures</span><span>Browser-side research</span><span>No account required</span></div>
+ </div>
+ <aside class="pi-hero-panel">
+  <div class="pi-panel-head"><span>EDGAR DISCLOSURE FEED</span><span class="pi-status-dot" id="pi-status-dot"></span></div>
+  <div class="pi-panel-status" id="pi-feed-status">Connecting to the public filing index…</div>
+  <div class="pi-panel-metrics">
+   <div><strong id="pi-stat-investors">—</strong><span>Managers indexed</span></div>
+   <div><strong id="pi-stat-insiders">—</strong><span>Insider filings</span></div>
+   <div><strong id="pi-stat-ownership">—</strong><span>Ownership filings</span></div>
+  </div>
+  <div class="pi-panel-bottom"><span>Last data update</span><strong id="pi-updated-at">Checking…</strong></div>
+  <p class="pi-panel-note">The feed follows SEC disclosures. It does not show private or unreported trades.</p>
+ </aside>
+</section>
+<section class="page-wrap pi-workspace" aria-labelledby="pi-workspace-title">
+ <div class="pi-workspace-heading">
+  <div><p class="eyebrow"><span></span> INVESTOR RESEARCH</p><h2 id="pi-workspace-title">Explore reported investment activity.</h2><p>Search institutions, review reported holdings or follow disclosures by company insiders and significant shareholders.</p></div>
+  <a class="pi-sec-link" href="https://www.sec.gov/search-filings" target="_blank" rel="noopener noreferrer">Open SEC EDGAR <span>↗</span></a>
+ </div>
+ <div class="pi-tabbar" role="tablist" aria-label="PeachInvestor research sections">
+  <button class="pi-tab is-active" type="button" role="tab" aria-selected="true" data-tab="investors"><span>01</span> Institutional portfolios</button>
+  <button class="pi-tab" type="button" role="tab" aria-selected="false" data-tab="insiders"><span>02</span> Insider activity</button>
+  <button class="pi-tab" type="button" role="tab" aria-selected="false" data-tab="ownership"><span>03</span> Major ownership</button>
+ </div>
+ <div class="pi-search-panel">
+  <label for="pi-search-input"><span id="pi-search-label">SEARCH INVESTMENT MANAGERS</span><span class="pi-search-field"><span aria-hidden="true">⌕</span><input id="pi-search-input" type="search" autocomplete="off" placeholder="Search an investor or fund name…"><button id="pi-clear-search" type="button" aria-label="Clear search" hidden>×</button></span></label>
+  <div class="pi-search-tools"><label for="pi-sort">Sort by<select id="pi-sort"><option value="recent">Most recent filing</option><option value="value">Largest reported portfolio</option><option value="name">Name A–Z</option></select></label><button class="pi-watch-filter" id="pi-watch-filter" type="button" aria-pressed="false"><span>☆</span> Watchlist <b id="pi-watch-count">0</b></button></div>
+ </div>
+ <div class="pi-results-top"><div><strong id="pi-results-title">Institutional managers</strong><span id="pi-results-count">Preparing public SEC data…</span></div><span class="pi-source-tag">SOURCE: SEC EDGAR</span></div>
+ <div class="pi-notice" id="pi-notice" role="status" aria-live="polite">Loading the latest available disclosure index.</div>
+ <section id="pi-investor-results" class="pi-investor-grid" aria-label="Institutional investor results"><div class="pi-loading-card"><span class="pi-loader"></span><span>Loading institutional filings…</span></div></section>
+ <section id="pi-activity-results" class="pi-activity-list" aria-label="SEC filing activity" hidden></section>
+ <section id="pi-investor-detail" class="pi-detail" aria-label="Investor portfolio details" hidden>
+  <button class="pi-back-button" id="pi-back-to-investors" type="button">← Back to institutional portfolios</button>
+  <div class="pi-detail-head" id="pi-detail-head"></div>
+  <div class="pi-detail-metrics" id="pi-detail-metrics"></div>
+  <div class="pi-compare-panel" id="pi-compare-panel" hidden></div>
+  <div class="pi-holdings-heading"><div><p class="eyebrow"><span></span> REPORTED POSITIONS</p><h3>Portfolio holdings</h3><p>Issuer names and CUSIP identifiers are shown as filed. Search the table or export the reported positions.</p></div><button class="pi-export-button" id="pi-export-csv" type="button" disabled>↓ Export CSV</button></div>
+  <div class="pi-holdings-tools"><label for="pi-holdings-search">Filter holdings<input id="pi-holdings-search" type="search" placeholder="Issuer name or CUSIP…"></label><label for="pi-holdings-sort">Order<select id="pi-holdings-sort"><option value="value">Highest reported value</option><option value="name">Issuer A–Z</option><option value="shares">Largest share amount</option></select></label></div>
+  <div id="pi-holdings-table" class="pi-holdings-table"><div class="pi-empty-state">Choose an institutional manager to inspect a reported portfolio.</div></div>
+  <p class="pi-detail-footnote" id="pi-detail-footnote"></p>
+ </section>
+</section>
+<section class="page-wrap pi-reading-guide">
+ <div><p class="eyebrow"><span></span> READ THE DISCLOSURE, NOT THE HYPE</p><h2>What the filings can — and cannot — tell you.</h2></div>
+ <div class="pi-guide-grid">
+  <article><span>13F</span><h3>Institutional snapshots</h3><p>Form 13F reports certain reportable securities held at a quarter end. Managers generally have up to 45 days after quarter end to file. It is not a live trading feed and does not disclose short positions.</p></article>
+  <article><span>FORM 4</span><h3>Reported insider transactions</h3><p>Form 4 reports covered transactions by company insiders. Many transactions must be filed within two business days, but the filing date still comes after the transaction date.</p></article>
+  <article><span>13D / 13G</span><h3>Significant ownership</h3><p>Schedules 13D and 13G disclose beneficial ownership above the applicable reporting threshold. Amendments can report changes, but filing details and deadlines vary by filer and circumstance.</p></article>
+ </div>
+ <p class="pi-disclaimer">PeachInvestor organises public regulatory disclosures for research and education. Reported positions can be delayed, incomplete or amended. A change between filings is not proof of a specific trade, and this tool does not provide investment advice. Always review the original SEC filing.</p>
+</section>
+</main>
+<footer class="site-footer"><div class="page-wrap footer-bottom"><span>© <span id="current-year"></span> TeamPeach. Built with intention.</span><a href="/">Home</a><a href="/tools/">All tools</a><a href="/products/">Plans &amp; pricing</a><a href="/journal/">Journal</a></div></footer>
+<script src="/js/main.js?v=4" defer></script>
+<script src="/js/peachinvestor.js?v=1" defer></script>
+</body>
+</html>
