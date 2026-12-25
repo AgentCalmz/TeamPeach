@@ -478,17 +478,25 @@ def add_investor(index: dict[str, Any], filing: dict[str, Any], portfolio: dict[
         investor = {"cik": cik, "name": portfolio["investorName"], "portfolios": []}
         investors.append(investor)
     history = investor.setdefault("portfolios", [])
-    if not any(item.get("accession") == filing["accession"] for item in history):
-        history.append({
-            "accession": filing["accession"],
-            "form": filing["form"],
-            "filedAt": filing.get("filedAt", ""),
-            "reportPeriod": portfolio.get("reportPeriod"),
-            "portfolioPath": relative_path,
-            "portfolioValueUsd": portfolio["portfolioValueUsd"],
-            "holdingsCount": portfolio["holdingsCount"],
-            "filingUrl": filing["filingUrl"],
-        })
+    portfolio_summary = {
+        "accession": filing["accession"],
+        "form": filing["form"],
+        "filedAt": filing.get("filedAt", ""),
+        "reportPeriod": portfolio.get("reportPeriod"),
+        "portfolioPath": relative_path,
+        "portfolioValueUsd": portfolio["portfolioValueUsd"],
+        "holdingsCount": portfolio["holdingsCount"],
+        "filingUrl": filing["filingUrl"],
+    }
+    existing_summary = next(
+        (item for item in history if item.get("accession") == filing["accession"]),
+        None,
+    )
+    if existing_summary is None:
+        history.append(portfolio_summary)
+    else:
+        # Re-imports can correct filing values or refresh a portfolio parser.
+        existing_summary.update(portfolio_summary)
     history.sort(key=lambda item: str(item.get("filedAt") or ""), reverse=True)
     investor["portfolios"] = history[:3]
     latest = investor["portfolios"][0]
