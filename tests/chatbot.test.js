@@ -203,13 +203,13 @@ test("chatbot hero includes visible external photography with alternative text",
  assert.ok(dashboard.includes("CREDITS USED · LAST 30 DAYS"));
 });
 
-test("public tools catalogue lists all eight published tools with capability notes",()=>{
+test("public tools catalogue lists all nine published tools with capability notes",()=>{
  const html=read("public/tools/index.html");
- assert.match(html,/<title>8 Business &amp; AI Tools \| TeamPeach<\/title>/);
+ assert.match(html,/<title>9 Business &amp; AI Tools \| TeamPeach<\/title>/);
  assert.match(html,/rel="canonical" href="https:\/\/teampeach\.org\/tools\//);
  assert.match(html,/@type":"CollectionPage/);
  assert.match(html,/@type":"ItemList/);
- assert.match(html,/"numberOfItems"\s*:\s*8/);
+ assert.match(html,/"numberOfItems"\s*:\s*9/);
  for(const tool of ["PeachBrief — AI SEO Content Planner","PeachChat — AI Customer Assistant","PeachJobs — 30-Day Job Search","Domain Intelligence Engine","Business Radar","Domain Trend Analyzer","Brand Protection Monitor","Domain Revival"])assert.ok(html.includes(tool),"missing catalogue entry "+tool);
  assert.match(html,/PeachBrief uses AI to generate/i);
  assert.doesNotMatch(html,/DeepSeek|deepseek/);

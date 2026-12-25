@@ -1,0 +1,610 @@
+#!/usr/bin/env python3
+"""Collect public SEC EDGAR investment disclosures for PeachInvestor.
+
+The collector runs in GitHub Actions. It publishes static JSON only; the
+TeamPeach visitor's browser performs search, filtering and comparisons.
+No SEC API key, database, Worker or application server is required.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from typing import Any
+
+USER_AGENT = "TeamPeach PeachInvestor research contact@teampeach.org"
+SEC_CURRENT_URL = "https://www.sec.gov/cgi-bin/browse-edgar"
+SEC_ARCHIVES = "https://www.sec.gov/Archives/edgar/data"
+SCHEMA_VERSION = 1
+MAX_ACTIVITIES = 1200
+MAX_INVESTORS = 1000
+MAX_HOLDINGS_PER_PORTFOLIO = 25000
+REQUEST_INTERVAL_SECONDS = 0.13
+_LAST_REQUEST_AT = 0.0
+
+FORM_ACTIONS = {
+    "P": "Open-market purchase",
+    "S": "Open-market sale",
+    "A": "Grant or award",
+    "M": "Option exercise or conversion",
+    "G": "Gift",
+    "F": "Tax withholding or payment",
+    "D": "Disposition to issuer",
+    "C": "Conversion",
+    "X": "Exercise of in-the-money derivative",
+    "J": "Other transaction",
+    "K": "Equity swap or similar transaction",
+}
+
+
+def utc_now() -> str:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1].split(":")[-1]
+
+
+def child_text(node: ET.Element | None, wanted: str) -> str:
+    if node is None:
+        return ""
+    for child in node.iter():
+        if local_name(child.tag) == wanted and child.text:
+            return child.text.strip()
+    return ""
+
+
+def field_value(node: ET.Element | None, wanted: str) -> str:
+    """Read a SEC XML value element, supporting text and nested <value> layouts."""
+    if node is None:
+        return ""
+    for field in node.iter():
+        if local_name(field.tag) != wanted:
+            continue
+        for child in list(field):
+            if local_name(child.tag) == "value" and child.text:
+                return child.text.strip()
+        if field.text and field.text.strip():
+            return field.text.strip()
+    return ""
+
+
+def parse_number(value: str) -> float | None:
+    value = (value or "").strip().replace(",", "")
+    if not value:
+        return None
+    try:
+        number = float(value)
+    except ValueError:
+        return None
+    if number != number or number in (float("inf"), float("-inf")):
+        return None
+    return number
+
+
+def clean_text(value: str, limit: int = 300) -> str:
+    value = re.sub(r"\s+", " ", html.unescape(value or "")).strip()
+    return value[:limit]
+
+
+def sec_get(url: str, *, accept: str = "*/*") -> bytes:
+    global _LAST_REQUEST_AT
+    delay = REQUEST_INTERVAL_SECONDS - (time.monotonic() - _LAST_REQUEST_AT)
+    if delay > 0:
+        time.sleep(delay)
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": USER_AGENT,
+            "Accept": accept,
+            "Host": "www.sec.gov" if "sec.gov" in urllib.parse.urlparse(url).netloc else urllib.parse.urlparse(url).netloc,
+        },
+    )
+    _LAST_REQUEST_AT = time.monotonic()
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read()
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (403, 408, 429, 500, 502, 503, 504) or attempt == 3:
+                raise
+            time.sleep(min(8, 1.5 ** (attempt + 1)))
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 3:
+                raise
+            time.sleep(min(8, 1.5 ** (attempt + 1)))
+    raise RuntimeError("SEC request failed after retries")
+
+
+def feed_url(form_type: str, owner: str = "include", start: int = 0, count: int = 100) -> str:
+    query = urllib.parse.urlencode({
+        "action": "getcurrent",
+        "type": form_type,
+        "company": "",
+        "dateb": "",
+        "owner": owner,
+        "start": start,
+        "count": count,
+        "output": "atom",
+    })
+    return SEC_CURRENT_URL + "?" + query
+
+
+def parse_atom_feed(payload: bytes | str) -> list[dict[str, Any]]:
+    root = ET.fromstring(payload)
+    entries: list[dict[str, Any]] = []
+    for entry in root.iter():
+        if local_name(entry.tag) != "entry":
+            continue
+        values = {local_name(child.tag): child for child in list(entry)}
+        title = clean_text(" ".join(values.get("title", ET.Element("x")).itertext()), 500)
+        summary_node = values.get("summary")
+        summary = clean_text(" ".join(summary_node.itertext()) if summary_node is not None else "", 1000)
+        href = ""
+        for child in list(entry):
+            if local_name(child.tag) == "link":
+                href = child.attrib.get("href", "")
+                if href:
+                    break
+        identifier = child_text(entry, "id")
+        combined = " ".join((href, identifier, title, summary))
+        accession_match = re.search(r"/(\d{1,10})/(\d{18})(?:/|[-?])", combined)
+        accession = accession_match.group(2) if accession_match else ""
+        cik = str(int(accession_match.group(1))) if accession_match else ""
+        if not accession:
+            dash_match = re.search(r"(\d{10})-(\d{2})-(\d{6})", combined)
+            if dash_match:
+                accession = "".join(dash_match.groups())
+                cik = str(int(dash_match.group(1)))
+        form_match = re.match(r"^([A-Za-z0-9 /-]+?)\s+-\s+", title)
+        form = clean_text(form_match.group(1) if form_match else "", 40).upper()
+        company = title.split(" - ", 1)[1] if " - " in title else title
+        company = re.sub(r"\s*\(\d{10}\).*?$", "", company).strip()
+        company = re.sub(r"\s*\((?:Filer|Issuer|Subject|Reporting|Filed By).*?$", "", company, flags=re.I).strip()
+        filed_match = re.search(r"Filed\s*:\s*(\d{4}-\d{2}-\d{2})", summary, re.I)
+        filed_at = filed_match.group(1) if filed_match else ""
+        if not filed_at:
+            filed_at = child_text(entry, "updated") or child_text(entry, "published")
+            filed_at = filed_at[:10]
+        if not accession or not cik or not form:
+            continue
+        accession_dashed = accession[:10] + "-" + accession[10:12] + "-" + accession[12:]
+        cik_padded_path = str(int(cik))
+        filing_base = f"{SEC_ARCHIVES}/{cik_padded_path}/{accession}"
+        filing_url = href if href.startswith("https://www.sec.gov/") else filing_base + "/" + accession_dashed + "-index.htm"
+        entries.append({
+            "accession": accession_dashed,
+            "accessionNoDash": accession,
+            "cik": cik,
+            "form": form,
+            "company": clean_text(company, 250) or "SEC filer",
+            "filedAt": filed_at,
+            "filingUrl": filing_url,
+            "filingBase": filing_base,
+        })
+    return entries
+
+
+def fetch_feed(form_type: str, owner: str = "include", pages: int = 1) -> list[dict[str, Any]]:
+    all_entries: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for page in range(pages):
+        url = feed_url(form_type, owner=owner, start=page * 100, count=100)
+        try:
+            payload = sec_get(url, accept="application/atom+xml,application/xml")
+            entries = parse_atom_feed(payload)
+        except Exception as exc:
+            if page == 0:
+                raise
+            break
+        if not entries:
+            break
+        for item in entries:
+            if item["accession"] not in seen:
+                seen.add(item["accession"])
+                all_entries.append(item)
+        if len(entries) < 100:
+            break
+    return all_entries
+
+
+def archive_items(filing: dict[str, Any]) -> list[dict[str, Any]]:
+    url = filing["filingBase"] + "/index.json"
+    data = json.loads(sec_get(url, accept="application/json"))
+    items = data.get("directory", {}).get("item", [])
+    return [item for item in items if isinstance(item, dict) and item.get("name")]
+
+
+def document_url(filing: dict[str, Any], name: str) -> str:
+    return filing["filingBase"] + "/" + urllib.parse.quote(name, safe="._-")
+
+
+def filing_document_candidates(items: list[dict[str, Any]], form: str) -> list[dict[str, Any]]:
+    candidates = []
+    for item in items:
+        name = str(item.get("name", ""))
+        lower = name.lower()
+        if not lower.endswith((".xml", ".htm", ".html", ".txt")):
+            continue
+        if lower.endswith((".xsd", ".xmls")):
+            continue
+        try:
+            size = int(item.get("size", 0) or 0)
+        except (ValueError, TypeError):
+            size = 0
+        if size and size > 12_000_000:
+            continue
+        score = 0
+        if form.startswith("13F"):
+            if "information" in lower or "infotable" in lower or "info_table" in lower:
+                score += 8
+            if "cover" in lower or "primary" in lower or "13f" in lower:
+                score += 3
+            if "index" in lower or "complete" in lower:
+                score -= 5
+        else:
+            if "ownership" in lower or "form4" in lower or "doc4" in lower:
+                score += 8
+            if lower.endswith(".xml"):
+                score += 3
+        candidates.append((score, size, item))
+    candidates.sort(key=lambda value: (-value[0], value[1] if value[1] else 99_999_999, value[2].get("name", "")))
+    return [value[2] for value in candidates]
+
+
+def parse_form4_xml(payload: bytes | str, filing: dict[str, Any]) -> dict[str, Any] | None:
+    root = ET.fromstring(payload)
+    if local_name(root.tag) != "ownershipDocument":
+        return None
+    issuer = next((node for node in root.iter() if local_name(node.tag) == "issuer"), None)
+    issuer_name = child_text(issuer, "issuerName") or filing.get("company") or "Company not stated"
+    symbol = child_text(issuer, "issuerTradingSymbol").upper()
+    owner_names: list[str] = []
+    owner_ciks: list[str] = []
+    for owner in root.iter():
+        if local_name(owner.tag) != "reportingOwner":
+            continue
+        owner_id = next((node for node in list(owner) if local_name(node.tag) == "reportingOwnerId"), None)
+        name = child_text(owner_id, "rptOwnerName")
+        cik = child_text(owner_id, "rptOwnerCik")
+        if name and name not in owner_names:
+            owner_names.append(name)
+        if cik and cik not in owner_ciks:
+            owner_ciks.append(cik)
+    transactions: list[dict[str, Any]] = []
+    for node in root.iter():
+        kind = local_name(node.tag)
+        if kind not in ("nonDerivativeTransaction", "derivativeTransaction"):
+            continue
+        security = field_value(node, "securityTitle")
+        code = field_value(node, "transactionCode").upper()
+        date = field_value(node, "transactionDate")
+        shares = parse_number(field_value(node, "transactionShares"))
+        price = parse_number(field_value(node, "transactionPricePerShare"))
+        post_shares = parse_number(field_value(node, "sharesOwnedFollowingTransaction"))
+        direct = field_value(node, "directOrIndirectOwnership")
+        value_usd = round(shares * price, 2) if shares is not None and price is not None else None
+        transactions.append({
+            "security": clean_text(security, 120),
+            "code": code,
+            "action": FORM_ACTIONS.get(code, "Reported transaction" if code else "Transaction"),
+            "date": date,
+            "shares": shares,
+            "price": price,
+            "valueUsd": value_usd,
+            "sharesAfter": post_shares,
+            "ownership": direct,
+            "derivative": kind == "derivativeTransaction",
+        })
+    transactions.sort(key=lambda item: item.get("date", ""), reverse=True)
+    return {
+        "issuerName": clean_text(issuer_name, 200),
+        "symbol": symbol,
+        "ownerName": clean_text(", ".join(owner_names), 220),
+        "ownerCik": ",".join(owner_ciks),
+        "transactions": transactions[:50],
+    }
+
+
+def extract_report_period(payload: bytes | str) -> str:
+    text = payload.decode("utf-8", "ignore") if isinstance(payload, bytes) else payload
+    match = re.search(
+        r"<(?:[A-Za-z0-9_]+:)?reportCalendarOrQuarter\b[^>]*>\s*(\d{4}-\d{2}-\d{2})",
+        text,
+        re.I,
+    )
+    if match:
+        return match.group(1)
+    match = re.search(r"REPORT\s+CALENDAR\s+OR\s+QUARTER\s*</[^>]+>\s*<[^>]+>\s*(\d{4}-\d{2}-\d{2})", text, re.I)
+    return match.group(1) if match else ""
+
+
+def parse_13f_xml(payload: bytes | str) -> tuple[list[dict[str, Any]], str]:
+    root = ET.fromstring(payload)
+    holdings: list[dict[str, Any]] = []
+    report_period = extract_report_period(payload)
+    for node in root.iter():
+        if local_name(node.tag) != "infoTable":
+            continue
+        issuer = child_text(node, "nameOfIssuer")
+        cusip = child_text(node, "cusip")
+        title = child_text(node, "titleOfClass")
+        raw_value = parse_number(child_text(node, "value"))
+        shares = parse_number(child_text(node, "sshPrnamt"))
+        share_type = child_text(node, "sshPrnamtType")
+        put_call = child_text(node, "putCall")
+        if not issuer and not cusip:
+            continue
+        value_usd = round(raw_value * 1000) if raw_value is not None else None
+        holdings.append({
+            "issuer": clean_text(issuer, 180),
+            "titleOfClass": clean_text(title, 100),
+            "cusip": clean_text(cusip, 20),
+            "shares": shares,
+            "shareType": share_type,
+            "valueUsd": value_usd,
+            "putCall": put_call,
+        })
+        if len(holdings) >= MAX_HOLDINGS_PER_PORTFOLIO:
+            break
+    return holdings, report_period
+
+
+def parse_13f_portfolio(filing: dict[str, Any], investor_name: str) -> dict[str, Any] | None:
+    items = archive_items(filing)
+    candidates = filing_document_candidates(items, filing["form"])
+    holdings: list[dict[str, Any]] = []
+    report_period = ""
+    for item in candidates:
+        name = str(item.get("name", ""))
+        if not name.lower().endswith(".xml"):
+            continue
+        payload = sec_get(document_url(filing, name), accept="application/xml,text/xml,*/*")
+        try:
+            parsed, period = parse_13f_xml(payload)
+        except ET.ParseError:
+            continue
+        if parsed:
+            holdings = parsed
+            report_period = period or report_period
+            break
+    if not holdings:
+        return None
+    if not report_period:
+        for item in candidates:
+            name = str(item.get("name", ""))
+            if not name.lower().endswith((".xml", ".htm", ".html", ".txt")):
+                continue
+            payload = sec_get(document_url(filing, name), accept="application/xml,text/html,text/plain,*/*")
+            report_period = extract_report_period(payload)
+            if report_period:
+                break
+    total_value = sum(number for number in (item["valueUsd"] for item in holdings) if number is not None)
+    return {
+        "schemaVersion": SCHEMA_VERSION,
+        "cik": filing["cik"],
+        "investorName": clean_text(investor_name or filing.get("company") or "Institutional manager", 200),
+        "accession": filing["accession"],
+        "form": filing["form"],
+        "filedAt": filing.get("filedAt", ""),
+        "reportPeriod": report_period or None,
+        "filingUrl": filing["filingUrl"],
+        "portfolioValueUsd": round(total_value),
+        "holdingsCount": len(holdings),
+        "holdingsTruncated": len(holdings) >= MAX_HOLDINGS_PER_PORTFOLIO,
+        "holdings": holdings,
+    }
+
+
+def make_activity(filing: dict[str, Any], kind: str) -> dict[str, Any]:
+    return {
+        "kind": kind,
+        "form": filing["form"],
+        "company": filing.get("company") or "SEC filer",
+        "filerName": filing.get("company") or "SEC filer",
+        "cik": filing.get("cik", ""),
+        "accession": filing.get("accession", ""),
+        "filedAt": filing.get("filedAt", ""),
+        "filingUrl": filing.get("filingUrl", ""),
+        "transactions": [],
+    }
+
+
+def load_existing(output: Path) -> dict[str, Any]:
+    path = output / "index.json"
+    if not path.exists():
+        return {
+            "schemaVersion": SCHEMA_VERSION,
+            "source": "SEC EDGAR",
+            "updatedAt": None,
+            "activities": [],
+            "investors": [],
+            "warnings": [],
+        }
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        if value.get("schemaVersion") != SCHEMA_VERSION:
+            raise ValueError("schema version mismatch")
+        value.setdefault("activities", [])
+        value.setdefault("investors", [])
+        return value
+    except (ValueError, OSError):
+        return {
+            "schemaVersion": SCHEMA_VERSION,
+            "source": "SEC EDGAR",
+            "updatedAt": None,
+            "activities": [],
+            "investors": [],
+            "warnings": ["The previous data index could not be read; a fresh index was started."],
+        }
+
+
+def add_activity(index: dict[str, Any], activity: dict[str, Any]) -> bool:
+    activities = index.setdefault("activities", [])
+    if any(item.get("accession") == activity.get("accession") for item in activities):
+        return False
+    activities.append(activity)
+    activities.sort(key=lambda item: str(item.get("filedAt") or ""), reverse=True)
+    del activities[MAX_ACTIVITIES:]
+    return True
+
+
+def add_investor(index: dict[str, Any], filing: dict[str, Any], portfolio: dict[str, Any], output: Path) -> None:
+    investors = index.setdefault("investors", [])
+    cik = str(filing["cik"])
+    path_dir = output / "portfolios"
+    path_dir.mkdir(parents=True, exist_ok=True)
+    portfolio_filename = cik + "-" + filing["accessionNoDash"] + ".json"
+    portfolio_path = path_dir / portfolio_filename
+    portfolio_path.write_text(json.dumps(portfolio, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    relative_path = "portfolios/" + portfolio_filename
+    investor = next((item for item in investors if str(item.get("cik")) == cik), None)
+    if investor is None:
+        investor = {"cik": cik, "name": portfolio["investorName"], "portfolios": []}
+        investors.append(investor)
+    history = investor.setdefault("portfolios", [])
+    if not any(item.get("accession") == filing["accession"] for item in history):
+        history.append({
+            "accession": filing["accession"],
+            "form": filing["form"],
+            "filedAt": filing.get("filedAt", ""),
+            "reportPeriod": portfolio.get("reportPeriod"),
+            "portfolioPath": relative_path,
+            "portfolioValueUsd": portfolio["portfolioValueUsd"],
+            "holdingsCount": portfolio["holdingsCount"],
+            "filingUrl": filing["filingUrl"],
+        })
+    history.sort(key=lambda item: str(item.get("filedAt") or ""), reverse=True)
+    investor["portfolios"] = history[:3]
+    latest = investor["portfolios"][0]
+    investor["name"] = portfolio["investorName"] if latest["accession"] == filing["accession"] else investor.get("name", portfolio["investorName"])
+    investor["latestForm"] = latest.get("form", "13F-HR")
+    investor["latestFiledAt"] = latest.get("filedAt", "")
+    investor["latestReportPeriod"] = latest.get("reportPeriod")
+    investor["portfolioValueUsd"] = latest.get("portfolioValueUsd", 0)
+    investor["holdingsCount"] = latest.get("holdingsCount", 0)
+    investor["filingUrl"] = latest.get("filingUrl", "")
+    investor["portfolios"].sort(key=lambda item: str(item.get("filedAt") or ""), reverse=True)
+    investors.sort(key=lambda item: str(item.get("latestFiledAt") or ""), reverse=True)
+    del investors[MAX_INVESTORS:]
+
+
+def collect(output: Path) -> dict[str, Any]:
+    output.mkdir(parents=True, exist_ok=True)
+    index = load_existing(output)
+    old_activity = {item.get("accession") for item in index.get("activities", [])}
+    portfolio_accessions = {
+        item.get("accession")
+        for investor in index.get("investors", [])
+        for item in investor.get("portfolios", [])
+    }
+    warnings: list[str] = []
+    feeds: list[tuple[str, str, str, int]] = [
+        ("4", "only", "insider", 1),
+        ("SC 13D", "include", "ownership", 1),
+        ("SC 13G", "include", "ownership", 1),
+        ("13F-HR", "include", "institutional", 5),
+        ("13F-HR/A", "include", "institutional", 2),
+    ]
+    new_data = False
+    new_filings: list[tuple[dict[str, Any], str]] = []
+    for form_type, owner, kind, pages in feeds:
+        try:
+            for filing in fetch_feed(form_type, owner=owner, pages=pages):
+                if filing["accession"] in old_activity:
+                    continue
+                new_filings.append((filing, kind))
+        except Exception as exc:
+            warnings.append("The " + form_type + " filing feed could not be refreshed (" + type(exc).__name__ + ").")
+    new_filings.sort(key=lambda pair: str(pair[0].get("filedAt") or ""), reverse=True)
+
+    # Keep work bounded. Subsequent scheduled runs continue through the latest SEC feed pages.
+    processed_13f = 0
+    processed_form4 = 0
+    for filing, kind in new_filings:
+        activity = make_activity(filing, kind)
+        if kind == "insider":
+            if processed_form4 >= 25:
+                # Leave this accession out of the index so a later scheduled run
+                # can parse it instead of permanently recording a metadata-only row.
+                continue
+            processed_form4 += 1
+            try:
+                items = archive_items(filing)
+                candidates = filing_document_candidates(items, filing["form"])
+                for item in candidates[:8]:
+                    if not str(item.get("name", "")).lower().endswith(".xml"):
+                        continue
+                    parsed = parse_form4_xml(sec_get(document_url(filing, item["name"]), accept="application/xml,text/xml,*/*"), filing)
+                    if parsed:
+                        activity.update(parsed)
+                        activity["issuerName"] = parsed.get("issuerName")
+                        break
+            except Exception:
+                activity["parseStatus"] = "unavailable"
+        elif kind == "institutional" and filing["form"].startswith("13F-HR"):
+            if filing["accession"] not in portfolio_accessions:
+                if processed_13f >= 15:
+                    # Leave excess 13F filings for a later run.
+                    continue
+                processed_13f += 1
+                try:
+                    portfolio = parse_13f_portfolio(filing, filing.get("company") or "Institutional manager")
+                    if portfolio:
+                        add_investor(index, filing, portfolio, output)
+                        portfolio_accessions.add(filing["accession"])
+                        activity["portfolioPath"] = "portfolios/" + filing["cik"] + "-" + filing["accessionNoDash"] + ".json"
+                        activity["holdingsCount"] = portfolio["holdingsCount"]
+                        activity["portfolioValueUsd"] = portfolio["portfolioValueUsd"]
+                        activity["reportPeriod"] = portfolio["reportPeriod"]
+                    else:
+                        activity["parseStatus"] = "information_table_not_found"
+                except Exception:
+                    activity["parseStatus"] = "unavailable"
+        if add_activity(index, activity):
+            old_activity.add(filing["accession"])
+            new_data = True
+
+    # Refresh investor summary cards from the most recently indexed portfolio.
+    index["investors"].sort(key=lambda item: str(item.get("latestFiledAt") or ""), reverse=True)
+    index["activities"].sort(key=lambda item: str(item.get("filedAt") or ""), reverse=True)
+    index["warnings"] = warnings
+    if new_data or not index.get("updatedAt"):
+        index["updatedAt"] = utc_now()
+    index["counts"] = {
+        "investors": len(index.get("investors", [])),
+        "insiderFilings": sum(1 for item in index.get("activities", []) if item.get("kind") == "insider"),
+        "ownershipFilings": sum(1 for item in index.get("activities", []) if item.get("kind") == "ownership"),
+        "institutionalFilings": sum(1 for item in index.get("activities", []) if item.get("kind") == "institutional"),
+    }
+    (output / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return index
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Update PeachInvestor SEC EDGAR public disclosure feed.")
+    parser.add_argument("--output", default="public/data/peachinvestor", help="Directory for static JSON output.")
+    args = parser.parse_args()
+    index = collect(Path(args.output))
+    print(json.dumps({
+        "updatedAt": index.get("updatedAt"),
+        "investors": len(index.get("investors", [])),
+        "activities": len(index.get("activities", [])),
+        "warnings": index.get("warnings", []),
+    }, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

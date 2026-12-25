@@ -25,6 +25,7 @@ const indexablePages=[
  ["public/tools/domain-trend-analyzer/index.html","https://teampeach.org/tools/domain-trend-analyzer/"],
  ["public/tools/brand-protection-monitor/index.html","https://teampeach.org/tools/brand-protection-monitor/"],
  ["public/tools/domain-revival/index.html","https://teampeach.org/tools/domain-revival/"],
+ ["public/tools/peachinvestor/index.html","https://teampeach.org/tools/peachinvestor/"],
  ["public/products/index.html","https://teampeach.org/products/"],
  ["public/journal/index.html","https://teampeach.org/journal/"],
  ["public/journal/what-is-an-ai-agent/index.html","https://teampeach.org/journal/what-is-an-ai-agent/"],
@@ -112,18 +113,18 @@ test("domain intelligence prioritises new-domain discovery with transparent busi
  assert.match(script,/\/v1\/domain\?domain=/,"the secondary exact-domain lookup should remain available");
 });
 
-test("the public tools catalogue consistently reports eight published tools",()=>{
+test("the public tools catalogue consistently reports nine published tools",()=>{
  const page=read("public/tools/index.html");
- assert.ok(page.includes("<strong>08</strong>"));
- assert.match(page,/"numberOfItems"\s*:\s*8/);
+ assert.ok(page.includes("<strong>09</strong>"));
+ assert.match(page,/"numberOfItems"\s*:\s*9/);
  for(const route of [
   "/tools/peachchat/","/tools/peachbrief/","/tools/peachjobs/",
   "/tools/domain-intelligence/","/tools/business-radar/",
-  "/tools/domain-trend-analyzer/","/tools/brand-protection-monitor/","/tools/domain-revival/"
+  "/tools/domain-trend-analyzer/","/tools/brand-protection-monitor/","/tools/domain-revival/","/tools/peachinvestor/"
  ])assert.ok(page.includes(route),"catalogue should list "+route);
 });
-test("all eight tool pages expose WebApplication and FAQ structured data",()=>{
- for(const slug of ["peachchat","peachbrief","peachjobs","domain-intelligence","business-radar","domain-trend-analyzer","brand-protection-monitor","domain-revival"]){
+test("all nine tool pages expose WebApplication and FAQ structured data",()=>{
+ for(const slug of ["peachchat","peachbrief","peachjobs","domain-intelligence","business-radar","domain-trend-analyzer","brand-protection-monitor","domain-revival","peachinvestor"]){
   const html=read("public/tools/"+slug+"/index.html");
   const schemas=[...html.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   const graph=schemas.flatMap(match=>{const json=JSON.parse(match[1]);return json["@graph"]||[json];});
@@ -137,9 +138,9 @@ test("all eight tool pages expose WebApplication and FAQ structured data",()=>{
 test("homepage metadata and answer copy describe the complete published tools collection",()=>{
  const html=read("public/index.html");
  assert.match(html,/<title>TeamPeach \| Practical AI Tools, Business Research &amp; Automation<\/title>/);
- assert.match(html,/eight TeamPeach AI and business tools/i);
+ assert.match(html,/nine TeamPeach tools/i);
  assert.match(html,/property="og:locale" content="en_NG"/);
- assert.match(html,/job discovery, domain intelligence, business research, market trends and brand protection/i);
+ assert.match(html,/job discovery, domain intelligence, investor research, market trends and brand protection/i);
  const schemas=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(item=>JSON.parse(item[1]));
  assert.ok(schemas.some(item=>item["@type"]==="Organization"&&item.areaServed?.name==="Nigeria"));
  assert.ok(schemas.some(item=>item["@type"]==="WebSite"&&item.inLanguage==="en-NG"));

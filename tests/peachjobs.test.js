@@ -52,7 +52,7 @@ test("PeachJobs is linked from public and workspace tool directories and the sit
   const directory = read("public/tools/index.html");
   const workspace = read("public/dashboard/tools/index.html");
   const sitemap = read("public/sitemap.xml");
-  assert.match(directory, /"numberOfItems"\s*:\s*8/);
+  assert.match(directory, /"numberOfItems"\s*:\s*9/);
   assert.match(directory, /href="\/tools\/peachjobs\//);
   assert.match(workspace, /href="\/tools\/peachjobs\//);
   assert.match(sitemap, /https:\/\/teampeach\.org\/tools\/peachjobs\//);
