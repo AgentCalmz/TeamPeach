@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "source": "SEC EDGAR",
+  "updatedAt": null,
+  "warnings": [],
+  "counts": {
+    "investors": 0,
+    "insiderFilings": 0,
+    "ownershipFilings": 0,
+    "institutionalFilings": 0
+  },
+  "investors": [],
+  "activities": []
+}
