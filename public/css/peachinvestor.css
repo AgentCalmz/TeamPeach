@@ -45,6 +45,9 @@
 .pi-watch-filter span{color:#bd7659;font-size:16px}
 .pi-watch-filter b{display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:#f4eee7;color:#77695e;font-size:9px}
 .pi-watch-filter[aria-pressed=true]{border-color:#cfa58d;background:#fbf4ee;color:#965d43}
+.pi-refresh-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 11px;border:1px solid #e6e0d8;border-radius:8px;background:#29364a;color:#fff;font:700 10px var(--body);cursor:pointer;white-space:nowrap}
+.pi-refresh-button:hover{background:#a8654e}
+.pi-refresh-button:disabled{opacity:.55;cursor:wait}
 .pi-results-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0 11px}
 .pi-results-top>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px}
 .pi-results-top strong{color:#344156;font:800 14px var(--display)}
