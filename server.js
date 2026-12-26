@@ -2435,27 +2435,23 @@ function peachLeadUrl(value){
 function peachLeadHost(value){try{return new URL(peachLeadUrl(value)).hostname.toLowerCase().replace(/^www\./,"");}catch(_){return "";}}
 function peachLeadCleanList(value,count,max){return Array.isArray(value)?value.slice(0,count).map(x=>cleanText(x,max)).filter(Boolean):[];}
 function peachLeadEmails(content,host){
- const matches=String(content||"").match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi)||[];
+ const matches=String(content||"").match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];
  return [...new Set(matches.map(value=>value.toLowerCase()).filter(value=>{
   const domain=value.split("@")[1]||"";
   return domain===host||domain.endsWith("."+host);
  }))].slice(0,5);
 }
 function peachLeadPhone(content){
- const values=String(content||"").match(/(?:tel:)?(?:\\+?\\d[\\d\\s().-]{7,}\\d)/gi)||[];
+ const values=String(content||"").match(/(?:tel:)?(?:\+?\d[\d\s().-]{7,}\d)/gi)||[];
  for(const value of values){
-  const digits=value.replace(/\\D/g,"");
+  const digits=value.replace(/\D/g,"");
   if(digits.length>=9&&digits.length<=15)return cleanText(value,35);
  }
  return "";
 }
-function peachLeadContact(content,host){
- const base="https://"+host+"/";
- return peachLeadInternalLinks(content,base,30).find(url=>/contact|about|support|help|reach|connect|enquir|sales/i.test(new URL(url).pathname))||"";
-}
 function peachLeadInternalLinks(content,baseUrl,limit){
  const base=new URL(baseUrl),raw=String(content||""),values=[];
- const patterns=[/\\]\\((https?:\\/\\/[^)\\s]+|\\/[^)\\s]+)\\)/gi,/href\\s*=\\s*["']([^"'#]+)["']/gi,/https?:\\/\\/[^\\s)"'<>]+/gi];
+ const patterns=[/\]\((https?:\/\/[^)\s]+|\/[^)\s]+)\)/gi,/href\s*=\s*["']([^"'#]+)["']/gi,/https?:\/\/[^\s)"'<>]+/gi];
  for(const pattern of patterns){let match;while((match=pattern.exec(raw))!==null)values.push(match[1]||match[0]);}
  const output=[],seen=new Set();
  for(const value of values){
@@ -2463,13 +2459,17 @@ function peachLeadInternalLinks(content,baseUrl,limit){
    const url=new URL(String(value).replace(/[.,;]+$/,""),base);
    if(!["http:","https:"].includes(url.protocol)||url.hostname.toLowerCase()!==base.hostname.toLowerCase())continue;
    url.hash="";url.search="";
-   if(url.pathname==="/"||/\\.(?:png|jpe?g|gif|svg|webp|pdf|css|js|ico|woff2?)$/i.test(url.pathname))continue;
+   if(url.pathname==="/" || /\.(?:png|jpe?g|gif|svg|webp|pdf|css|js|ico|woff2?)$/i.test(url.pathname))continue;
    const normalized=url.toString();
    if(!seen.has(normalized)){seen.add(normalized);output.push(normalized);}
    if(output.length>=limit)break;
   }catch(_){}
  }
  return output;
+}
+function peachLeadContact(content,host){
+ const base="https://"+host+"/";
+ return peachLeadInternalLinks(content,base,30).find(url=>/contact|about|support|help|reach|connect|enquir|sales/i.test(new URL(url).pathname))||"";
 }
 async function peachLeadReadSellerSite(website){
  const rootData=await peachLeadTavily("extract",{urls:[website],extract_depth:"basic"});
@@ -2491,7 +2491,7 @@ async function peachLeadReadSellerSite(website){
   }catch(_){}
  }
  const seen=new Set();
- return pages.filter(page=>{const key=page.url.split("?")[0].replace(/\\/$/,"");if(seen.has(key))return false;seen.add(key);return true;}).slice(0,9);
+ return pages.filter(page=>{const key=page.url.split("?")[0].replace(/\/$/,"");if(seen.has(key))return false;seen.add(key);return true;}).slice(0,9);
 }
 async function peachLeadTavily(endpoint,payload){
  const key=String(process.env.TAVILY_API_KEY||"").trim(),headers={"Accept":"application/json","Content-Type":"application/json"};
@@ -2516,21 +2516,22 @@ function peachLeadQueries(body){
 async function peachLeadSearch(querySpecs){
  const byHost=new Map();let completed=0,failed=0;
  for(const spec of (Array.isArray(querySpecs)?querySpecs:[]).slice(0,5)){
-  const query=cleanText(spec&&spec.query,260),offerName=cleanText(spec&&spec.offerName,100);
+  const query=cleanText(typeof spec==="string"?spec:spec&&spec.query,260);
+  const offerName=cleanText(spec&&typeof spec==="object"?spec.offerName:"",100);
   if(!query)continue;
   try{
    const data=await peachLeadTavily("search",{query,search_depth:"basic",topic:"general",max_results:6,include_answer:false,include_raw_content:false});
    completed++;
    for(const row of Array.isArray(data.results)?data.results:[]){
     const sourceUrl=peachLeadUrl(row&&row.url),host=peachLeadHost(sourceUrl);
-    if(!sourceUrl||!host||/(^|\\.)(facebook|instagram|linkedin|youtube|google|bing|wikipedia|indeed|glassdoor|yelp|yellowpages|tiktok|twitter|x)\\.com$/i.test(host))continue;
+    if(!sourceUrl||!host||/(^|\.)(facebook|instagram|linkedin|youtube|google|bing|wikipedia|indeed|glassdoor|yelp|yellowpages|tiktok|twitter|x)\.com$/i.test(host))continue;
     const existing=byHost.get(host);
     if(existing){
      if(offerName&&!existing.matchedOffers.includes(offerName))existing.matchedOffers.push(offerName);
      if(row.content&&!existing.description)existing.description=cleanText(row.content,900);
      continue;
     }
-    byHost.set(host,{id:crypto.randomUUID(),companyName:"",website:"https://"+host+"/",sourceUrl,
+    byHost.set(host,{id:crypto.randomUUID(),companyName:host,website:"https://"+host+"/",sourceUrl,
      pageTitle:cleanText(row.title,180),description:cleanText(row.content,900),
      searchRelevance:Number.isFinite(Number(row.score))?Math.max(0,Math.min(100,Math.round(Number(row.score)*100))):null,
      matchedOffers:offerName?[offerName]:[],publicEmail:"",businessPhone:"",contactPage:"",
@@ -2546,14 +2547,14 @@ async function peachLeadSearch(querySpecs){
 async function peachLeadExtract(items,strict){
  const chosen=(items||[]).slice(0,16);if(!chosen.length)return {items:items||[],count:0,warning:""};
  try{
-  const data=await peachLeadTavily("extract",{urls:chosen.map(item=>item.sourceUrl),extract_depth:"basic"}),contents=new Map();
+  const data=await peachLeadTavily("extract",{urls:chosen.map(item=>item.website),extract_depth:"basic"}),contents=new Map();
   for(const row of Array.isArray(data.results)?data.results:[]){
    const host=peachLeadHost(row&&row.url);if(host)contents.set(host,cleanText(row.raw_content,9000));
   }
   let enriched=(items||[]).map(item=>{
    const host=peachLeadHost(item.website),content=contents.get(host)||"";
    if(!content)return {...item,extractedContent:""};
-   const combined=(item.description||"")+"\\n"+content;
+   const combined=(item.description||"")+"\n"+content;
    return {...item,extractedContent:content.slice(0,6000),
     publicEmail:peachLeadEmails(combined,host)[0]||"",
     businessPhone:peachLeadPhone(content),
@@ -2569,7 +2570,7 @@ async function peachLeadExtract(items,strict){
     enriched=enriched.map(item=>{
      const host=peachLeadHost(item.website),contact=contactContent.get(host)||"";
      if(!contact)return item;
-     return {...item,extractedContent:(item.extractedContent+"\\n"+contact).slice(0,7500),
+     return {...item,extractedContent:(item.extractedContent+"\n"+contact).slice(0,7500),
       publicEmail:item.publicEmail||peachLeadEmails(contact,host)[0]||"",
       businessPhone:item.businessPhone||peachLeadPhone(contact)};
     });
