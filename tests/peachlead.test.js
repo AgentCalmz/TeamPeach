@@ -14,7 +14,7 @@ test("PeachLead is admin-gated and absent from public tool catalogue",()=>{
 test("PeachLead uses server-side keyless Tavily and existing TeamPeach AI credits",()=>{
  const server=read("server.js"),client=read("public/js/peachlead.js");
  assert.match(server,/X-Tavily-Access-Mode/);assert.match(server,/TAVILY_API_KEY/);assert.match(server,/tp_credit_balance/);assert.match(server,/tp_credit_apply/);
- assert.match(server,/searchConfigured:Boolean\(String\(process\.env\.TAVILY_API_KEY/);assert.match(server,/No TeamPeach AI credits were deducted/);
+ assert.match(server,/searchConfigured:Boolean\(String\(process\.env\.TAVILY_API_KEY/);assert.match(server,/await peachLeadDebit\(q\.user\.id/);
  assert.doesNotMatch(client,/DEEPSEEK_API_KEY|TAVILY_API_KEY|api\.deepseek\.com|api\.tavily\.com/);
  assert.doesNotThrow(()=>new Function(client));
 });
