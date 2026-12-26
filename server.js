@@ -2641,6 +2641,7 @@ app.get("/sitemap.xml",publicSitemapLimit,asyncRoute(async(_q,r)=>{
 
 app.get("/admin/peachlead",(_q,r)=>r.redirect(301,"/admin/peachlead/"));
 app.get("/admin/peachlead/",authenticated,isAdmin,(_q,r)=>{r.setHeader("Cache-Control","no-store");r.sendFile(path.join(PUBLIC_DIR,"admin","peachlead","index.html"));});
+app.get("/admin/peachlead/index.html",authenticated,isAdmin,(_q,r)=>{r.setHeader("Cache-Control","no-store");r.sendFile(path.join(PUBLIC_DIR,"admin","peachlead","index.html"));});
 app.get(/^\/tools\/ai-chatbot\/?$/,(_q,r)=>r.redirect(301,"/tools/peachchat/"));
 app.get(/^\/tools\/seo-content-brief\/?$/,(_q,r)=>r.redirect(301,"/tools/peachbrief/"));
 app.get(/^\/tool\/?$/ ,(_q,r)=>r.redirect(301,"/tools/"));
