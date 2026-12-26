@@ -38,9 +38,10 @@ test("Website-to-lead separates seller offers and qualifies actual operating bus
  assert.match(page,/not advertiser records and are not included as discovered leads/);
 });
 
-test("PeachLead saves leads locally and supports CSV export and advertising research links",()=>{
- const client=read("public/js/peachlead.js"),page=read("public/admin/peachlead/index.html");
+test("PeachLead saves leads locally and labels advertising links as manual research",()=>{
+ const server=read("server.js"),client=read("public/js/peachlead.js"),page=read("public/admin/peachlead/index.html");
  assert.match(client,/localStorage\.setItem/);assert.match(client,/peachlead-prospects\.csv/);
- assert.match(client,/facebook\.com\/ads\/library/);assert.match(client,/adstransparency\.google\.com/);
+ assert.match(server,/facebook\.com\/ads\/library/);assert.match(server,/adstransparency\.google\.com/);
  assert.match(page,/peachlead-basic-form/);assert.match(page,/peachlead-website-form/);
+ assert.match(page,/Optional manual research by product/);
 });
