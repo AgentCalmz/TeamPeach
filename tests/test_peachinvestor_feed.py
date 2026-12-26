@@ -208,6 +208,7 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
                 "holdings": [
                     {"issuer": "APPLE INC", "titleOfClass": "COM", "cusip": "037833100", "shares": 100, "valueUsd": 20000},
                     {"issuer": "MICROSOFT CORP", "titleOfClass": "COM", "cusip": "594918104", "shares": 20, "valueUsd": 8000},
+                    {"issuer": "ALPHABET INC", "titleOfClass": "COM", "cusip": "02079K305", "shares": 30, "valueUsd": 9000},
                 ]
             }
             portfolio_two = {
@@ -227,10 +228,10 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
             summary = build_security_index(
                 output,
                 index,
-                ticker_map={"apple": ["AAPL"], "microsoft": ["MSFT"]},
+                ticker_map={"apple": ["AAPL"], "microsoft": ["MSFT"], "alphabet": ["GOOGL"]},
             )
 
-            self.assertEqual(summary["securities"], 2)
+            self.assertEqual(summary["securities"], 3)
             self.assertEqual(summary["portfolios"], 2)
             self.assertEqual(index["securityIndexVersion"], 1)
             apple_shard = json.loads((output / "securities/a.json").read_text(encoding="utf-8"))
@@ -241,8 +242,8 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
 
             cusip_shard = json.loads((output / "securities/0-9.json").read_text(encoding="utf-8"))
             self.assertTrue(any(item["cusip"] == "037833100" for item in cusip_shard["securities"]))
-            ticker_shard = json.loads((output / "securities/m.json").read_text(encoding="utf-8"))
-            self.assertTrue(any("MSFT" in item["tickers"] for item in ticker_shard["securities"]))
+            ticker_shard = json.loads((output / "securities/g.json").read_text(encoding="utf-8"))
+            self.assertTrue(any("GOOGL" in item["tickers"] for item in ticker_shard["securities"]))
 
     def test_bulk_accessions_are_normalised_for_archive_paths(self):
         self.assertEqual(normalize_accession("000000123426000001"), "0000001234-26-000001")
