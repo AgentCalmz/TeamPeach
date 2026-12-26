@@ -2,7 +2,7 @@
 (() => {
  const FEED_BASE="https://raw.githubusercontent.com/AgentCalmz/TeamPeach/peachinvestor-data/public/data/peachinvestor";
  const $=id=>document.getElementById(id);
- const state={index:null,tab:"investors",query:"",sort:"recent",watchOnly:false,watch:new Set(),investor:null,portfolio:null,previousPortfolio:null,holdings:[]};
+ const state={index:null,tab:"investors",query:"",sort:"recent",watchOnly:false,watch:new Set(),investor:null,portfolio:null,previousPortfolio:null,holdings:[],securityCache:{},returnTab:"investors"};
  const savedWatch=()=>{try{const value=JSON.parse(localStorage.getItem("tp_peachinvestor_watchlist")||"[]");return Array.isArray(value)?value.map(String):[];}catch(_){return[];}};
  state.watch=new Set(savedWatch());
  function el(tag,className,text){const item=document.createElement(tag);if(className)item.className=className;if(text!==undefined&&text!==null)item.textContent=String(text);return item;}
@@ -17,11 +17,13 @@
  function setTab(tab){
   state.tab=tab;state.investor=null;
   document.querySelectorAll(".pi-tab").forEach(button=>{const active=button.dataset.tab===tab;button.classList.toggle("is-active",active);button.setAttribute("aria-selected",active?"true":"false");});
-  $("pi-investor-detail").hidden=true;$("pi-investor-results").hidden=tab!=="investors";$("pi-activity-results").hidden=tab==="investors";
+  const activity=tab==="insiders"||tab==="ownership";
+  $("pi-investor-detail").hidden=true;$("pi-investor-results").hidden=tab!=="investors";$("pi-activity-results").hidden=!activity;$("pi-security-results").hidden=tab!=="securities";
   $("pi-watch-filter").hidden=tab!=="investors";$("pi-sort").parentElement.hidden=tab!=="investors";
-  $("pi-search-label").textContent=tab==="investors"?"SEARCH INVESTMENT MANAGERS":tab==="insiders"?"SEARCH INSIDER DISCLOSURES":"SEARCH OWNERSHIP FILINGS";
-  $("pi-search-input").placeholder=tab==="investors"?"Search an investor or fund name…":tab==="insiders"?"Search a company, ticker or insider…":"Search a company, filer or CIK…";
-  $("pi-results-title").textContent=tab==="investors"?"Institutional managers":tab==="insiders"?"Insider transaction disclosures":"Major ownership disclosures";
+  $("pi-search-label").textContent=tab==="investors"?"SEARCH INVESTMENT MANAGERS":tab==="insiders"?"SEARCH INSIDER DISCLOSURES":tab==="ownership"?"SEARCH OWNERSHIP FILINGS":"SEARCH INSTITUTIONAL STOCK HOLDINGS";
+  $("pi-search-input").placeholder=tab==="investors"?"Search an investor or fund name…":tab==="insiders"?"Search a company, ticker or insider…":tab==="ownership"?"Search a company, filer or CIK…":"Search a company name, ticker or CUSIP…";
+  $("pi-results-title").textContent=tab==="investors"?"Institutional managers":tab==="insiders"?"Insider transaction disclosures":tab==="ownership"?"Major ownership disclosures":"Companies held by institutions";
+  $("pi-back-to-investors").textContent=tab==="securities"?"← Back to stock search":"← Back to institutional portfolios";
   render();
  }
  function makeLink(url,label){const a=el("a","pi-sec-filing-link",label||"View SEC filing ↗");a.href=url||"https://www.sec.gov/search-filings";a.target="_blank";a.rel="noopener noreferrer";return a;}
@@ -111,9 +113,77 @@
   }
   results.replaceChildren();items.slice(0,250).forEach(item=>results.append(renderActivityCard(item)));
  }
+ function securityBucket(query){
+  const first=(String(query||"").match(/[a-z0-9]/i)||[])[0];
+  if(!first)return"other";
+  return/[a-z]/i.test(first)?first.toLowerCase():"0-9";
+ }
+ function securityMatches(item,query){
+  return matchesQuery([item.issuer,...(item.issuerAliases||[]),...(item.tickers||[]),item.cusip,item.securityClass,item.putCall],query);
+ }
+ function investorLookup(cik){
+  return (state.index.investors||[]).find(item=>String(item.cik)===String(cik))||{cik};
+ }
+ function renderSecurityCard(security){
+  const card=el("article","pi-security-card");
+  const head=el("div","pi-security-card-head"),identity=el("div","");
+  identity.append(el("h3","",security.issuer||"Issuer not stated"));
+  const labels=[];
+  if(Array.isArray(security.tickers)&&security.tickers.length)labels.push("Ticker "+security.tickers.join(", "));
+  if(security.cusip)labels.push("CUSIP "+security.cusip);
+  if(security.securityClass)labels.push(security.securityClass);
+  if(security.putCall)labels.push(security.putCall+" option");
+  identity.append(el("p","pi-security-meta",labels.join(" · ")));
+  head.append(identity,el("span","pi-security-count",formatNumber(security.managerCount)+" managers"));
+  card.append(head);
+  const note=el("p","pi-security-note","Latest indexed position per tracked manager. Each filing date and report period is shown separately because managers report at different times.");
+  card.append(note);
+  const wrap=el("div","pi-security-table-wrap"),table=el("table","pi-security-table"),thead=el("thead",""),header=el("tr","");
+  ["Institution","Reported shares","Reported value","Filing period","Portfolio"].forEach(label=>header.append(el("th","",label)));
+  thead.append(header);table.append(thead);
+  const tbody=el("tbody","");
+  (security.positions||[]).slice(0,12).forEach(position=>{
+   const cik=String(position[0]),investor=investorLookup(cik),shares=position[1],value=position[2];
+   const tr=el("tr",""),manager=el("td",""),name=el("strong","",investor.name||("Institution CIK "+cik));
+   const period=investor.latestReportPeriod? "Period ended "+formatDate(investor.latestReportPeriod):"Filed "+formatDate(investor.latestFiledAt);
+   manager.append(name,el("small","",period));
+   tr.append(manager,el("td","",shares===null?"—":formatNumber(shares)),el("td","",value===null?"—":formatMoney(value)),el("td","",period));
+   const action=el("td",""),open=el("button","pi-open-portfolio","View →");
+   open.type="button";open.dataset.openCik=cik;action.append(open);tr.append(action);tbody.append(tr);
+  });
+  table.append(tbody);wrap.append(table);card.append(wrap);
+  if(security.managerCount>12)card.append(el("p","pi-security-footnote","Showing the 12 highest reported values of "+formatNumber(security.managerCount)+" tracked manager positions. Open a manager portfolio to inspect its full filing."));
+  return card;
+ }
+ async function renderSecurities(){
+  const results=$("pi-security-results"),query=normal(state.query);
+  if(!query){$("pi-results-count").textContent="Search the latest reported institutional holdings";noResults(results,"Search a company name, ticker or CUSIP to see which tracked institutions reported holding it.");return;}
+  if(query.length<2){$("pi-results-count").textContent="Enter at least two characters";noResults(results,"Enter at least two characters to search company and security records.");return;}
+  if(!state.index||Number(state.index.securityIndexVersion||0)<1){$("pi-results-count").textContent="Institutional holdings index is not ready";noResults(results,"The cross-institution holdings index has not been published yet. Refresh the SEC data feed and try again.");return;}
+  const bucket=securityBucket(query);
+  let data=state.securityCache[bucket];
+  if(!data){
+   results.replaceChildren(el("div","pi-loading-card","Searching the institutional holdings index…"));
+   try{
+    data=await fetchJson(FEED_BASE+"/securities/"+bucket+".json?v="+encodeURIComponent(state.index.securityIndexBuiltAt||"1"));
+    if(!data||data.schemaVersion!==1)throw new Error("The stock index format is not recognised.");
+    state.securityCache[bucket]=data;
+   }catch(error){
+    if(query!==normal(state.query)||state.tab!=="securities")return;
+    $("pi-results-count").textContent="Stock search unavailable";
+    noResults(results,"The company holdings shard could not be loaded. Please refresh the data feed and try again.");
+    return;
+   }
+  }
+  if(query!==normal(state.query)||state.tab!=="securities")return;
+  const items=(data.securities||[]).filter(item=>securityMatches(item,query));
+  $("pi-results-count").textContent=items.length+" matching securities in the tracked portfolios";
+  if(!items.length){noResults(results,"No indexed institutional positions match “"+state.query+"”. Try the full company name, ticker where available, or CUSIP.");return;}
+  results.replaceChildren();items.slice(0,100).forEach(item=>results.append(renderSecurityCard(item)));
+ }
  function render(){
   if(!state.index){return;}
-  if(state.tab==="investors")renderInvestors();else renderActivity();
+  if(state.tab==="investors")renderInvestors();else if(state.tab==="securities")renderSecurities();else renderActivity();
   $("pi-clear-search").hidden=!state.query;
   $("pi-watch-filter").setAttribute("aria-pressed",state.watchOnly?"true":"false");
  }
@@ -189,8 +259,10 @@
  }
  async function openInvestor(cik){
   const investor=(state.index.investors||[]).find(item=>String(item.cik)===String(cik));if(!investor)return;
+  state.returnTab=state.tab;
+  $("pi-back-to-investors").textContent=state.returnTab==="securities"?"← Back to stock search":"← Back to institutional portfolios";
   const portfolios=Array.isArray(investor.portfolios)?investor.portfolios:[];if(!portfolios.length){setNotice("No downloadable portfolio has been published for this manager yet.","error");return;}
-  $("pi-investor-results").hidden=true;$("pi-investor-detail").hidden=false;$("pi-activity-results").hidden=true;
+  $("pi-investor-results").hidden=true;$("pi-investor-detail").hidden=false;$("pi-activity-results").hidden=true;$("pi-security-results").hidden=true;
   $("pi-detail-head").replaceChildren(el("div","","Loading portfolio for "+(investor.name||"this investor")+"…"));
   $("pi-detail-metrics").replaceChildren();$("pi-holdings-table").replaceChildren(el("div","pi-loading-card","Loading the SEC information table…"));
   $("pi-compare-panel").hidden=true;$("pi-export-csv").disabled=true;state.investor=investor;state.portfolio=null;state.previousPortfolio=null;state.holdings=[];
@@ -226,7 +298,7 @@
  $("pi-clear-search").addEventListener("click",()=>{$("pi-search-input").value="";state.query="";render();$("pi-search-input").focus();});
  $("pi-sort").addEventListener("change",event=>{state.sort=event.target.value;render();});
  $("pi-watch-filter").addEventListener("click",()=>{state.watchOnly=!state.watchOnly;render();});
- $("pi-back-to-investors").addEventListener("click",()=>{$("pi-investor-detail").hidden=true;$("pi-investor-results").hidden=false;state.investor=null;});
+ $("pi-back-to-investors").addEventListener("click",()=>{setTab(state.returnTab||"investors");});
  $("pi-holdings-search").addEventListener("input",renderHoldingRows);
  $("pi-holdings-sort").addEventListener("change",renderHoldingRows);
  $("pi-export-csv").addEventListener("click",exportCsv);
