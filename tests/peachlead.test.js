@@ -3,7 +3,8 @@ const test=require("node:test"),assert=require("node:assert/strict"),fs=require(
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 test("PeachLead is admin-gated and absent from public tool catalogue",()=>{
  const server=read("server.js"),page=read("public/admin/peachlead/index.html"),admin=read("public/admin/index.html"),catalog=read("public/tools/index.html");
- assert.ok(server.includes('app.get(/^\\/admin\\/peachlead$/'));assert.doesNotMatch(server,/app\.get\("\/admin\/peachlead",/);\n
+ assert.ok(server.includes("app.get(/^\\/admin\\/peachlead$/"));
+ assert.doesNotMatch(server,/app\.get\("\/admin\/peachlead",/);
  assert.match(server,/app\.get\("\/admin\/peachlead\/",authenticated,isAdmin/);assert.match(server,/app\.get\("\/admin\/peachlead\/index\.html",authenticated,isAdmin/);
  assert.match(server,/app\.get\("\/api\/admin\/peachlead\/status",authenticated,isAdmin/);
  assert.match(server,/app\.post\("\/api\/admin\/peachlead\/search",csrf,authLimit,authenticated,isAdmin/);
