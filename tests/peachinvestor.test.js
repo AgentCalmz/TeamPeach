@@ -27,6 +27,9 @@ test("PeachInvestor browser processing uses the static public data feed, not a s
  assert.match(script,/localStorage\.setItem\("tp_peachinvestor_watchlist"/);
  assert.match(script,/function comparePortfolios/);
  assert.match(script,/function renderSecurities/);
+ assert.match(script,/Show next 12 institutions/);
+ assert.match(script,/Issuer ticker match/);
+ assert.match(script,/Ticker matches are at issuer level/);
  assert.match(script,/securityIndexVersion/);
  assert.match(script,/securities\//);
  assert.match(script,/function exportCsv/);

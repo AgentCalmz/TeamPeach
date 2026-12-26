@@ -129,30 +129,42 @@
   const head=el("div","pi-security-card-head"),identity=el("div","");
   identity.append(el("h3","",security.issuer||"Issuer not stated"));
   const labels=[];
-  if(Array.isArray(security.tickers)&&security.tickers.length)labels.push("Ticker "+security.tickers.join(", "));
+  if(Array.isArray(security.tickers)&&security.tickers.length)labels.push("Issuer ticker match "+security.tickers.join(", "));
   if(security.cusip)labels.push("CUSIP "+security.cusip);
   if(security.securityClass)labels.push(security.securityClass);
   if(security.putCall)labels.push(security.putCall+" option");
   identity.append(el("p","pi-security-meta",labels.join(" · ")));
   head.append(identity,el("span","pi-security-count",formatNumber(security.managerCount)+" managers"));
   card.append(head);
-  const note=el("p","pi-security-note","Latest indexed position per tracked manager. Each filing date and report period is shown separately because managers report at different times.");
+  const note=el("p","pi-security-note","Latest indexed position per tracked manager. Ticker matches are at issuer level; compare the CUSIP and security class for different share classes or options. Each institution's filing date is shown separately.");
   card.append(note);
   const wrap=el("div","pi-security-table-wrap"),table=el("table","pi-security-table"),thead=el("thead",""),header=el("tr","");
   ["Institution","Reported shares","Reported value","Filing period","Portfolio"].forEach(label=>header.append(el("th","",label)));
   thead.append(header);table.append(thead);
-  const tbody=el("tbody","");
-  (security.positions||[]).slice(0,12).forEach(position=>{
-   const cik=String(position[0]),investor=investorLookup(cik),shares=position[1],value=position[2];
-   const tr=el("tr",""),manager=el("td",""),name=el("strong","",investor.name||("Institution CIK "+cik));
-   const period=investor.latestReportPeriod? "Period ended "+formatDate(investor.latestReportPeriod):"Filed "+formatDate(investor.latestFiledAt);
-   manager.append(name,el("small","",period));
-   tr.append(manager,el("td","",shares===null?"—":formatNumber(shares)),el("td","",value===null?"—":formatMoney(value)),el("td","",period));
-   const action=el("td",""),open=el("button","pi-open-portfolio","View →");
-   open.type="button";open.dataset.openCik=cik;action.append(open);tr.append(action);tbody.append(tr);
-  });
+  const tbody=el("tbody",""),positions=Array.isArray(security.positions)?security.positions:[];
+  let visibleCount=0;
+  const appendPositions=()=>{
+   const nextCount=Math.min(visibleCount+12,positions.length);
+   positions.slice(visibleCount,nextCount).forEach(position=>{
+    const cik=String(position[0]),investor=investorLookup(cik),shares=position[1],value=position[2];
+    const tr=el("tr",""),manager=el("td",""),name=el("strong","",investor.name||("Institution CIK "+cik));
+    const period=investor.latestReportPeriod? "Period ended "+formatDate(investor.latestReportPeriod):"Filed "+formatDate(investor.latestFiledAt);
+    manager.append(name,el("small","",period));
+    tr.append(manager,el("td","",shares===null?"—":formatNumber(shares)),el("td","",value===null?"—":formatMoney(value)),el("td","",period));
+    const action=el("td",""),open=el("button","pi-open-portfolio","View →");
+    open.type="button";open.dataset.openCik=cik;action.append(open);tr.append(action);tbody.append(tr);
+   });
+   visibleCount=nextCount;
+   if(moreButton){
+    const remaining=positions.length-visibleCount;
+    moreButton.hidden=remaining<=0;
+    moreButton.textContent=remaining>0?"Show next 12 institutions ("+formatNumber(remaining)+" remaining)":"All institutions shown";
+   }
+  };
   table.append(tbody);wrap.append(table);card.append(wrap);
-  if(security.managerCount>12)card.append(el("p","pi-security-footnote","Showing the 12 highest reported values of "+formatNumber(security.managerCount)+" tracked manager positions. Open a manager portfolio to inspect its full filing."));
+  const moreButton=positions.length>12?el("button","pi-security-more","Show next 12 institutions ("+formatNumber(positions.length-12)+" remaining)"):null;
+  appendPositions();
+  if(moreButton){moreButton.type="button";moreButton.addEventListener("click",appendPositions);card.append(moreButton);}
   return card;
  }
  async function renderSecurities(){
