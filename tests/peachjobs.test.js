@@ -34,6 +34,9 @@ test("PeachJobs browser script is valid JavaScript and uses the existing Cloudfl
   assert.match(js, /stats=await api\("\/v1\/jobs\/stats"\)/);
   assert.match(js, /filters\.remote&&filters\.remote!=="any"/);
   assert.match(js, /if\(filters\.type\)params\.set\("type",filters\.type\)/);
+  assert.match(js, /params\.set\("source",filters\.source\)/);
+  assert.match(js, /filters\.source&&filters\.source!=="any"/);
+  assert.match(js, /pj-source/);
   assert.doesNotMatch(js, /pj-search-diagnostic/);
   assert.match(js, /searchRequest/);
   assert.match(js, /pj-clear-filters/);
@@ -42,9 +45,11 @@ test("PeachJobs browser script is valid JavaScript and uses the existing Cloudfl
   assert.match(js, /setTimeout\(\(\)=>search\(false\),450\)/);
   assert.match(read("public/tools/peachjobs/index.html"), /pj-filter-panel/);
   assert.match(read("public/tools/peachjobs/index.html"), /id="pj-result-count"/);
-  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.css\?v=4/);
+  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.css\?v=5/);
+  assert.match(read("public/tools/peachjobs/index.html"), /id="pj-source"/);
+  assert.match(read("public/tools/peachjobs/index.html"), /All job sources/);
   assert.doesNotMatch(js, /first Cloudflare collection/);
-  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.js\?v=6/);
+  assert.match(read("public/tools/peachjobs/index.html"), /peachjobs\.js\?v=7/);
   assert.doesNotMatch(js, /render\.com|supabase/i);
 });
 
