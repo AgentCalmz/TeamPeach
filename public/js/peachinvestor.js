@@ -119,7 +119,7 @@
   return/[a-z]/i.test(first)?first.toLowerCase():"0-9";
  }
  function securityMatches(item,query){
-  return matchesQuery([item.issuer,...(item.issuerAliases||[]),...(item.tickers||[]),item.cusip,item.securityClass,item.putCall],query);
+  return matchesQuery([item.issuer,...(item.issuerAliases||[]),...(item.tickers||[]),item.cusip,item.securityClass,...(item.securityClasses||[]),item.putCall],query);
  }
  function investorLookup(cik){
   return (state.index.investors||[]).find(item=>String(item.cik)===String(cik))||{cik};

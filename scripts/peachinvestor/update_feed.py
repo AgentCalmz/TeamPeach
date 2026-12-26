@@ -798,7 +798,10 @@ def build_security_index(
             if not issuer and not cusip:
                 continue
             company_key = normalize_company_name(issuer)
-            key = "|".join((cusip or company_key, normalize_company_name(security_class), put_call))
+            # A CUSIP identifies the reported security. Filing managers sometimes
+            # label the same CUSIP with different class text (for example COM vs
+            # COMMON STOCK), so do not split those into duplicate search cards.
+            key = "|".join((cusip, put_call)) if cusip else "|".join((company_key, normalize_company_name(security_class), put_call))
             if not key.strip("|"):
                 continue
             record = securities.get(key)
@@ -808,12 +811,17 @@ def build_security_index(
                     "issuerAliases": [],
                     "cusip": cusip,
                     "securityClass": security_class,
+                    "securityClasses": [security_class] if security_class else [],
                     "putCall": put_call,
                     "_positions": {},
                 }
                 securities[key] = record
             elif issuer and issuer.lower() != str(record["issuer"]).lower() and issuer not in record["issuerAliases"]:
                 record["issuerAliases"].append(issuer)
+            if security_class and security_class not in record["securityClasses"]:
+                record["securityClasses"].append(security_class)
+            if not record.get("securityClass") and security_class:
+                record["securityClass"] = security_class
 
             position = record["_positions"].setdefault(cik, [None, None])
             shares = parse_number(str(holding.get("shares") if holding.get("shares") is not None else ""))
@@ -848,6 +856,7 @@ def build_security_index(
             "issuerAliases": record["issuerAliases"],
             "cusip": record["cusip"],
             "securityClass": record["securityClass"],
+            "securityClasses": record["securityClasses"],
             "putCall": record["putCall"],
             "tickers": tickers,
             "managerCount": len(compact_positions),
