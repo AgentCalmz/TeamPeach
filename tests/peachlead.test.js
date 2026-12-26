@@ -1,0 +1,23 @@
+"use strict";
+const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"..");
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+test("PeachLead is admin-gated and absent from public tool catalogue",()=>{
+ const server=read("server.js"),page=read("public/admin/peachlead/index.html"),admin=read("public/admin/index.html"),catalog=read("public/tools/index.html");
+ assert.match(server,/app\.get\("\/admin\/peachlead\/",authenticated,isAdmin/);assert.match(server,/app\.get\("\/admin\/peachlead\/index\.html",authenticated,isAdmin/);
+ assert.match(server,/app\.get\("\/api\/admin\/peachlead\/status",authenticated,isAdmin/);
+ assert.match(server,/app\.post\("\/api\/admin\/peachlead\/search",csrf,authLimit,authenticated,isAdmin/);
+ assert.match(server,/app\.post\("\/api\/admin\/peachlead\/website-to-leads",csrf,authLimit,authenticated,isAdmin/);
+ assert.match(page,/noindex,nofollow/);assert.match(admin,/admin\/peachlead/);assert.doesNotMatch(catalog,/PeachLead/);
+});
+test("PeachLead uses server-side keyless Tavily and existing TeamPeach AI credits",()=>{
+ const server=read("server.js"),client=read("public/js/peachlead.js");
+ assert.match(server,/X-Tavily-Access-Mode/);assert.match(server,/TAVILY_API_KEY/);assert.match(server,/tp_credit_balance/);assert.match(server,/tp_credit_apply/);
+ assert.doesNotMatch(client,/DEEPSEEK_API_KEY|TAVILY_API_KEY|api\.deepseek\.com|api\.tavily\.com/);
+ assert.doesNotThrow(()=>new Function(client));
+});
+test("PeachLead saves leads locally and supports CSV export and advertising research links",()=>{
+ const client=read("public/js/peachlead.js"),page=read("public/admin/peachlead/index.html");
+ assert.match(client,/localStorage\.setItem/);assert.match(client,/peachlead-prospects\.csv/);
+ assert.match(client,/facebook\.com\/ads\/library/);assert.match(client,/adstransparency\.google\.com/);
+ assert.match(page,/peachlead-basic-form/);assert.match(page,/peachlead-website-form/);
+});
