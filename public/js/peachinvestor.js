@@ -166,7 +166,7 @@
    results.replaceChildren(el("div","pi-loading-card","Searching the institutional holdings index…"));
    try{
     data=await fetchJson(FEED_BASE+"/securities/"+bucket+".json?v="+encodeURIComponent(state.index.securityIndexBuiltAt||"1"));
-    if(!data||data.schemaVersion!==1)throw new Error("The stock index format is not recognised.");
+    if(!data||data.schemaVersion!==Number(state.index.securityIndexVersion||1))throw new Error("The stock index format is not recognised.");
     state.securityCache[bucket]=data;
    }catch(error){
     if(query!==normal(state.query)||state.tab!=="securities")return;

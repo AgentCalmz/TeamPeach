@@ -233,7 +233,7 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
 
             self.assertEqual(summary["securities"], 3)
             self.assertEqual(summary["portfolios"], 2)
-            self.assertEqual(index["securityIndexVersion"], 1)
+            self.assertEqual(index["securityIndexVersion"], 2)
             apple_shard = json.loads((output / "securities/a.json").read_text(encoding="utf-8"))
             apple = next(item for item in apple_shard["securities"] if item["issuer"] == "APPLE INC")
             self.assertEqual(apple["tickers"], ["AAPL"])
