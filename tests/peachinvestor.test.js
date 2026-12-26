@@ -10,14 +10,15 @@ test("PeachInvestor page exposes three SEC research sections and clear disclosur
  const page=read("public/tools/peachinvestor/index.html");
  for(const value of [
   "Institutional portfolios","Insider activity","Major ownership",
-  "pi-search-input","pi-investor-results","pi-activity-results",
+  "pi-search-input","pi-investor-results","pi-activity-results","pi-security-results","Stock ownership",
   "pi-investor-detail","pi-export-csv","pi-watch-filter","pi-refresh-feed",
   "quarter-end","not a live trading feed"
  ])assert.ok(page.toLowerCase().includes(value.toLowerCase()),"missing PeachInvestor content: "+value);
  assert.ok(page.includes('rel="canonical" href="https://teampeach.org/tools/peachinvestor/"'));
  assert.ok(page.includes("application/ld+json"));
  assert.ok(page.includes("/css/peachinvestor.css?v=2"),"updated PeachInvestor styles must bypass immutable v1 cache");
- assert.ok(page.includes("/js/peachinvestor.js?v=3"),"updated PeachInvestor script must bypass immutable v2 cache");
+ assert.ok(page.includes("/js/peachinvestor.js?v=4"),"updated PeachInvestor script must bypass immutable v3 cache");
+ assert.ok(page.includes("/css/peachinvestor.css?v=3"),"stock-search styles must bypass immutable v2 cache");
 });
 
 test("PeachInvestor browser processing uses the static public data feed, not a server API",()=>{
@@ -25,6 +26,9 @@ test("PeachInvestor browser processing uses the static public data feed, not a s
  assert.match(script,/raw\.githubusercontent\.com\/AgentCalmz\/TeamPeach\/peachinvestor-data\/public\/data\/peachinvestor/);
  assert.match(script,/localStorage\.setItem\("tp_peachinvestor_watchlist"/);
  assert.match(script,/function comparePortfolios/);
+ assert.match(script,/function renderSecurities/);
+ assert.match(script,/securityIndexVersion/);
+ assert.match(script,/securities\//);
  assert.match(script,/function exportCsv/);
  assert.match(script,/Portfolio and holding values are shown in US dollars as reported/);
  assert.doesNotMatch(script,/Form 13F values are reported in thousands/);
@@ -38,7 +42,8 @@ test("PeachInvestor browser processing uses the static public data feed, not a s
 
 test("PeachInvestor scheduled collector publishes data on its separate public branch",()=>{
  const workflow=read(".github/workflows/peachinvestor-feed.yml");
- assert.match(workflow,/cron: "\*\/15 \* \* \* 1-5"/);
+ assert.match(workflow,/cron: "2-57\/5 6-22 \* \* 1-5"/);
+ assert.match(workflow,/timezone: "America\/New_York"/);
  assert.match(workflow,/workflow_dispatch/);
  assert.match(workflow,/push:\n    branches: \[main\]/);
  assert.match(workflow,/ref: peachinvestor-data/);
