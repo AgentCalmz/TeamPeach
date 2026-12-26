@@ -213,7 +213,7 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
             }
             portfolio_two = {
                 "holdings": [
-                    {"issuer": "Apple Inc.", "titleOfClass": "COM", "cusip": "037833100", "shares": 50, "valueUsd": 10000},
+                    {"issuer": "Apple Inc.", "titleOfClass": "Common Stock", "cusip": "037833100", "shares": 50, "valueUsd": 10000},
                 ]
             }
             (output / "portfolios/1234-one.json").write_text(json.dumps(portfolio_one), encoding="utf-8")
@@ -238,6 +238,7 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
             apple = next(item for item in apple_shard["securities"] if item["issuer"] == "APPLE INC")
             self.assertEqual(apple["tickers"], ["AAPL"])
             self.assertEqual(apple["managerCount"], 2)
+            self.assertEqual(apple["securityClasses"], ["COM", "Common Stock"])
             self.assertEqual(apple["positions"], [["1234", 100, 20000], ["5678", 50, 10000]])
 
             cusip_shard = json.loads((output / "securities/0-9.json").read_text(encoding="utf-8"))
