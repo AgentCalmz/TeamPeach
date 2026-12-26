@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "SEC EDGAR",
-  "updatedAt": "2026-12-26T13:20:57Z",
+  "updatedAt": "2026-12-26T13:31:57Z",
   "warnings": [],
   "counts": {
     "investors": 2500,
@@ -57822,9 +57822,9 @@
   "bulk13fImportedAt": "2026-12-25T07:32:14Z",
   "bulk13fManagerLimit": 2500,
   "bulk13fValueUnitVersion": 2,
-  "securityIndexVersion": 1,
-  "securityIndexBuiltAt": "2026-12-26T13:20:57Z",
-  "securityCount": 72174,
+  "securityIndexVersion": 2,
+  "securityIndexBuiltAt": "2026-12-26T13:31:57Z",
+  "securityCount": 23832,
   "securityPortfolioCount": 2500,
-  "securityTickerMappedCount": 29998
+  "securityTickerMappedCount": 11732
 }
