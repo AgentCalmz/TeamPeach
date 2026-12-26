@@ -2455,7 +2455,7 @@ async function peachLeadTavily(endpoint,payload){
  try{response=await fetch("https://api.tavily.com/"+endpoint,{method:"POST",headers,body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});}
  catch(error){const e=new Error("The web discovery service could not be reached.");e.httpStatus=503;e.publicCode="PEACHLEAD_SOURCE_UNAVAILABLE";throw e;}
  const data=await response.json().catch(()=>({}));
- if(!response.ok){const e=new Error(response.status===429?"The shared no-account search allowance is temporarily exhausted. Try again later.":"The web discovery source is temporarily unavailable.");e.httpStatus=response.status===429?429:503;e.publicCode=response.status===429?"PEACHLEAD_KEYLESS_LIMIT":"PEACHLEAD_SOURCE_UNAVAILABLE";throw e;}
+ if(!response.ok){const limited=response.status===429;const message=limited?(key?"The configured Tavily search quota or rate limit has been reached. This is separate from your TeamPeach AI credits. Check Tavily usage or retry after its rate limit resets.":"PeachLead’s shared no-account search allowance is exhausted. Your TeamPeach AI credits are separate and have not been deducted. For reliable searches, add TAVILY_API_KEY in Render; Tavily’s free account includes 1,000 API credits monthly with no credit card."): "The web discovery source is temporarily unavailable.";const e=new Error(message);e.httpStatus=limited?429:503;e.publicCode=limited?(key?"PEACHLEAD_PROVIDER_LIMIT":"PEACHLEAD_KEYLESS_LIMIT"):"PEACHLEAD_SOURCE_UNAVAILABLE";throw e;}
  return data&&typeof data==="object"?data:{};
 }
 function peachLeadQueries(body){
@@ -2539,7 +2539,7 @@ function peachLeadError(res,error,requestId){
 app.get("/api/admin/peachlead/status",authenticated,isAdmin,asyncRoute(async(q,r)=>{
  if(!db)return errorJson(r,503,"COMMERCE_NOT_CONFIGURED","TeamPeach credit services are not configured.");
  try{const balance=await db.rpc("tp_credit_balance",{p_user_id:q.user.id});if(balance.error)throw balance.error;
-  r.json({ok:true,credits:Number(balance.data||0),aiConfigured:Boolean(String(process.env.DEEPSEEK_API_KEY||"").trim())});}
+  r.json({ok:true,credits:Number(balance.data||0),aiConfigured:Boolean(String(process.env.DEEPSEEK_API_KEY||"").trim()),searchConfigured:Boolean(String(process.env.TAVILY_API_KEY||"").trim()),searchMode:String(process.env.TAVILY_API_KEY||"").trim()?"private-api-key":"shared-keyless"});}
  catch(error){logFailure("peachlead-status",error);errorJson(r,503,"PEACHLEAD_STATUS_UNAVAILABLE","PeachLead could not load your credit balance.");}
 }));
 app.post("/api/admin/peachlead/search",csrf,authLimit,authenticated,isAdmin,peachLeadLimiter,asyncRoute(async(q,r)=>{
@@ -2584,7 +2584,7 @@ app.post("/api/admin/peachlead/website-to-leads",csrf,authLimit,authenticated,is
   if(!queries.length)queries=[[profile.industry||"business",location,"potential customers",profile.whatItSells].filter(Boolean).join(" "),[profile.productsAndServices[0]||profile.whatItSells,location,"companies"].filter(Boolean).join(" ")];
   let found={results:[],completed:0,failed:0},enriched={items:[],count:0,warning:""},discoveryWarning="";
   try{found=await peachLeadSearch(queries);enriched=await peachLeadExtract(found.results);}
-  catch(error){discoveryWarning="The AI profile was created, but live prospect discovery is temporarily unavailable.";}
+  catch(error){const failure=new Error((error&&error.message||"Live prospect discovery is temporarily unavailable.")+" No TeamPeach AI credits were deducted.");failure.httpStatus=error&&error.httpStatus||503;failure.publicCode=error&&error.publicCode||"PEACHLEAD_SEARCH_FAILED";throw failure;}
   let totalTokens=profileCall.inputTokens+profileCall.outputTokens,qualified=[],qualificationWarning="";
   if(enriched.items.length){
    const candidates=enriched.items.slice(0,8).map(item=>({company:item.companyName,website:item.website,searchEvidence:item.description,publicPageEvidence:item.extractedContent.slice(0,1600)}));
