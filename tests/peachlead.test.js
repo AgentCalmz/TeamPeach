@@ -14,13 +14,34 @@ test("PeachLead is admin-gated and absent from public tool catalogue",()=>{
 test("PeachLead uses server-side keyless Tavily and existing TeamPeach AI credits",()=>{
  const server=read("server.js"),client=read("public/js/peachlead.js");
  assert.match(server,/X-Tavily-Access-Mode/);assert.match(server,/TAVILY_API_KEY/);assert.match(server,/tp_credit_balance/);assert.match(server,/tp_credit_apply/);
- assert.match(server,/searchConfigured:Boolean\(String\(process\.env\.TAVILY_API_KEY/);assert.match(server,/No TeamPeach AI credits were deducted/);
+ assert.match(server,/searchConfigured:Boolean\(String\(process\.env\.TAVILY_API_KEY/);assert.match(server,/await peachLeadDebit\(q\.user\.id/);
  assert.doesNotMatch(client,/DEEPSEEK_API_KEY|TAVILY_API_KEY|api\.deepseek\.com|api\.tavily\.com/);
  assert.doesNotThrow(()=>new Function(client));
 });
-test("PeachLead saves leads locally and supports CSV export and advertising research links",()=>{
- const client=read("public/js/peachlead.js"),page=read("public/admin/peachlead/index.html");
+
+test("Website-to-lead separates seller offers and qualifies actual operating businesses",()=>{
+ const server=read("server.js"),client=read("public/js/peachlead.js"),page=read("public/admin/peachlead/index.html");
+ assert.match(server,/peachLeadReadSellerSite\(website\)/);
+ assert.match(server,/Extract up to four DISTINCT commercial products or services/);
+ assert.match(server,/ONE narrow search query to find operating organisations/);
+ assert.match(server,/matchedOffers/);
+ assert.match(server,/companyName:host/);
+ assert.match(server,/const candidates=enriched\.items\.filter/);
+ assert.match(server,/fitScore<70/);
+ assert.match(server,/results:qualified/);
+ assert.match(server,/researchLinks=offerings\.map/);
+ assert.match(server,/they do not supply advertiser records to this lead list/);
+ assert.match(client,/offerFocus:f\.get\("offerFocus"\)/);
+ assert.match(client,/links\(d\.researchLinks\|\|\[\]\)/);
+ assert.match(client,/item\.fitScore\+"\/100 fit"/);
+ assert.match(page,/name="offerFocus"/);
+ assert.match(page,/not advertiser records and are not included as discovered leads/);
+});
+
+test("PeachLead saves leads locally and labels advertising links as manual research",()=>{
+ const server=read("server.js"),client=read("public/js/peachlead.js"),page=read("public/admin/peachlead/index.html");
  assert.match(client,/localStorage\.setItem/);assert.match(client,/peachlead-prospects\.csv/);
- assert.match(client,/facebook\.com\/ads\/library/);assert.match(client,/adstransparency\.google\.com/);
+ assert.match(server,/facebook\.com\/ads\/library/);assert.match(server,/adstransparency\.google\.com/);
  assert.match(page,/peachlead-basic-form/);assert.match(page,/peachlead-website-form/);
+ assert.match(page,/Optional manual research by product/);
 });
