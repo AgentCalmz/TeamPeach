@@ -103,6 +103,16 @@ test("PeachJobs live search filters work independently on indexed listings", asy
     "Location search did not match the words in a comma-separated indexed location"
   );
 
+  for (const source of ["ashby", "greenhouse", "lever"]) {
+    const data = await getJson("?/".replace("?/", "?") + "v1/jobs?" + new URLSearchParams({
+      source, days: "30", page: "1", limit: "20"
+    }));
+    if (data.quotaExceeded) { t.skip("D1's daily read allowance was exhausted during source filter tests."); return; }
+    assert.ok(Array.isArray(data.results), "Source filter did not return an array for " + source);
+    assert.ok(data.results.every(job => job.ats === source),
+      "Source filter returned a listing from a different ATS when requesting " + source);
+  }
+
   const remoteValues = [...new Set(
     baseline.results.map(job => job.remote_status)
       .filter(value => ["remote", "hybrid", "onsite"].includes(value))
