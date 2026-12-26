@@ -104,7 +104,7 @@ test("PeachJobs live search filters work independently on indexed listings", asy
   );
 
   for (const source of ["ashby", "greenhouse", "lever"]) {
-    const data = await getJson("?/".replace("?/", "?") + "v1/jobs?" + new URLSearchParams({
+    const data = await getJson("/v1/jobs?" + new URLSearchParams({
       source, days: "30", page: "1", limit: "20"
     }));
     if (data.quotaExceeded) { t.skip("D1's daily read allowance was exhausted during source filter tests."); return; }
