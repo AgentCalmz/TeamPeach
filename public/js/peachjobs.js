@@ -53,6 +53,7 @@
    location:$("pj-location").value.trim(),
    remote:$("pj-remote").value,
    type:$("pj-type").value,
+   source:$("pj-source").value||"any",
    days:$("pj-days").value||"30"
   };
  }
@@ -62,6 +63,7 @@
   if(filters.location)params.set("location",filters.location);
   if(filters.remote&&filters.remote!=="any")params.set("remote",filters.remote);
   if(filters.type)params.set("type",filters.type);
+  if(filters.source&&filters.source!=="any")params.set("source",filters.source);
   params.set("days",filters.days);
   params.set("page",String(page));
   params.set("limit","20");
@@ -73,6 +75,7 @@
   if(filters.location)items.push(["location","Location",filters.location]);
   if(filters.remote&&filters.remote!=="any")items.push(["remote","Work",({remote:"Remote",hybrid:"Hybrid",onsite:"On-site"})[filters.remote]||filters.remote]);
   if(filters.type)items.push(["type","Type",({full:"Full-time",part:"Part-time",contract:"Contract",intern:"Internship",temporary:"Temporary"})[filters.type]||filters.type]);
+  if(filters.source&&filters.source!=="any")items.push(["source","Source",({ashby:"Ashby",greenhouse:"Greenhouse",lever:"Lever"})[filters.source]||filters.source]);
   if(filters.days!=="30")items.push(["days","Date",({1:"Last 24 hours",7:"Last 7 days",14:"Last 14 days"})[filters.days]||("Last "+filters.days+" days")]);
   return items;
  }
@@ -131,6 +134,7 @@
     const aliases=typeTerms[filters.type]||[filters.type];
     if(!aliases.some(alias=>value.includes(alias)))return false;
    }
+   if(filters.source&&filters.source!=="any"&&String(job.ats||"").toLowerCase()!==filters.source)return false;
    return true;
   }).sort((a,b)=>(Date.parse(b.published_at||"")||0)-(Date.parse(a.published_at||"")||0));
  }
@@ -204,10 +208,10 @@
   }
  }
  function clearOneFilter(key){
-  const inputs={q:"pj-q",location:"pj-location",remote:"pj-remote",type:"pj-type",days:"pj-days"};
+  const inputs={q:"pj-q",location:"pj-location",remote:"pj-remote",type:"pj-type",source:"pj-source",days:"pj-days"};
   if(!inputs[key])return;
   const node=$(inputs[key]);
-  node.value=key==="remote"?"any":key==="days"?"30":"";
+  node.value=key==="remote"||key==="source"?"any":key==="days"?"30":"";
   updateActiveFilters();search(false);
  }
  async function search(append){
@@ -274,6 +278,7 @@
  function applyChangedFilter(){if(inputTimer)clearTimeout(inputTimer);search(false);}
  $("pj-remote").addEventListener("change",applyChangedFilter);
  $("pj-type").addEventListener("change",applyChangedFilter);
+ $("pj-source").addEventListener("change",applyChangedFilter);
  $("pj-days").addEventListener("change",applyChangedFilter);
  for(const id of ["pj-q","pj-location"]){
   $(id).addEventListener("input",()=>{
@@ -283,7 +288,7 @@
   });
  }
  $("pj-clear-filters").addEventListener("click",()=>{
-  $("pj-q").value="";$("pj-location").value="";$("pj-remote").value="any";$("pj-type").value="";$("pj-days").value="30";
+  $("pj-q").value="";$("pj-location").value="";$("pj-remote").value="any";$("pj-type").value="";$("pj-source").value="any";$("pj-days").value="30";
   updateActiveFilters();search(false);
  });
  $("pj-filter-chips").addEventListener("click",event=>{
