@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+from collections import defaultdict
 import datetime as dt
 import io
 import html
@@ -33,6 +34,7 @@ SCHEMA_VERSION = 1
 MAX_ACTIVITIES = 1200
 MAX_INVESTORS = 2500
 MAX_HOLDINGS_PER_PORTFOLIO = 25000
+SECURITY_INDEX_VERSION = 1
 REQUEST_INTERVAL_SECONDS = 0.13
 _LAST_REQUEST_AT = 0.0
 
@@ -705,6 +707,193 @@ def import_latest_bulk_13f_dataset(output: Path, index: dict[str, Any]) -> int:
     return import_bulk_13f_zip(payload, output, index, dataset_url)
 
 
+
+def normalize_company_name(value: str) -> str:
+    """Create a conservative company-name key for SEC ticker-list matching."""
+    tokens = re.findall(r"[a-z0-9]+", (value or "").lower())
+    legal_suffixes = {
+        "inc", "incorporated", "corp", "corporation", "company", "co",
+        "limited", "ltd", "plc", "llc", "lp", "sa", "nv",
+    }
+    while tokens and tokens[-1] in legal_suffixes:
+        tokens.pop()
+    return "".join(tokens)
+
+
+def load_company_ticker_map() -> dict[str, list[str]]:
+    """Load SEC's issuer-name/ticker associations for optional search aliases."""
+    url = "https://www.sec.gov/files/company_tickers_exchange.json"
+    payload = json.loads(sec_get(url, accept="application/json"))
+    fields = payload.get("fields") or ["cik", "name", "ticker", "exchange"]
+    ticker_map: dict[str, list[str]] = {}
+    for row in payload.get("data", []):
+        if isinstance(row, dict):
+            record = row
+        elif isinstance(row, (list, tuple)):
+            record = dict(zip(fields, row))
+        else:
+            continue
+        name = clean_text(str(record.get("name") or ""), 250)
+        ticker = clean_text(str(record.get("ticker") or ""), 30).upper()
+        key = normalize_company_name(name)
+        if not key or not ticker:
+            continue
+        values = ticker_map.setdefault(key, [])
+        if ticker not in values:
+            values.append(ticker)
+    return ticker_map
+
+
+def security_bucket(value: str) -> str:
+    match = re.search(r"[A-Za-z0-9]", value or "")
+    if not match:
+        return "other"
+    first = match.group(0).upper()
+    return first.lower() if first.isalpha() else "0-9"
+
+
+def compact_number(value: float | int | None) -> float | int | None:
+    if value is None:
+        return None
+    number = float(value)
+    if number.is_integer():
+        return int(number)
+    return round(number, 4)
+
+
+def build_security_index(
+    output: Path,
+    index: dict[str, Any],
+    ticker_map: dict[str, list[str]] | None = None,
+) -> dict[str, int]:
+    """Build small query shards so browser search never downloads all portfolios."""
+    if ticker_map is None:
+        try:
+            ticker_map = load_company_ticker_map()
+        except Exception as exc:
+            print("SEC ticker map unavailable (" + type(exc).__name__ + "); issuer/CUSIP search remains enabled.")
+            ticker_map = {}
+
+    securities: dict[str, dict[str, Any]] = {}
+    portfolio_count = 0
+    for investor in index.get("investors", []):
+        cik = str(investor.get("cik") or "").strip()
+        history = investor.get("portfolios") or []
+        if not cik or not history:
+            continue
+        relative_path = history[0].get("portfolioPath") or ""
+        if not re.fullmatch(r"portfolios/[A-Za-z0-9_-]+\.json", relative_path):
+            continue
+        portfolio_path = output / relative_path
+        try:
+            portfolio = json.loads(portfolio_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        portfolio_count += 1
+        for holding in portfolio.get("holdings", []):
+            issuer = clean_text(str(holding.get("issuer") or ""), 180)
+            cusip = clean_text(str(holding.get("cusip") or ""), 20).upper()
+            security_class = clean_text(str(holding.get("titleOfClass") or ""), 100)
+            put_call = clean_text(str(holding.get("putCall") or ""), 10).upper()
+            if not issuer and not cusip:
+                continue
+            company_key = normalize_company_name(issuer)
+            key = "|".join((cusip or company_key, normalize_company_name(security_class), put_call))
+            if not key.strip("|"):
+                continue
+            record = securities.get(key)
+            if record is None:
+                record = {
+                    "issuer": issuer or "Issuer not stated",
+                    "issuerAliases": [],
+                    "cusip": cusip,
+                    "securityClass": security_class,
+                    "putCall": put_call,
+                    "_positions": {},
+                }
+                securities[key] = record
+            elif issuer and issuer.lower() != str(record["issuer"]).lower() and issuer not in record["issuerAliases"]:
+                record["issuerAliases"].append(issuer)
+
+            position = record["_positions"].setdefault(cik, [None, None])
+            shares = parse_number(str(holding.get("shares") if holding.get("shares") is not None else ""))
+            value_usd = parse_number(str(holding.get("valueUsd") if holding.get("valueUsd") is not None else ""))
+            if shares is not None:
+                position[0] = (position[0] or 0) + shares
+            if value_usd is not None:
+                position[1] = (position[1] or 0) + value_usd
+
+    buckets: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    total_ticker_mapped = 0
+    for record in securities.values():
+        names = [record["issuer"], *record["issuerAliases"]]
+        tickers: list[str] = []
+        for name in names:
+            for ticker in ticker_map.get(normalize_company_name(name), []):
+                if ticker not in tickers:
+                    tickers.append(ticker)
+        if tickers:
+            total_ticker_mapped += 1
+
+        compact_positions = [
+            [cik, compact_number(values[0]), compact_number(values[1])]
+            for cik, values in record["_positions"].items()
+        ]
+        compact_positions.sort(
+            key=lambda row: (row[2] if row[2] is not None else -1),
+            reverse=True,
+        )
+        public_record = {
+            "issuer": record["issuer"],
+            "issuerAliases": record["issuerAliases"],
+            "cusip": record["cusip"],
+            "securityClass": record["securityClass"],
+            "putCall": record["putCall"],
+            "tickers": tickers,
+            "managerCount": len(compact_positions),
+            "positions": compact_positions,
+        }
+
+        shard_names = {
+            security_bucket(record["issuer"]),
+            security_bucket(record["cusip"]),
+        }
+        shard_names.update(security_bucket(ticker) for ticker in tickers)
+        for shard in shard_names:
+            buckets[shard].append(public_record)
+
+    # Always publish predictable shard names, including empty categories.
+    shard_names = [chr(code) for code in range(ord("a"), ord("z") + 1)] + ["0-9", "other"]
+    security_dir = output / "securities"
+    security_dir.mkdir(parents=True, exist_ok=True)
+    for shard in shard_names:
+        rows = buckets.get(shard, [])
+        rows.sort(key=lambda item: (str(item.get("issuer") or "").lower(), item.get("cusip") or ""))
+        document = {
+            "schemaVersion": SECURITY_INDEX_VERSION,
+            "shard": shard,
+            "securities": rows,
+        }
+        (security_dir / (shard + ".json")).write_text(
+            json.dumps(document, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+    for old_file in security_dir.glob("*.json"):
+        if old_file.stem not in shard_names:
+            old_file.unlink()
+
+    index["securityIndexVersion"] = SECURITY_INDEX_VERSION
+    index["securityIndexBuiltAt"] = utc_now()
+    index["securityCount"] = len(securities)
+    index["securityPortfolioCount"] = portfolio_count
+    index["securityTickerMappedCount"] = total_ticker_mapped
+    return {
+        "securities": len(securities),
+        "portfolios": portfolio_count,
+        "tickerMapped": total_ticker_mapped,
+    }
+
+
 def collect(output: Path) -> dict[str, Any]:
     output.mkdir(parents=True, exist_ok=True)
     index = load_existing(output)
@@ -716,9 +905,11 @@ def collect(output: Path) -> dict[str, Any]:
     }
     warnings: list[str] = []
     bulk_imported = 0
+    portfolio_changed = False
     try:
         bulk_imported = import_latest_bulk_13f_dataset(output, index)
         if bulk_imported:
+            portfolio_changed = True
             print("Imported " + str(bulk_imported) + " institutional portfolios from the SEC quarterly dataset.")
     except Exception as exc:
         warnings.append("The SEC quarterly Form 13F dataset could not be refreshed (" + type(exc).__name__ + ").")
@@ -776,6 +967,7 @@ def collect(output: Path) -> dict[str, Any]:
                     if portfolio:
                         add_investor(index, filing, portfolio, output)
                         portfolio_accessions.add(filing["accession"])
+                        portfolio_changed = True
                         activity["portfolioPath"] = "portfolios/" + filing["cik"] + "-" + filing["accessionNoDash"] + ".json"
                         activity["holdingsCount"] = portfolio["holdingsCount"]
                         activity["portfolioValueUsd"] = portfolio["portfolioValueUsd"]
@@ -788,11 +980,23 @@ def collect(output: Path) -> dict[str, Any]:
             old_activity.add(filing["accession"])
             new_data = True
 
+    # Rebuild the cross-manager company index only when portfolio holdings change
+    # or when a new index version is introduced. Insider/ownership-only updates do
+    # not require rescanning the institutional portfolios.
+    security_rebuilt = False
+    try:
+        if portfolio_changed or int(index.get("securityIndexVersion") or 0) < SECURITY_INDEX_VERSION:
+            summary = build_security_index(output, index)
+            security_rebuilt = True
+            print("Built institutional security index: " + json.dumps(summary))
+    except Exception as exc:
+        warnings.append("The institutional stock search index could not be refreshed (" + type(exc).__name__ + ").")
+
     # Refresh investor summary cards from the most recently indexed portfolio.
     index["investors"].sort(key=lambda item: str(item.get("latestFiledAt") or ""), reverse=True)
     index["activities"].sort(key=lambda item: str(item.get("filedAt") or ""), reverse=True)
     index["warnings"] = warnings
-    if new_data or not index.get("updatedAt"):
+    if new_data or security_rebuilt or not index.get("updatedAt"):
         index["updatedAt"] = utc_now()
     index["counts"] = {
         "investors": len(index.get("investors", [])),

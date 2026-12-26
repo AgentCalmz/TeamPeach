@@ -167,3 +167,28 @@
  .pi-transaction-table{min-width:540px}
  .pi-activity-card{overflow:auto}
 }
+
+/* Cross-institution company and stock ownership search */
+.pi-security-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.pi-security-card{min-width:0;padding:19px 20px;border:1px solid #e8e1d8;border-radius:13px;background:#fff;box-shadow:0 8px 24px rgba(35,43,52,.035)}
+.pi-security-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.pi-security-card-head h3{margin:0;color:#202b39;font:800 18px var(--display);letter-spacing:-.45px}
+.pi-security-meta{margin:7px 0 0;color:#78828e;font-size:10px;line-height:1.6}
+.pi-security-count{flex:none;padding:6px 9px;border-radius:20px;background:#f4eee7;color:#805b46;font-size:10px;font-weight:800}
+.pi-security-note{margin:13px 0;color:#75808c;font-size:10px;line-height:1.6}
+.pi-security-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #eee9e3;border-radius:8px}
+.pi-security-table{width:100%;min-width:650px;border-collapse:collapse}
+.pi-security-table th{padding:10px 11px;background:#faf8f5;color:#8b929b;text-align:left;font-size:9px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+.pi-security-table td{padding:11px;border-top:1px solid #f0ece7;color:#384454;font-size:11px;vertical-align:middle}
+.pi-security-table td:first-child{min-width:190px}
+.pi-security-table td strong{display:block;color:#253142;font-size:11px}
+.pi-security-table td small{display:block;margin-top:4px;color:#8a929c;font-size:9px}
+.pi-security-table .pi-open-portfolio{padding:6px 9px;border:1px solid #e3d8ce;border-radius:6px;background:#fff;color:#825c46;font-size:10px;font-weight:800;cursor:pointer}
+.pi-security-table .pi-open-portfolio:hover{background:#f8f1eb}
+.pi-security-footnote{margin:11px 0 0;color:#88919b;font-size:10px;line-height:1.6}
+@media(max-width:640px){
+ .pi-security-card{padding:14px}
+ .pi-security-card-head{flex-direction:column;gap:8px}
+ .pi-security-card-head h3{font-size:16px}
+ .pi-security-count{align-self:flex-start}
+}

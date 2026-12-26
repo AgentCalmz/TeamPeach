@@ -13,6 +13,7 @@ from scripts.peachinvestor.update_feed import (
     parse_13f_xml,
     parse_atom_feed,
     parse_form4_xml,
+    build_security_index,
 )
 
 
@@ -197,6 +198,52 @@ class PeachInvestorSECParsingTests(unittest.TestCase):
             self.assertEqual(investor["portfolios"][0]["portfolioValueUsd"], 1250)
             refreshed = json.loads((output / "portfolios/1234-000000123426000001.json").read_text(encoding="utf-8"))
             self.assertEqual(refreshed["portfolioValueUsd"], 1250)
+
+
+    def test_build_security_index_groups_positions_and_maps_ticker_and_cusip_shards(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            output = Path(temp_dir)
+            (output / "portfolios").mkdir()
+            portfolio_one = {
+                "holdings": [
+                    {"issuer": "APPLE INC", "titleOfClass": "COM", "cusip": "037833100", "shares": 100, "valueUsd": 20000},
+                    {"issuer": "MICROSOFT CORP", "titleOfClass": "COM", "cusip": "594918104", "shares": 20, "valueUsd": 8000},
+                    {"issuer": "ALPHABET INC", "titleOfClass": "COM", "cusip": "02079K305", "shares": 30, "valueUsd": 9000},
+                ]
+            }
+            portfolio_two = {
+                "holdings": [
+                    {"issuer": "Apple Inc.", "titleOfClass": "COM", "cusip": "037833100", "shares": 50, "valueUsd": 10000},
+                ]
+            }
+            (output / "portfolios/1234-one.json").write_text(json.dumps(portfolio_one), encoding="utf-8")
+            (output / "portfolios/5678-two.json").write_text(json.dumps(portfolio_two), encoding="utf-8")
+            index = {
+                "investors": [
+                    {"cik": "1234", "portfolios": [{"portfolioPath": "portfolios/1234-one.json"}]},
+                    {"cik": "5678", "portfolios": [{"portfolioPath": "portfolios/5678-two.json"}]},
+                ]
+            }
+
+            summary = build_security_index(
+                output,
+                index,
+                ticker_map={"apple": ["AAPL"], "microsoft": ["MSFT"], "alphabet": ["GOOGL"]},
+            )
+
+            self.assertEqual(summary["securities"], 3)
+            self.assertEqual(summary["portfolios"], 2)
+            self.assertEqual(index["securityIndexVersion"], 1)
+            apple_shard = json.loads((output / "securities/a.json").read_text(encoding="utf-8"))
+            apple = next(item for item in apple_shard["securities"] if item["issuer"] == "APPLE INC")
+            self.assertEqual(apple["tickers"], ["AAPL"])
+            self.assertEqual(apple["managerCount"], 2)
+            self.assertEqual(apple["positions"], [["1234", 100, 20000], ["5678", 50, 10000]])
+
+            cusip_shard = json.loads((output / "securities/0-9.json").read_text(encoding="utf-8"))
+            self.assertTrue(any(item["cusip"] == "037833100" for item in cusip_shard["securities"]))
+            ticker_shard = json.loads((output / "securities/g.json").read_text(encoding="utf-8"))
+            self.assertTrue(any("GOOGL" in item["tickers"] for item in ticker_shard["securities"]))
 
     def test_bulk_accessions_are_normalised_for_archive_paths(self):
         self.assertEqual(normalize_accession("000000123426000001"), "0000001234-26-000001")
