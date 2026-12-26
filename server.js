@@ -73,7 +73,7 @@ function getSmtpTransporter(){
 }
 function backendReady(res,needEmail){if(!authReady()){errorJson(res,503,"SERVICE_NOT_CONFIGURED","Account services are being configured. Your information has not been submitted.");return false;}if(needEmail&&!emailReady()){errorJson(res,503,"EMAIL_NOT_CONFIGURED","Email delivery is not configured yet. Your information has not been submitted.");return false;}return true;}
 function cookies(){return{httpOnly:true,secure:isProd,sameSite:"lax",path:"/",maxAge:SESSION_DAYS*86400000};}
-function logFailure(area,e){const code=String(e&&(e.code||e.status||e.name)||"unknown").slice(0,40),details=[e&&e.responseCode?"response="+String(e.responseCode).slice(0,12):"",e&&e.providerCode?"provider="+String(e.providerCode).replace(/[^a-zA-Z0-9_. -]/g,"").slice(0,70):"",e&&e.providerMessage?"message="+String(e.providerMessage).replace(/[\r\n\t]/g," ").replace(/[^a-zA-Z0-9_. -]/g,"").slice(0,140):"",e&&e.deliveryCause?"cause="+String(e.deliveryCause).replace(/[^a-zA-Z0-9_. -]/g,"").slice(0,40):""].filter(Boolean).join(" ");console.error("["+area+"] operation failed ("+code+(details?" "+details:"")+").");}
+function logFailure(area,e){const code=String(e&&(e.code||e.status||e.name)||"unknown").slice(0,40),details=[e&&e.responseCode?"response="+String(e.responseCode).slice(0,12):"",e&&e.providerCode?"provider="+String(e.providerCode).replace(/[^a-zA-Z0-9_. -]/g,"").slice(0,70):"",e&&e.providerMessage?"message="+String(e.providerMessage).replace(/[|competitor|content siter\n\t]/g," ").replace(/[^a-zA-Z0-9_. -]/g,"").slice(0,140):"",e&&e.deliveryCause?"cause="+String(e.deliveryCause).replace(/[^a-zA-Z0-9_. -]/g,"").slice(0,40):""].filter(Boolean).join(" ");console.error("["+area+"] operation failed ("+code+(details?" "+details:"")+").");}
 function trusted(req){const o=req.get("origin");if(!o)return true;try{return origins.has(new URL(o).origin);}catch(_){return false;}}
 function csrf(req,res,next){
  if(!["POST","PUT","PATCH","DELETE"].includes(req.method))return next();
@@ -2717,7 +2717,7 @@ app.post("/api/admin/peachlead/website-to-leads",csrf,authLimit,authenticated,is
     const rejectionText=(businessType+" "+whyRelevant).toLowerCase();
     if(fitScore<70||!companyName||!whyRelevant||/publisher|blog|media outlet|directory|review site|comparison site|listicle|competitor|software vendor|content site/i.test(rejectionText))continue;
     const returnedOffer=cleanText(raw.offerName,100);
-    const matchedOffer=offerings.find(offer=>offer.offerName.toLowerCase()===returnedOffer.toLowerCase());
+    const matchedOffer=offerings.find(offer=>offer.offerName.toLowerCase()===returnedOffer.toLowerCase()&&candidate.matchedOffers.includes(offer.offerName));
     const offerName=matchedOffer?matchedOffer.offerName:(candidate.matchedOffers.find(name=>offerings.some(offer=>offer.offerName===name))||"");
     if(!offerName)continue;
     const evidence=peachLeadCleanList(raw.evidence,4,240);
