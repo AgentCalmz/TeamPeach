@@ -3,7 +3,7 @@
  const $=selector=>document.querySelector(selector),basic=$("#peachlead-basic-form"),website=$("#peachlead-website-form"),feedback=$("#peachlead-feedback"),tbody=$("#peachlead-results"),storeKey="teampeach:peachlead:leads:v1";
  let token="",leads=[],busy=false;
  const safeUrl=value=>{try{const u=new URL(value);return ["http:","https:"].includes(u.protocol)?u.href:"";}catch(_){return"";}};
- const csv=value=>'"'+String(value??"").replace(/"/g,'""')+'"';
+ const csv=value=>{let text=String(value??"");if(/^[\s\u0000-\u001f]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};
  function say(message,state){feedback.textContent=message||"";feedback.dataset.state=state||"";}
  function save(){try{localStorage.setItem(storeKey,JSON.stringify(leads.slice(0,400)));}catch(_){say("Browser storage is full. Export your leads and clear older records.","error");}}
  function render(){
@@ -12,7 +12,7 @@
   tbody.replaceChildren();
   for(const item of leads){
    const row=document.createElement("tr"),cell=(v,cls)=>{const td=document.createElement("td");if(cls){const el=document.createElement("div");el.className=cls;el.textContent=v||"—";td.append(el);}else td.textContent=v||"—";row.append(td);return td;};
-   cell(item.companyName,"peachlead-company");
+   const company=cell(item.companyName,"peachlead-company");if(item.companyType||item.whyRelevant){const details=document.createElement("span");details.className="peachlead-muted";details.textContent=[item.companyType,item.whyRelevant].filter(Boolean).join(" · ");company.append(details);}
    const site=cell(""),link=document.createElement("a");link.href=safeUrl(item.website)||safeUrl(item.sourceUrl);link.target="_blank";link.rel="noopener noreferrer";link.textContent=item.website||item.sourceUrl||"Open";site.append(link);
    const src=document.createElement("span");src.className="peachlead-muted";src.textContent=item.source||"Public web result";site.append(src);
    const contacts=cell("");if(item.publicEmail){const a=document.createElement("a");a.href="mailto:"+item.publicEmail;a.textContent=item.publicEmail;contacts.append(a);}
