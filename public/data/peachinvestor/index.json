@@ -1,15 +1,121 @@
 {
   "schemaVersion": 1,
   "source": "SEC EDGAR",
-  "updatedAt": "2026-12-26T13:31:57Z",
+  "updatedAt": "2026-12-28T21:26:23Z",
   "warnings": [],
   "counts": {
     "investors": 2500,
-    "insiderFilings": 50,
+    "insiderFilings": 97,
     "ownershipFilings": 0,
-    "institutionalFilings": 33
+    "institutionalFilings": 42
   },
   "investors": [
+    {
+      "cik": "1670322",
+      "name": "Novant Asset Management, LLC",
+      "portfolios": [
+        {
+          "accession": "0001398344-26-022269",
+          "form": "13F-HR",
+          "filedAt": "2026-12-28",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/1670322-000139834426022269.json",
+          "portfolioValueUsd": 1008271817,
+          "holdingsCount": 14,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022269/0001398344-26-022269-index.htm"
+        },
+        {
+          "accession": "0001398344-26-022257",
+          "form": "13F-HR",
+          "filedAt": "2026-12-28",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/1670322-000139834426022257.json",
+          "portfolioValueUsd": 870117555,
+          "holdingsCount": 14,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022257/0001398344-26-022257-index.htm"
+        },
+        {
+          "accession": "0001398344-26-022253",
+          "form": "13F-HR",
+          "filedAt": "2026-12-28",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/1670322-000139834426022253.json",
+          "portfolioValueUsd": 704952507,
+          "holdingsCount": 12,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022253/0001398344-26-022253-index.htm"
+        }
+      ],
+      "latestForm": "13F-HR",
+      "latestFiledAt": "2026-12-28",
+      "latestReportPeriod": null,
+      "portfolioValueUsd": 1008271817,
+      "holdingsCount": 14,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022269/0001398344-26-022269-index.htm"
+    },
+    {
+      "cik": "1509550",
+      "name": "Sequent Asset Management, LLC",
+      "portfolios": [
+        {
+          "accession": "0001509550-26-000013",
+          "form": "13F-HR",
+          "filedAt": "2026-12-28",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/1509550-000150955026000013.json",
+          "portfolioValueUsd": 243115155,
+          "holdingsCount": 97,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1509550/000150955026000013/0001509550-26-000013-index.htm"
+        }
+      ],
+      "latestForm": "13F-HR",
+      "latestFiledAt": "2026-12-28",
+      "latestReportPeriod": null,
+      "portfolioValueUsd": 243115155,
+      "holdingsCount": 97,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1509550/000150955026000013/0001509550-26-000013-index.htm"
+    },
+    {
+      "cik": "2170497",
+      "name": "Kirtland Financial Management, INC",
+      "portfolios": [
+        {
+          "accession": "0002170497-26-000004",
+          "form": "13F-HR",
+          "filedAt": "2026-12-28",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/2170497-000217049726000004.json",
+          "portfolioValueUsd": 111923566,
+          "holdingsCount": 84,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000004/0002170497-26-000004-index.htm"
+        },
+        {
+          "accession": "0002170497-26-000003",
+          "form": "13F-HR",
+          "filedAt": "2026-12-28",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/2170497-000217049726000003.json",
+          "portfolioValueUsd": 104353330,
+          "holdingsCount": 79,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000003/0002170497-26-000003-index.htm"
+        },
+        {
+          "accession": "0002170497-26-000002",
+          "form": "13F-HR",
+          "filedAt": "2026-12-28",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/2170497-000217049726000002.json",
+          "portfolioValueUsd": 92672498,
+          "holdingsCount": 73,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000002/0002170497-26-000002-index.htm"
+        }
+      ],
+      "latestForm": "13F-HR",
+      "latestFiledAt": "2026-12-28",
+      "latestReportPeriod": null,
+      "portfolioValueUsd": 111923566,
+      "holdingsCount": 84,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000004/0002170497-26-000004-index.htm"
+    },
     {
       "cik": "949853",
       "name": "P.A.W. CAPITAL CORP",
@@ -55013,75 +55119,1748 @@
       "portfolioValueUsd": 687436748,
       "holdingsCount": 203,
       "filingUrl": "https://www.sec.gov/Archives/edgar/data/1803673/000110465926126675/0001104659-26-126675-index.htm"
-    },
-    {
-      "cik": "1039067",
-      "name": "Carnegie Mellon University",
-      "portfolios": [
-        {
-          "accession": "0000898432-26-000787",
-          "form": "13F-HR",
-          "filedAt": "2026-11-13",
-          "reportPeriod": "2026-09-30",
-          "portfolioPath": "portfolios/1039067-000089843226000787.json",
-          "portfolioValueUsd": 96111667,
-          "holdingsCount": 7,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1039067/000089843226000787/0000898432-26-000787-index.htm"
-        }
-      ],
-      "latestForm": "13F-HR",
-      "latestFiledAt": "2026-11-13",
-      "latestReportPeriod": "2026-09-30",
-      "portfolioValueUsd": 96111667,
-      "holdingsCount": 7,
-      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1039067/000089843226000787/0000898432-26-000787-index.htm"
-    },
-    {
-      "cik": "1327944",
-      "name": "Town & Country Bank & Trust CO dba First Bankers Trust CO",
-      "portfolios": [
-        {
-          "accession": "0001327944-26-000009",
-          "form": "13F-HR",
-          "filedAt": "2026-11-13",
-          "reportPeriod": "2026-09-30",
-          "portfolioPath": "portfolios/1327944-000132794426000009.json",
-          "portfolioValueUsd": 323818903,
-          "holdingsCount": 155,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1327944/000132794426000009/0001327944-26-000009-index.htm"
-        }
-      ],
-      "latestForm": "13F-HR",
-      "latestFiledAt": "2026-11-13",
-      "latestReportPeriod": "2026-09-30",
-      "portfolioValueUsd": 323818903,
-      "holdingsCount": 155,
-      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1327944/000132794426000009/0001327944-26-000009-index.htm"
-    },
-    {
-      "cik": "1810873",
-      "name": "Elequin Capital, LP",
-      "portfolios": [
-        {
-          "accession": "0001420506-26-002637",
-          "form": "13F-HR",
-          "filedAt": "2026-11-13",
-          "reportPeriod": "2026-09-30",
-          "portfolioPath": "portfolios/1810873-000142050626002637.json",
-          "portfolioValueUsd": 1473400972,
-          "holdingsCount": 853,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1810873/000142050626002637/0001420506-26-002637-index.htm"
-        }
-      ],
-      "latestForm": "13F-HR",
-      "latestFiledAt": "2026-11-13",
-      "latestReportPeriod": "2026-09-30",
-      "portfolioValueUsd": 1473400972,
-      "holdingsCount": 853,
-      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1810873/000142050626002637/0001420506-26-002637-index.htm"
     }
   ],
   "activities": [
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "GARRISON JOHN L JR",
+      "filerName": "GARRISON JOHN L JR",
+      "cik": "1656422",
+      "accession": "0001628280-26-081296",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1656422/000162828026081296/0001628280-26-081296-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 51.3021,
+          "price": 100.01,
+          "valueUsd": 5130.72,
+          "sharesAfter": 6159.3131,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Deferred Shares",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 374.9625,
+          "price": 100.01,
+          "valueUsd": 37500.0,
+          "sharesAfter": 3913.1713,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Deferred Shares",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 29.7179,
+          "price": 100.01,
+          "valueUsd": 2972.09,
+          "sharesAfter": 3942.8892,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "STANLEY BLACK & DECKER, INC.",
+      "symbol": "SWK",
+      "ownerName": "GARRISON JOHN L JR",
+      "ownerCik": "0001656422"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Armour Residential REIT, Inc.",
+      "filerName": "Armour Residential REIT, Inc.",
+      "cik": "1428205",
+      "accession": "0001207637-26-000021",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1428205/000120763726000021/0001207637-26-000021-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock, par value $0.001 per share",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-23",
+          "shares": 9851.0,
+          "price": 11.825,
+          "valueUsd": 116488.07,
+          "sharesAfter": 7337.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Armour Residential REIT, Inc.",
+      "symbol": "ARR",
+      "ownerName": "PAPERIN STEWART J",
+      "ownerCik": "0001207637"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Yon Seth D",
+      "filerName": "Yon Seth D",
+      "cik": "2062048",
+      "accession": "0001493152-26-058442",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2062048/000149315226058442/0001493152-26-058442-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 105885.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Yon Seth D",
+      "ownerCik": "0002062048"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Wang Weihang",
+      "filerName": "Wang Weihang",
+      "cik": "1805736",
+      "accession": "0000899140-26-001468",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1805736/000089914026001468/0000899140-26-001468-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 4792.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 51917.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 2555.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 54472.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "symbol": "GDYN",
+      "ownerName": "Wang Weihang",
+      "ownerCik": "0001805736"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "RA Capital Nexus Fund III, L.P.",
+      "filerName": "RA Capital Nexus Fund III, L.P.",
+      "cik": "1883840",
+      "accession": "0001231919-26-001786",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1883840/000123191926001786/0001231919-26-001786-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-23",
+          "shares": 13750.0,
+          "price": 1.61,
+          "valueUsd": 22137.5,
+          "sharesAfter": 13750.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Director Stock Option (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-23",
+          "shares": 13750.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Artiva Biotherapeutics, Inc.",
+      "symbol": "ARTV",
+      "ownerName": "RA CAPITAL MANAGEMENT, L.P., RA Capital Healthcare Fund LP, RA Capital Nexus Fund, L.P., RA Capital Nexus Fund III, L.P., Kolchinsky Peter, Shah Rajeev M.",
+      "ownerCik": "0001346824,0001315082,0001780117,0001883840,0001384859,0001619841"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Nixon Ronald T",
+      "filerName": "Nixon Ronald T",
+      "cik": "1322573",
+      "accession": "0001493152-26-058440",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1322573/000149315226058440/0001493152-26-058440-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 68196.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 2452731.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 963856.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Nixon Ronald T",
+      "ownerCik": "0001322573"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Zhang Shuo",
+      "filerName": "Zhang Shuo",
+      "cik": "1805694",
+      "accession": "0000899140-26-001467",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1805694/000089914026001467/0000899140-26-001467-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 6709.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 101481.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "symbol": "GDYN",
+      "ownerName": "Zhang Shuo",
+      "ownerCik": "0001805694"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Arlin Wendy C.",
+      "filerName": "Arlin Wendy C.",
+      "cik": "1876592",
+      "accession": "0000885639-26-000197",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1876592/000088563926000197/0000885639-26-000197-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 141.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 64312.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 179.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 64491.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "KOHLS Corp",
+      "symbol": "KSS",
+      "ownerName": "Arlin Wendy C.",
+      "ownerCik": "0001876592"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "King Ryan A",
+      "filerName": "King Ryan A",
+      "cik": "2061219",
+      "accession": "0002061219-26-000031",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2061219/000206121926000031/0002061219-26-000031-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-26",
+          "shares": 75000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 180001.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Performance Stock Units",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-26",
+          "shares": 75000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 450000.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Chime Financial, Inc.",
+      "symbol": "CHYM",
+      "ownerName": "King Ryan A",
+      "ownerCik": "0002061219"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Demaria Saverio",
+      "filerName": "Demaria Saverio",
+      "cik": "2117377",
+      "accession": "0001292814-26-005660",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2117377/000129281426005660/0001292814-26-005660-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-07-31",
+          "shares": 11761.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 46630.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-07-31",
+          "shares": 11761.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "TIM S.A.",
+      "symbol": "TIMB",
+      "ownerName": "Demaria Saverio",
+      "ownerCik": "0002117377"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Hoffman Dale S",
+      "filerName": "Hoffman Dale S",
+      "cik": "2057773",
+      "accession": "0001514281-26-000012",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2057773/000151428126000012/0001514281-26-000012-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 8904.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 32993.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-21",
+          "shares": 24089.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 24089.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TPG Mortgage Investment Trust, Inc.",
+      "symbol": "MITT",
+      "ownerName": "Hoffman Dale S",
+      "ownerCik": "0002057773"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Waldrop Jacob A.",
+      "filerName": "Waldrop Jacob A.",
+      "cik": "2017814",
+      "accession": "0001493152-26-058436",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2017814/000149315226058436/0001493152-26-058436-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 24377.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Waldrop Jacob A.",
+      "ownerCik": "0002017814"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Nicolet Patrick",
+      "filerName": "Nicolet Patrick",
+      "cik": "1910862",
+      "accession": "0000899140-26-001466",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1910862/000089914026001466/0000899140-26-001466-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 4792.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 37623.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 2555.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 40178.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "symbol": "GDYN",
+      "ownerName": "Nicolet Patrick",
+      "ownerCik": "0001910862"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Salazar Lisa M",
+      "filerName": "Salazar Lisa M",
+      "cik": "1756428",
+      "accession": "0001756428-26-000008",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1756428/000175642826000008/0001756428-26-000008-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-23",
+          "shares": 1298.0,
+          "price": 18.9219,
+          "valueUsd": 24560.63,
+          "sharesAfter": 36710.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Bridgewater Bancshares Inc",
+      "symbol": "BWB",
+      "ownerName": "Salazar Lisa M",
+      "ownerCik": "0001756428"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Russell Alan J",
+      "filerName": "Russell Alan J",
+      "cik": "1853529",
+      "accession": "0001853529-26-000004",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1853529/000185352926000004/0001853529-26-000004-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-24",
+          "shares": 6775.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 24989.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Edgewise Therapeutics, Inc.",
+      "symbol": "EWTX",
+      "ownerName": "Russell Alan J",
+      "ownerCik": "0001853529"
+    },
+    {
+      "kind": "insider",
+      "form": "4/A",
+      "company": "YZILabs Management Ltd.",
+      "filerName": "YZILabs Management Ltd.",
+      "cik": "2098271",
+      "accession": "0000921895-26-003402",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2098271/000092189526003402/0000921895-26-003402-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock, par value $0.00001 per share",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-23",
+          "shares": 215043.0,
+          "price": 3.0262,
+          "valueUsd": 650763.13,
+          "sharesAfter": 10232439.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock, par value $0.00001 per share",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-22",
+          "shares": 267651.0,
+          "price": 2.7693,
+          "valueUsd": 741205.91,
+          "sharesAfter": 10017396.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "BNB Standard Corp",
+      "symbol": "BNC",
+      "ownerName": "YZILabs Management Ltd., Zhao Changpeng",
+      "ownerCik": "0002098271,0001918995"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Woodell Darren W.",
+      "filerName": "Woodell Darren W.",
+      "cik": "2012078",
+      "accession": "0001170010-26-000120",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2012078/000117001026000120/0001170010-26-000120-index.htm",
+      "transactions": [
+        {
+          "security": "Restricted Stock Units",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-24",
+          "shares": 5446.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 5446.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CARMAX INC",
+      "symbol": "KMX",
+      "ownerName": "Woodell Darren W.",
+      "ownerCik": "0002012078"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Myers Keith G",
+      "filerName": "Myers Keith G",
+      "cik": "1322565",
+      "accession": "0001493152-26-058434",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1322565/000149315226058434/0001493152-26-058434-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 9325.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Myers Keith G",
+      "ownerCik": "0001322565"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Park Hotels & Resorts Inc.",
+      "filerName": "Park Hotels & Resorts Inc.",
+      "cik": "1617406",
+      "accession": "0001214659-26-015840",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1617406/000121465926015840/0001214659-26-015840-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 1643.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 164707.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Park Hotels & Resorts Inc.",
+      "symbol": "PK",
+      "ownerName": "NAUGHTON TIMOTHY J",
+      "ownerCik": "0001219700"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Britt Christopher R",
+      "filerName": "Britt Christopher R",
+      "cik": "2061801",
+      "accession": "0002061801-26-000025",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2061801/000206180126000025/0002061801-26-000025-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-26",
+          "shares": 125000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 336876.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Performance Stock Units",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-26",
+          "shares": 125000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 750000.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Chime Financial, Inc.",
+      "symbol": "CHYM",
+      "ownerName": "Britt Christopher R",
+      "ownerCik": "0002061801"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Park Hotels & Resorts Inc.",
+      "filerName": "Park Hotels & Resorts Inc.",
+      "cik": "1617406",
+      "accession": "0001214659-26-015839",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1617406/000121465926015839/0001214659-26-015839-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 1643.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 231792.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Park Hotels & Resorts Inc.",
+      "symbol": "PK",
+      "ownerName": "NATELLI THOMAS A",
+      "ownerCik": "0001272211"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Dirgins Elizabeth",
+      "filerName": "Dirgins Elizabeth",
+      "cik": "2158806",
+      "accession": "0001170010-26-000119",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2158806/000117001026000119/0001170010-26-000119-index.htm",
+      "transactions": [
+        {
+          "security": "Restricted Stock Units",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-24",
+          "shares": 4125.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 4125.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Restricted Stock Units",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-24",
+          "shares": 2873.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2873.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CARMAX INC",
+      "symbol": "KMX",
+      "ownerName": "Dirgins Elizabeth",
+      "ownerCik": "0002158806"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Taylor Elizabeth B",
+      "filerName": "Taylor Elizabeth B",
+      "cik": "2052808",
+      "accession": "0001493152-26-058433",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2052808/000149315226058433/0001493152-26-058433-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 17632.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Taylor Elizabeth B",
+      "ownerCik": "0002052808"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "GRID DYNAMICS HOLDINGS, INC.",
+      "filerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "cik": "1743725",
+      "accession": "0000899140-26-001465",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1743725/000089914026001465/0000899140-26-001465-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 7348.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 62679.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 3833.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 66512.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "symbol": "GDYN",
+      "ownerName": "Southworth Michael Christopher",
+      "ownerCik": "0001603604"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Park Hotels & Resorts Inc.",
+      "filerName": "Park Hotels & Resorts Inc.",
+      "cik": "1617406",
+      "accession": "0001214659-26-015838",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1617406/000121465926015838/0001214659-26-015838-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 1800.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 161685.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Park Hotels & Resorts Inc.",
+      "symbol": "PK",
+      "ownerName": "Bedient Patricia M",
+      "ownerCik": "0001310643"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Local Bounti Corporation/DE",
+      "filerName": "Local Bounti Corporation/DE",
+      "cik": "1840780",
+      "accession": "0000897069-26-002075",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1840780/000089706926002075/0000897069-26-002075-index.htm",
+      "transactions": [
+        {
+          "security": "Note Convertible",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-23",
+          "shares": null,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": null,
+          "ownership": "I",
+          "derivative": true
+        },
+        {
+          "security": "Common Stock Purchase Warrant",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-23",
+          "shares": 2258611.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 11349520.0,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Local Bounti Corporation/DE",
+      "symbol": "LOCL",
+      "ownerName": "Schwab Charles R.",
+      "ownerCik": "0000923738"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Russo Maria Antonietta",
+      "filerName": "Russo Maria Antonietta",
+      "cik": "2117696",
+      "accession": "0001292814-26-005658",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2117696/000129281426005658/0001292814-26-005658-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-07-31",
+          "shares": 21562.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 135691.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-07-31",
+          "shares": 21562.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "TIM S.A.",
+      "symbol": "TIMB",
+      "ownerName": "Russo Maria Antonietta",
+      "ownerCik": "0002117696"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "GRID DYNAMICS HOLDINGS, INC.",
+      "filerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "cik": "1743725",
+      "accession": "0000899140-26-001464",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1743725/000089914026001464/0000899140-26-001464-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 6709.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 57590.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "symbol": "GDYN",
+      "ownerName": "Levinson Marina",
+      "ownerCik": "0001617870"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "PIMCO Dynamic Income Strategy Fund",
+      "filerName": "PIMCO Dynamic Income Strategy Fund",
+      "cik": "1756908",
+      "accession": "0001510281-26-000574",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1756908/000151028126000574/0001510281-26-000574-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-23",
+          "shares": 200.0,
+          "price": 20.37,
+          "valueUsd": 4074.0,
+          "sharesAfter": 5389201.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PIMCO Dynamic Income Strategy Fund",
+      "symbol": "PDX",
+      "ownerName": "Saba Capital Management, L.P.",
+      "ownerCik": "0001510281"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Salamone Ann Beal",
+      "filerName": "Salamone Ann Beal",
+      "cik": "1799659",
+      "accession": "0001493152-26-058429",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1799659/000149315226058429/0001493152-26-058429-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 26858.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Salamone Ann Beal",
+      "ownerCik": "0001799659"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Cook Sharon L",
+      "filerName": "Cook Sharon L",
+      "cik": "1968352",
+      "accession": "0001514281-26-000010",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1968352/000151428126000010/0001514281-26-000010-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 8904.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 36694.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-21",
+          "shares": 27790.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 27790.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TPG Mortgage Investment Trust, Inc.",
+      "symbol": "MITT",
+      "ownerName": "Cook Sharon L",
+      "ownerCik": "0001968352"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "SWORDS SHERIDAN C",
+      "filerName": "SWORDS SHERIDAN C",
+      "cik": "1741955",
+      "accession": "0001741955-26-000010",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1741955/000174195526000010/0001741955-26-000010-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock, par value $0.01",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 4375.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 234436.3938,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "ONEOK INC /NEW/",
+      "symbol": "OKE",
+      "ownerName": "SWORDS SHERIDAN C",
+      "ownerCik": "0001741955"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Brown Brian Michael",
+      "filerName": "Brown Brian Michael",
+      "cik": "1865783",
+      "accession": "0001437749-26-040767",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1865783/000143774926040767/0001437749-26-040767-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-23",
+          "shares": 35000.0,
+          "price": 19.04,
+          "valueUsd": 666400.0,
+          "sharesAfter": 150314.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "AvePoint, Inc.",
+      "symbol": "AVPT",
+      "ownerName": "Brown Brian Michael",
+      "ownerCik": "0001865783"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Major Eric D",
+      "filerName": "Major Eric D",
+      "cik": "1605497",
+      "accession": "0001493152-26-058428",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1605497/000149315226058428/0001493152-26-058428-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 14232.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Major Eric D",
+      "ownerCik": "0001605497"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Knight Travis A",
+      "filerName": "Knight Travis A",
+      "cik": "1646571",
+      "accession": "0000320187-26-000228",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1646571/000032018726000228/0000320187-26-000228-index.htm",
+      "transactions": [
+        {
+          "security": "Class B Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-23",
+          "shares": 4000000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 6889704.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Class B Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-23",
+          "shares": 4000000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2889704.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Class B Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-23",
+          "shares": 4000000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 4000000.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "NIKE, Inc.",
+      "symbol": "NKE",
+      "ownerName": "Knight Travis A",
+      "ownerCik": "0001646571"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Girasole Mario",
+      "filerName": "Girasole Mario",
+      "cik": "2118964",
+      "accession": "0001292814-26-005656",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2118964/000129281426005656/0001292814-26-005656-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-07-31",
+          "shares": 26462.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 112382.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-07-31",
+          "shares": 26462.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "TIM S.A.",
+      "symbol": "TIMB",
+      "ownerName": "Girasole Mario",
+      "ownerCik": "0002118964"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Smollen John",
+      "filerName": "Smollen John",
+      "cik": "2080703",
+      "accession": "0002080703-26-000007",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2080703/000208070326000007/0002080703-26-000007-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-24",
+          "shares": 61590.0,
+          "price": 40.12,
+          "valueUsd": 2470990.8,
+          "sharesAfter": 116622.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "MIAMI INTERNATIONAL HOLDINGS, INC.",
+      "symbol": "MIAX",
+      "ownerName": "Smollen John",
+      "ownerCik": "0002080703"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Waller Melissa Gowdy",
+      "filerName": "Waller Melissa Gowdy",
+      "cik": "2115874",
+      "accession": "0001628280-26-081277",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2115874/000162828026081277/0001628280-26-081277-index.htm",
+      "transactions": [
+        {
+          "security": "Restricted Stock Units",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-23",
+          "shares": 70609.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 14162.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Ordinary Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-23",
+          "shares": 70609.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 556927.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Units",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-23",
+          "shares": 62281.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 76443.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "IPERIONX Ltd",
+      "symbol": "IPX",
+      "ownerName": "Waller Melissa Gowdy",
+      "ownerCik": "0002115874"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "GRID DYNAMICS HOLDINGS, INC.",
+      "filerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "cik": "1743725",
+      "accession": "0000899140-26-001463",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1743725/000089914026001463/0000899140-26-001463-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 11182.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 641372.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "symbol": "GDYN",
+      "ownerName": "CARNEY LLOYD",
+      "ownerCik": "0001204424"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Ortwein Sara N",
+      "filerName": "Ortwein Sara N",
+      "cik": "1688411",
+      "accession": "0001493152-26-058426",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1688411/000149315226058426/0001493152-26-058426-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-28",
+          "shares": 25415.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Sanara MedTech Inc.",
+      "symbol": "SMTI",
+      "ownerName": "Ortwein Sara N",
+      "ownerCik": "0001688411"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "VINEBROOK HOMES TRUST, INC.",
+      "filerName": "VINEBROOK HOMES TRUST, INC.",
+      "cik": "1755755",
+      "accession": "0001437749-26-040765",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1755755/000143774926040765/0001437749-26-040765-index.htm",
+      "transactions": [
+        {
+          "security": "6.50% Series A Cumulative Redeemable Preferred Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-22",
+          "shares": 14085.0,
+          "price": 17.75,
+          "valueUsd": 250008.75,
+          "sharesAfter": 14085.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "VINEBROOK HOMES TRUST, INC.",
+      "symbol": "NA",
+      "ownerName": "McGraner Matt",
+      "ownerCik": "0001636187"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Elroy Air, Inc.",
+      "filerName": "Elroy Air, Inc.",
+      "cik": "2088805",
+      "accession": "0001213900-26-133108",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026133108/0001213900-26-133108-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-22",
+          "shares": 243043.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 243043.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Elroy Air, Inc.",
+      "symbol": "ELRY",
+      "ownerName": "Shannon Kevin George",
+      "ownerCik": "0002065217"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Richards Paul",
+      "filerName": "Richards Paul",
+      "cik": "2034963",
+      "accession": "0001437749-26-040764",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2034963/000143774926040764/0001437749-26-040764-index.htm",
+      "transactions": [
+        {
+          "security": "6.50% Series A Cumulative Redeemable Preferred Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-22",
+          "shares": 22536.0,
+          "price": 17.75,
+          "valueUsd": 400014.0,
+          "sharesAfter": 22536.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "VINEBROOK HOMES TRUST, INC.",
+      "symbol": "NA",
+      "ownerName": "Richards Paul",
+      "ownerCik": "0002034963"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Sarachek Russell M",
+      "filerName": "Sarachek Russell M",
+      "cik": "1412875",
+      "accession": "0001185185-26-006253",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1412875/000118518526006253/0001185185-26-006253-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-22",
+          "shares": 5216.0,
+          "price": 99.87,
+          "valueUsd": 520921.92,
+          "sharesAfter": 382403.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-21",
+          "shares": 37972.0,
+          "price": 102.78,
+          "valueUsd": 3902762.16,
+          "sharesAfter": 387619.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "FREQUENCY ELECTRONICS INC",
+      "symbol": "FEIM",
+      "ownerName": "Sarachek Russell M",
+      "ownerCik": "0001412875"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "HUGHES PETER JOHN II",
+      "filerName": "HUGHES PETER JOHN II",
+      "cik": "2169753",
+      "accession": "0001104659-26-141003",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2169753/000110465926141003/0001104659-26-141003-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-23",
+          "shares": 8203.0,
+          "price": 1.24,
+          "valueUsd": 10171.72,
+          "sharesAfter": 194573.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "KULR Technology Group, Inc.",
+      "symbol": "KULR",
+      "ownerName": "HUGHES PETER JOHN II",
+      "ownerCik": "0002169753"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "GRID DYNAMICS HOLDINGS, INC.",
+      "filerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "cik": "1743725",
+      "accession": "0000899140-26-001462",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1743725/000089914026001462/0000899140-26-001462-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-22",
+          "shares": 11182.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 76894.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "GRID DYNAMICS HOLDINGS, INC.",
+      "symbol": "GDYN",
+      "ownerName": "BENHAMOU ERIC",
+      "ownerCik": "0001188321"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Bedard Timothy Scott",
+      "filerName": "Bedard Timothy Scott",
+      "cik": "2004732",
+      "accession": "0002004732-26-000003",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2004732/000200473226000003/0002004732-26-000003-index.htm",
+      "transactions": [
+        {
+          "security": "Common shares, $0.01 par value per share",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-22",
+          "shares": 2832.0,
+          "price": 34.31,
+          "valueUsd": 97165.92,
+          "sharesAfter": 104104.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "CNX Resources Corp",
+      "symbol": "CNX",
+      "ownerName": "Bedard Timothy Scott",
+      "ownerCik": "0002004732"
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Novant Asset Management, LLC",
+      "filerName": "Novant Asset Management, LLC",
+      "cik": "1670322",
+      "accession": "0001398344-26-022269",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022269/0001398344-26-022269-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/1670322-000139834426022269.json",
+      "holdingsCount": 14,
+      "portfolioValueUsd": 1008271817,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Novant Asset Management, LLC",
+      "filerName": "Novant Asset Management, LLC",
+      "cik": "1670322",
+      "accession": "0001398344-26-022257",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022257/0001398344-26-022257-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/1670322-000139834426022257.json",
+      "holdingsCount": 14,
+      "portfolioValueUsd": 870117555,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Sequent Asset Management, LLC",
+      "filerName": "Sequent Asset Management, LLC",
+      "cik": "1509550",
+      "accession": "0001509550-26-000013",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1509550/000150955026000013/0001509550-26-000013-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/1509550-000150955026000013.json",
+      "holdingsCount": 97,
+      "portfolioValueUsd": 243115155,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Novant Asset Management, LLC",
+      "filerName": "Novant Asset Management, LLC",
+      "cik": "1670322",
+      "accession": "0001398344-26-022253",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022253/0001398344-26-022253-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/1670322-000139834426022253.json",
+      "holdingsCount": 12,
+      "portfolioValueUsd": 704952507,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Novant Asset Management, LLC",
+      "filerName": "Novant Asset Management, LLC",
+      "cik": "1670322",
+      "accession": "0001398344-26-022241",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1670322/000139834426022241/0001398344-26-022241-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/1670322-000139834426022241.json",
+      "holdingsCount": 8,
+      "portfolioValueUsd": 656462591,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Kirtland Financial Management, INC",
+      "filerName": "Kirtland Financial Management, INC",
+      "cik": "2170497",
+      "accession": "0002170497-26-000004",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000004/0002170497-26-000004-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/2170497-000217049726000004.json",
+      "holdingsCount": 84,
+      "portfolioValueUsd": 111923566,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Kirtland Financial Management, INC",
+      "filerName": "Kirtland Financial Management, INC",
+      "cik": "2170497",
+      "accession": "0002170497-26-000003",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000003/0002170497-26-000003-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/2170497-000217049726000003.json",
+      "holdingsCount": 79,
+      "portfolioValueUsd": 104353330,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Kirtland Financial Management, INC",
+      "filerName": "Kirtland Financial Management, INC",
+      "cik": "2170497",
+      "accession": "0002170497-26-000002",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000002/0002170497-26-000002-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/2170497-000217049726000002.json",
+      "holdingsCount": 73,
+      "portfolioValueUsd": 92672498,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "Kirtland Financial Management, INC",
+      "filerName": "Kirtland Financial Management, INC",
+      "cik": "2170497",
+      "accession": "0002170497-26-000001",
+      "filedAt": "2026-12-28",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000001/0002170497-26-000001-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/2170497-000217049726000001.json",
+      "holdingsCount": 75,
+      "portfolioValueUsd": 92963751,
+      "reportPeriod": null
+    },
     {
       "kind": "insider",
       "form": "4",
@@ -57823,8 +59602,8 @@
   "bulk13fManagerLimit": 2500,
   "bulk13fValueUnitVersion": 2,
   "securityIndexVersion": 2,
-  "securityIndexBuiltAt": "2026-12-26T13:31:57Z",
-  "securityCount": 23832,
+  "securityIndexBuiltAt": "2026-12-28T21:26:23Z",
+  "securityCount": 23847,
   "securityPortfolioCount": 2500,
   "securityTickerMappedCount": 11732
 }
