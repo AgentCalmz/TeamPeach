@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "source": "SEC EDGAR",
-  "updatedAt": "2026-12-29T11:58:37Z",
+  "updatedAt": "2026-12-29T19:52:28Z",
   "warnings": [],
   "counts": {
     "investors": 2500,
-    "insiderFilings": 156,
+    "insiderFilings": 206,
     "ownershipFilings": 0,
     "institutionalFilings": 42
   },
@@ -55745,6 +55745,1658 @@
       "symbol": "VFS",
       "ownerName": "Vuong Pham Nhat",
       "ownerCik": "0001998523"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CAGGIA ANDREW M",
+      "filerName": "CAGGIA ANDREW M",
+      "cik": "1107464",
+      "accession": "0001437749-26-040810",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1107464/000143774926040810/0001437749-26-040810-index.htm",
+      "transactions": [
+        {
+          "security": "Restricted Stock Units",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 422.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 65526.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "COHU INC",
+      "symbol": "COHU",
+      "ownerName": "CAGGIA ANDREW M",
+      "ownerCik": "0001107464"
+    },
+    {
+      "kind": "insider",
+      "form": "4/A",
+      "company": "FIKE CARIN L",
+      "filerName": "FIKE CARIN L",
+      "cik": "1703359",
+      "accession": "0001193125-26-513104",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1703359/000119312526513104/0001193125-26-513104-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 908.0,
+          "price": 69.75,
+          "valueUsd": 63333.0,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-05-15",
+          "shares": 3098.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 908.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "KROGER CO",
+      "symbol": "KR",
+      "ownerName": "FIKE CARIN L",
+      "ownerCik": "0001703359"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Burrowes Todd",
+      "filerName": "Burrowes Todd",
+      "cik": "1579551",
+      "accession": "0001225208-26-009879",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1579551/000122520826009879/0001225208-26-009879-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-24",
+          "shares": 12727.0,
+          "price": 124.24,
+          "valueUsd": 1581202.48,
+          "sharesAfter": 63510.002,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-24",
+          "shares": 1207.0,
+          "price": 245.6908,
+          "valueUsd": 296548.8,
+          "sharesAfter": 62303.002,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-24",
+          "shares": 1660.0,
+          "price": 245.7002,
+          "valueUsd": 407862.33,
+          "sharesAfter": 60643.002,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-24",
+          "shares": 2000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 58643.002,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-24",
+          "shares": 11067.0,
+          "price": 244.9988,
+          "valueUsd": 2711401.72,
+          "sharesAfter": 47576.002,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-24",
+          "shares": 19793.0,
+          "price": 244.9838,
+          "valueUsd": 4848964.35,
+          "sharesAfter": 27783.002,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Stock Option (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-24",
+          "shares": 12727.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "DARDEN RESTAURANTS INC",
+      "symbol": "DRI",
+      "ownerName": "Burrowes Todd",
+      "ownerCik": "0001579551"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "SONSTEBY CHARLES M",
+      "filerName": "SONSTEBY CHARLES M",
+      "cik": "1186383",
+      "accession": "0001225208-26-009878",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1186383/000122520826009878/0001225208-26-009878-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-24",
+          "shares": 340.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 19011.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "DARDEN RESTAURANTS INC",
+      "symbol": "DRI",
+      "ownerName": "SONSTEBY CHARLES M",
+      "ownerCik": "0001186383"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Madonna John W.",
+      "filerName": "Madonna John W.",
+      "cik": "1663169",
+      "accession": "0001225208-26-009875",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1663169/000122520826009875/0001225208-26-009875-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-28",
+          "shares": 105.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 10738.674,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "DARDEN RESTAURANTS INC",
+      "symbol": "DRI",
+      "ownerName": "Madonna John W.",
+      "ownerCik": "0001663169"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Shah Sneha S.",
+      "filerName": "Shah Sneha S.",
+      "cik": "2147135",
+      "accession": "0001628280-26-081384",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2147135/000162828026081384/0001628280-26-081384-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 706.0,
+          "price": 100.84,
+          "valueUsd": 71193.04,
+          "sharesAfter": 19173.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "SEI INVESTMENTS CO",
+      "symbol": "SEIC",
+      "ownerName": "Shah Sneha S.",
+      "ownerCik": "0002147135"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "PBF Energy Inc.",
+      "filerName": "PBF Energy Inc.",
+      "cik": "1534504",
+      "accession": "0001193125-26-512624",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1534504/000119312526512624/0001193125-26-512624-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-28",
+          "shares": 13950.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 49414.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PBF Energy Inc.",
+      "symbol": "PBF",
+      "ownerName": "Abraham Spencer",
+      "ownerCik": "0001326633"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Hildreth Michaela",
+      "filerName": "Hildreth Michaela",
+      "cik": "1863001",
+      "accession": "0000776867-26-000055",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1863001/000077686726000055/0000776867-26-000055-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-29",
+          "shares": 55.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2436.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "WHITE MOUNTAINS INSURANCE GROUP LTD",
+      "symbol": "WTM",
+      "ownerName": "Hildreth Michaela",
+      "ownerCik": "0001863001"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Pershing Edward",
+      "filerName": "Pershing Edward",
+      "cik": "1689739",
+      "accession": "0001493152-26-058562",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1689739/000149315226058562/0001493152-26-058562-index.htm",
+      "transactions": [
+        {
+          "security": "8% Unsecured Convertible Promissory Note",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-28",
+          "shares": null,
+          "price": 0.0,
+          "valueUsd": null,
+          "sharesAfter": null,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "PROVECTUS BIOPHARMACEUTICALS, INC.",
+      "symbol": "PVCT",
+      "ownerName": "Pershing Edward",
+      "ownerCik": "0001689739"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Rosenbaum Michael George",
+      "filerName": "Rosenbaum Michael George",
+      "cik": "1784996",
+      "accession": "0001784996-26-000129",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1784996/000178499626000129/0001784996-26-000129-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 1200.0,
+          "price": 131.36,
+          "valueUsd": 157632.0,
+          "sharesAfter": 257386.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Guidewire Software, Inc.",
+      "symbol": "GWRE",
+      "ownerName": "Rosenbaum Michael George",
+      "ownerCik": "0001784996"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Zimmermann Kathleen M.",
+      "filerName": "Zimmermann Kathleen M.",
+      "cik": "1701082",
+      "accession": "0000892712-26-000405",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1701082/000089271226000405/0000892712-26-000405-index.htm",
+      "transactions": [
+        {
+          "security": "Class B Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 77581.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 698175.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Schneider National, Inc.",
+      "symbol": "SNDR",
+      "ownerName": "Zimmermann Kathleen M.",
+      "ownerCik": "0001701082"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "FIKE CARIN L",
+      "filerName": "FIKE CARIN L",
+      "cik": "1703359",
+      "accession": "0001703359-26-000012",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1703359/000170335926000012/0001703359-26-000012-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 908.0,
+          "price": 69.75,
+          "valueUsd": 63333.0,
+          "sharesAfter": 3098.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "KROGER CO",
+      "symbol": "KR",
+      "ownerName": "FIKE CARIN L",
+      "ownerCik": "0001703359"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Schneider Paul J.",
+      "filerName": "Schneider Paul J.",
+      "cik": "1701588",
+      "accession": "0000892712-26-000404",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1701588/000089271226000404/0000892712-26-000404-index.htm",
+      "transactions": [
+        {
+          "security": "Class B Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 77588.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 508307.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Schneider National, Inc.",
+      "symbol": "SNDR",
+      "ownerName": "Schneider Paul J.",
+      "ownerCik": "0001701588"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "St Lawrence William",
+      "filerName": "St Lawrence William",
+      "cik": "1701515",
+      "accession": "0001437749-26-040802",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1701515/000143774926040802/0001437749-26-040802-index.htm",
+      "transactions": [
+        {
+          "security": "2025 Equity Plan",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-03",
+          "shares": 75000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 100000.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Elite Health Systems Inc.",
+      "symbol": "EHSI",
+      "ownerName": "St Lawrence William",
+      "ownerCik": "0001701515"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Migliaccio Patrick J.",
+      "filerName": "Migliaccio Patrick J.",
+      "cik": "1658452",
+      "accession": "0000356309-26-000045",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1658452/000035630926000045/0000356309-26-000045-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-23",
+          "shares": 4421.0,
+          "price": 51.8131,
+          "valueUsd": 229065.72,
+          "sharesAfter": 33586.632,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "NEW JERSEY RESOURCES CORP",
+      "symbol": "NJR",
+      "ownerName": "Migliaccio Patrick J.",
+      "ownerCik": "0001658452"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "BYLINE BANCORP, INC.",
+      "filerName": "BYLINE BANCORP, INC.",
+      "cik": "1702750",
+      "accession": "0001596063-26-000011",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1702750/000159606326000011/0001596063-26-000011-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-11-23",
+          "shares": 3000.0,
+          "price": 37.465,
+          "valueUsd": 112395.0,
+          "sharesAfter": 3000.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "BYLINE BANCORP, INC.",
+      "symbol": "BY",
+      "ownerName": "Howe Douglas D",
+      "ownerCik": "0001596063"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Truex Melinda Jo",
+      "filerName": "Truex Melinda Jo",
+      "cik": "2070264",
+      "accession": "0002070264-26-000013",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2070264/000207026426000013/0002070264-26-000013-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 875.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 37010.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "LAKELAND FINANCIAL CORP",
+      "symbol": "LKFN",
+      "ownerName": "Truex Melinda Jo",
+      "ownerCik": "0002070264"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Sever Michal",
+      "filerName": "Sever Michal",
+      "cik": "2110874",
+      "accession": "0001976408-26-001087",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2110874/000197640826001087/0001976408-26-001087-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 685.0,
+          "price": 52.06,
+          "valueUsd": 35661.1,
+          "sharesAfter": 16407.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Ordinary Shares",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 35.0,
+          "price": 52.6583,
+          "valueUsd": 1843.04,
+          "sharesAfter": 16372.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Nayax Ltd.",
+      "symbol": "NYAX",
+      "ownerName": "Sever Michal",
+      "ownerCik": "0002110874"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Manor Sagit",
+      "filerName": "Manor Sagit",
+      "cik": "1999977",
+      "accession": "0001976408-26-001086",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1999977/000197640826001086/0001976408-26-001086-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 294.0,
+          "price": 52.6651,
+          "valueUsd": 15483.54,
+          "sharesAfter": 44405.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Nayax Ltd.",
+      "symbol": "NYAX",
+      "ownerName": "Manor Sagit",
+      "ownerCik": "0001999977"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Tepper Oren",
+      "filerName": "Tepper Oren",
+      "cik": "2081585",
+      "accession": "0001976408-26-001085",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2081585/000197640826001085/0001976408-26-001085-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 131.0,
+          "price": 52.5869,
+          "valueUsd": 6888.88,
+          "sharesAfter": 18619.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Nayax Ltd.",
+      "symbol": "NYAX",
+      "ownerName": "Tepper Oren",
+      "ownerCik": "0002081585"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Furman Carly Lisanne",
+      "filerName": "Furman Carly Lisanne",
+      "cik": "2081572",
+      "accession": "0001976408-26-001084",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2081572/000197640826001084/0001976408-26-001084-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 219.0,
+          "price": 52.5928,
+          "valueUsd": 11517.82,
+          "sharesAfter": 17364.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Nayax Ltd.",
+      "symbol": "NYAX",
+      "ownerName": "Furman Carly Lisanne",
+      "ownerCik": "0002081572"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Greenberg Aaron Samuel",
+      "filerName": "Greenberg Aaron Samuel",
+      "cik": "2081569",
+      "accession": "0001976408-26-001083",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2081569/000197640826001083/0001976408-26-001083-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-28",
+          "shares": 54.0,
+          "price": 52.5788,
+          "valueUsd": 2839.26,
+          "sharesAfter": 24741.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Nayax Ltd.",
+      "symbol": "NYAX",
+      "ownerName": "Greenberg Aaron Samuel",
+      "ownerCik": "0002081569"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Lynch Mark T",
+      "filerName": "Lynch Mark T",
+      "cik": "1829065",
+      "accession": "0001653242-26-000191",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1829065/000165324226000191/0001653242-26-000191-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary shares",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-17",
+          "shares": 1818.0,
+          "price": 51.15,
+          "valueUsd": 92990.7,
+          "sharesAfter": 260972.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Bank of N.T. Butterfield & Son Ltd",
+      "symbol": "NTB",
+      "ownerName": "Lynch Mark T",
+      "ownerCik": "0001829065"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Bimes Randy S.",
+      "filerName": "Bimes Randy S.",
+      "cik": "1814053",
+      "accession": "0001814053-26-000004",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1814053/000181405326000004/0001814053-26-000004-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-24",
+          "shares": 241.371,
+          "price": 41.43,
+          "valueUsd": 10000.0,
+          "sharesAfter": 269860.5039,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "QNB CORP.",
+      "symbol": "QNBC",
+      "ownerName": "Bimes Randy S.",
+      "ownerCik": "0001814053"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "SHOCKEY SCOTT W",
+      "filerName": "SHOCKEY SCOTT W",
+      "cik": "1167131",
+      "accession": "0000894671-26-000090",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1167131/000089467126000090/0000894671-26-000090-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 17.1974,
+          "price": 37.65,
+          "valueUsd": 647.48,
+          "sharesAfter": 812.6981,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "OHIO VALLEY BANC CORP",
+      "symbol": "OVBC",
+      "ownerName": "SHOCKEY SCOTT W",
+      "ownerCik": "0001167131"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CANADY KIMBERLY A",
+      "filerName": "CANADY KIMBERLY A",
+      "cik": "1699953",
+      "accession": "0000894671-26-000088",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1699953/000089467126000088/0000894671-26-000088-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 0.0958,
+          "price": 37.65,
+          "valueUsd": 3.61,
+          "sharesAfter": 4.5261,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "OHIO VALLEY BANC CORP",
+      "symbol": "OVBC",
+      "ownerName": "CANADY KIMBERLY A",
+      "ownerCik": "0001699953"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "SHEPHERD TOM RAY",
+      "filerName": "SHEPHERD TOM RAY",
+      "cik": "1287884",
+      "accession": "0000894671-26-000086",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1287884/000089467126000086/0000894671-26-000086-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 4.3698,
+          "price": 37.65,
+          "valueUsd": 164.52,
+          "sharesAfter": 206.5026,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "OHIO VALLEY BANC CORP",
+      "symbol": "OVBC",
+      "ownerName": "SHEPHERD TOM RAY",
+      "ownerCik": "0001287884"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Stepp Bryan F",
+      "filerName": "Stepp Bryan F",
+      "cik": "1608667",
+      "accession": "0000894671-26-000084",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1608667/000089467126000084/0000894671-26-000084-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 0.096,
+          "price": 37.65,
+          "valueUsd": 3.61,
+          "sharesAfter": 4.5388,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Shares",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 12.1189,
+          "price": 37.65,
+          "valueUsd": 456.28,
+          "sharesAfter": 581.5199,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "OHIO VALLEY BANC CORP",
+      "symbol": "OVBC",
+      "ownerName": "Stepp Bryan F",
+      "ownerCik": "0001608667"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Scheiwer Mark J",
+      "filerName": "Scheiwer Mark J",
+      "cik": "1830165",
+      "accession": "0001830165-26-000054",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1830165/000183016526000054/0001830165-26-000054-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-28",
+          "shares": 14.5,
+          "price": 51.72,
+          "valueUsd": 749.94,
+          "sharesAfter": 1506.14,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "SCOTTS MIRACLE-GRO CO",
+      "symbol": "SMG",
+      "ownerName": "Scheiwer Mark J",
+      "ownerCik": "0001830165"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Toyoda Akio",
+      "filerName": "Toyoda Akio",
+      "cik": "2123568",
+      "accession": "0000947871-26-001150",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2123568/000094787126001150/0000947871-26-001150-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 86.0,
+          "price": 22.17,
+          "valueUsd": 1906.62,
+          "sharesAfter": 7951.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Toyoda Akio",
+      "ownerCik": "0002123568"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Sato Koji",
+      "filerName": "Sato Koji",
+      "cik": "2119473",
+      "accession": "0000947871-26-001149",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119473/000094787126001149/0000947871-26-001149-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 124.0,
+          "price": 22.17,
+          "valueUsd": 2749.08,
+          "sharesAfter": 11335.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Sato Koji",
+      "ownerCik": "0002119473"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Miyazaki Yoichi",
+      "filerName": "Miyazaki Yoichi",
+      "cik": "2119477",
+      "accession": "0000947871-26-001148",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119477/000094787126001148/0000947871-26-001148-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 100.0,
+          "price": 22.17,
+          "valueUsd": 2217.0,
+          "sharesAfter": 9226.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Miyazaki Yoichi",
+      "ownerCik": "0002119477"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Kobayashi Koji",
+      "filerName": "Kobayashi Koji",
+      "cik": "2123607",
+      "accession": "0000947871-26-001147",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2123607/000094787126001147/0000947871-26-001147-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 252.0,
+          "price": 22.17,
+          "valueUsd": 5586.84,
+          "sharesAfter": 23148.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Kobayashi Koji",
+      "ownerCik": "0002123607"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Ueda Tatsuro",
+      "filerName": "Ueda Tatsuro",
+      "cik": "2119451",
+      "accession": "0000947871-26-001146",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119451/000094787126001146/0000947871-26-001146-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 86.0,
+          "price": 22.17,
+          "valueUsd": 1906.62,
+          "sharesAfter": 33131.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 384.0,
+          "price": 22.17,
+          "valueUsd": 8513.28,
+          "sharesAfter": 33515.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Ueda Tatsuro",
+      "ownerCik": "0002119451"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Tomoyama Shigeki",
+      "filerName": "Tomoyama Shigeki",
+      "cik": "2119472",
+      "accession": "0000947871-26-001145",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119472/000094787126001145/0000947871-26-001145-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 14.0,
+          "price": 22.17,
+          "valueUsd": 310.38,
+          "sharesAfter": 3405.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 37.0,
+          "price": 22.17,
+          "valueUsd": 820.29,
+          "sharesAfter": 3442.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Tomoyama Shigeki",
+      "ownerCik": "0002119472"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Shiga Takefumi",
+      "filerName": "Shiga Takefumi",
+      "cik": "2128407",
+      "accession": "0000947871-26-001144",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2128407/000094787126001144/0000947871-26-001144-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 28.0,
+          "price": 22.17,
+          "valueUsd": 620.76,
+          "sharesAfter": 253.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 2.0,
+          "price": 22.17,
+          "valueUsd": 44.34,
+          "sharesAfter": 255.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Shiga Takefumi",
+      "ownerCik": "0002128407"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Oshima Masahiko",
+      "filerName": "Oshima Masahiko",
+      "cik": "2119474",
+      "accession": "0000947871-26-001143",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119474/000094787126001143/0000947871-26-001143-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 71.0,
+          "price": 22.17,
+          "valueUsd": 1574.07,
+          "sharesAfter": 3684.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 38.0,
+          "price": 22.17,
+          "valueUsd": 842.46,
+          "sharesAfter": 3722.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Oshima Masahiko",
+      "ownerCik": "0002119474"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Osada Hiromi",
+      "filerName": "Osada Hiromi",
+      "cik": "2119671",
+      "accession": "0000947871-26-001142",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119671/000094787126001142/0000947871-26-001142-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 29.0,
+          "price": 22.17,
+          "valueUsd": 642.93,
+          "sharesAfter": 788.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 7.0,
+          "price": 22.17,
+          "valueUsd": 155.19,
+          "sharesAfter": 795.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Osada Hiromi",
+      "ownerCik": "0002119671"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Olcott George Cunningham",
+      "filerName": "Olcott George Cunningham",
+      "cik": "2119475",
+      "accession": "0000947871-26-001141",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119475/000094787126001141/0000947871-26-001141-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 101.0,
+          "price": 22.17,
+          "valueUsd": 2239.17,
+          "sharesAfter": 5470.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 56.0,
+          "price": 22.17,
+          "valueUsd": 1241.52,
+          "sharesAfter": 5526.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Olcott George Cunningham",
+      "ownerCik": "0002119475"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Okamoto Shigeaki",
+      "filerName": "Okamoto Shigeaki",
+      "cik": "2123580",
+      "accession": "0000947871-26-001140",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2123580/000094787126001140/0000947871-26-001140-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 86.0,
+          "price": 22.17,
+          "valueUsd": 1906.62,
+          "sharesAfter": 1730.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 16.0,
+          "price": 22.17,
+          "valueUsd": 354.72,
+          "sharesAfter": 1746.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Okamoto Shigeaki",
+      "ownerCik": "0002123580"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Kon Kenta",
+      "filerName": "Kon Kenta",
+      "cik": "2119478",
+      "accession": "0000947871-26-001139",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119478/000094787126001139/0000947871-26-001139-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 286.0,
+          "price": 22.17,
+          "valueUsd": 6340.62,
+          "sharesAfter": 35321.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 379.0,
+          "price": 22.17,
+          "valueUsd": 8402.43,
+          "sharesAfter": 35700.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Kon Kenta",
+      "ownerCik": "0002119478"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Imura Takahiro",
+      "filerName": "Imura Takahiro",
+      "cik": "2119480",
+      "accession": "0000947871-26-001138",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119480/000094787126001138/0000947871-26-001138-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 57.0,
+          "price": 22.17,
+          "valueUsd": 1263.69,
+          "sharesAfter": 9199.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 99.0,
+          "price": 22.17,
+          "valueUsd": 2194.83,
+          "sharesAfter": 9298.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Imura Takahiro",
+      "ownerCik": "0002119480"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Fujisawa Kumi",
+      "filerName": "Fujisawa Kumi",
+      "cik": "2123611",
+      "accession": "0000947871-26-001137",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2123611/000094787126001137/0000947871-26-001137-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 28.0,
+          "price": 22.17,
+          "valueUsd": 620.76,
+          "sharesAfter": 576.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 5.0,
+          "price": 22.17,
+          "valueUsd": 110.85,
+          "sharesAfter": 581.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Fujisawa Kumi",
+      "ownerCik": "0002123611"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Capper Joseph H",
+      "filerName": "Capper Joseph H",
+      "cik": "1456817",
+      "accession": "0001376339-26-000101",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1456817/000137633926000101/0001376339-26-000101-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-24",
+          "shares": 286500.0,
+          "price": 3.3451,
+          "valueUsd": 958371.15,
+          "sharesAfter": 1191156.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "MIMEDX GROUP, INC.",
+      "symbol": "MDXG",
+      "ownerName": "Capper Joseph H",
+      "ownerCik": "0001456817"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Asakura Masashi",
+      "filerName": "Asakura Masashi",
+      "cik": "2119485",
+      "accession": "0000947871-26-001136",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2119485/000094787126001136/0000947871-26-001136-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-25",
+          "shares": 57.0,
+          "price": 22.17,
+          "valueUsd": 1263.69,
+          "sharesAfter": 2752.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-25",
+          "shares": 29.0,
+          "price": 22.17,
+          "valueUsd": 642.93,
+          "sharesAfter": 2781.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TOYOTA MOTOR CORP/",
+      "symbol": "TM",
+      "ownerName": "Asakura Masashi",
+      "ownerCik": "0002119485"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Smith Lee Matthew",
+      "filerName": "Smith Lee Matthew",
+      "cik": "1582883",
+      "accession": "0001582883-26-000010",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1582883/000158288326000010/0001582883-26-000010-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-27",
+          "shares": 16094.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 855654.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "FLAGSTAR BANK, NATIONAL ASSOCIATION",
+      "symbol": "NYSE:FLG",
+      "ownerName": "Smith Lee Matthew",
+      "ownerCik": "0001582883"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Staloch Alison",
+      "filerName": "Staloch Alison",
+      "cik": "1867181",
+      "accession": "0001435109-26-000182",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1867181/000143510926000182/0001435109-26-000182-index.htm",
+      "transactions": [
+        {
+          "security": "COMMON SHARES",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-28",
+          "shares": 41.9815,
+          "price": 11.91,
+          "valueUsd": 500.0,
+          "sharesAfter": 4331.22,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Fundrise Real Estate Interval Fund, LLC",
+      "symbol": "NONE",
+      "ownerName": "Staloch Alison",
+      "ownerCik": "0001867181"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Japan Post Holdings Co., Ltd.",
+      "filerName": "Japan Post Holdings Co., Ltd.",
+      "cik": "1783464",
+      "accession": "0001104659-26-141170",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1783464/000110465926141170/0001104659-26-141170-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-24",
+          "shares": 10100.0,
+          "price": 116.24,
+          "valueUsd": 1174024.0,
+          "sharesAfter": 49720384.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-24",
+          "shares": 900.0,
+          "price": 116.74,
+          "valueUsd": 105066.0,
+          "sharesAfter": 49719484.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "AFLAC INC",
+      "symbol": "AFL",
+      "ownerName": "Japan Post Holdings Co., Ltd.",
+      "ownerCik": "0001783464"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Japan Post Holdings Co., Ltd.",
+      "filerName": "Japan Post Holdings Co., Ltd.",
+      "cik": "1783464",
+      "accession": "0001104659-26-141169",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1783464/000110465926141169/0001104659-26-141169-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-23",
+          "shares": 10280.0,
+          "price": 115.24,
+          "valueUsd": 1184667.2,
+          "sharesAfter": 49730484.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "AFLAC INC",
+      "symbol": "AFL",
+      "ownerName": "Japan Post Holdings Co., Ltd.",
+      "ownerCik": "0001783464"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Ng Chen Lok",
+      "filerName": "Ng Chen Lok",
+      "cik": "2070001",
+      "accession": "0001213900-26-133349",
+      "filedAt": "2026-12-29",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2070001/000121390026133349/0001213900-26-133349-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Ordinary Shares",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-24",
+          "shares": 3850000.0,
+          "price": 1.5,
+          "valueUsd": 5775000.0,
+          "sharesAfter": 12862600.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "SAGTEC GLOBAL Ltd",
+      "symbol": "SAGT",
+      "ownerName": "Ng Chen Lok",
+      "ownerCik": "0002070001"
     },
     {
       "kind": "insider",
