@@ -1,15 +1,57 @@
 {
   "schemaVersion": 1,
   "source": "SEC EDGAR",
-  "updatedAt": "2026-12-31T03:56:22Z",
+  "updatedAt": "2026-12-31T11:58:27Z",
   "warnings": [],
   "counts": {
     "investors": 2500,
-    "insiderFilings": 420,
+    "insiderFilings": 424,
     "ownershipFilings": 0,
-    "institutionalFilings": 42
+    "institutionalFilings": 43
   },
   "investors": [
+    {
+      "cik": "949853",
+      "name": "P.A.W. CAPITAL CORP",
+      "portfolios": [
+        {
+          "accession": "0000949853-26-000021",
+          "form": "13F-HR/A",
+          "filedAt": "2026-12-30",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/949853-000094985326000021.json",
+          "portfolioValueUsd": 53627079,
+          "holdingsCount": 18,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000021/0000949853-26-000021-index.htm"
+        },
+        {
+          "accession": "0000949853-26-000020",
+          "form": "13F-HR/A",
+          "filedAt": "2026-12-23",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/949853-000094985326000020.json",
+          "portfolioValueUsd": 296753507000,
+          "holdingsCount": 76,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000020/0000949853-26-000020-index.htm"
+        },
+        {
+          "accession": "0000949853-26-000019",
+          "form": "13F-HR/A",
+          "filedAt": "2026-12-23",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/949853-000094985326000019.json",
+          "portfolioValueUsd": 59416960000,
+          "holdingsCount": 21,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000019/0000949853-26-000019-index.htm"
+        }
+      ],
+      "latestForm": "13F-HR/A",
+      "latestFiledAt": "2026-12-30",
+      "latestReportPeriod": null,
+      "portfolioValueUsd": 53627079,
+      "holdingsCount": 18,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000021/0000949853-26-000021-index.htm"
+    },
     {
       "cik": "1670322",
       "name": "Novant Asset Management, LLC",
@@ -115,48 +157,6 @@
       "portfolioValueUsd": 111923566,
       "holdingsCount": 84,
       "filingUrl": "https://www.sec.gov/Archives/edgar/data/2170497/000217049726000004/0002170497-26-000004-index.htm"
-    },
-    {
-      "cik": "949853",
-      "name": "P.A.W. CAPITAL CORP",
-      "portfolios": [
-        {
-          "accession": "0000949853-26-000020",
-          "form": "13F-HR/A",
-          "filedAt": "2026-12-23",
-          "reportPeriod": null,
-          "portfolioPath": "portfolios/949853-000094985326000020.json",
-          "portfolioValueUsd": 296753507000,
-          "holdingsCount": 76,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000020/0000949853-26-000020-index.htm"
-        },
-        {
-          "accession": "0000949853-26-000019",
-          "form": "13F-HR/A",
-          "filedAt": "2026-12-23",
-          "reportPeriod": null,
-          "portfolioPath": "portfolios/949853-000094985326000019.json",
-          "portfolioValueUsd": 59416960000,
-          "holdingsCount": 21,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000019/0000949853-26-000019-index.htm"
-        },
-        {
-          "accession": "0000949853-26-000013",
-          "form": "13F-HR",
-          "filedAt": "2026-11-16",
-          "reportPeriod": "2026-09-30",
-          "portfolioPath": "portfolios/949853-000094985326000013.json",
-          "portfolioValueUsd": 335432734,
-          "holdingsCount": 87,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000013/0000949853-26-000013-index.htm"
-        }
-      ],
-      "latestForm": "13F-HR/A",
-      "latestFiledAt": "2026-12-23",
-      "latestReportPeriod": null,
-      "portfolioValueUsd": 296753507000,
-      "holdingsCount": 76,
-      "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000020/0000949853-26-000020-index.htm"
     },
     {
       "cik": "2168143",
@@ -55125,6 +55125,154 @@
     {
       "kind": "insider",
       "form": "4",
+      "company": "Wu Yuao",
+      "filerName": "Wu Yuao",
+      "cik": "2120901",
+      "accession": "0001104659-26-141818",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2120901/000110465926141818/0001104659-26-141818-index.htm",
+      "transactions": [
+        {
+          "security": "Class A ordinary shares, par value $0.001 per share",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 125003.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2162889.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Amber International Holding Ltd",
+      "symbol": "AMBR",
+      "ownerName": "Wu Yuao",
+      "ownerCik": "0002120901"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "JI QI",
+      "filerName": "JI QI",
+      "cik": "1528855",
+      "accession": "0001104659-26-141810",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1528855/000110465926141810/0001104659-26-141810-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 3218180.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 19150390.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Share Units",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 3218180.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 25745440.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "H World Group Ltd",
+      "symbol": "HTHT",
+      "ownerName": "JI QI",
+      "ownerCik": "0001528855"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Hirsch Daniel Jay",
+      "filerName": "Hirsch Daniel Jay",
+      "cik": "1945542",
+      "accession": "0001493152-26-058945",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1945542/000149315226058945/0001493152-26-058945-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock Option",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 873250.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Stock Option (right to buy)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-10",
+          "shares": 873250.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 873250.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Common Stock Option",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2024-02-08",
+          "shares": 873250.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 873250.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "American Picture House Corp",
+      "symbol": "APHP",
+      "ownerName": "Hirsch Daniel Jay",
+      "ownerCik": "0001945542"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Johnson Chancelee Roth",
+      "filerName": "Johnson Chancelee Roth",
+      "cik": "2153879",
+      "accession": "0001178913-26-005946",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2153879/000117891326005946/0001178913-26-005946-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-31",
+          "shares": 11411.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 62733.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Nexxen International Ltd.",
+      "symbol": "NEXN",
+      "ownerName": "Johnson Chancelee Roth",
+      "ownerCik": "0002153879"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
       "company": "Dalrymple Robert H",
       "filerName": "Dalrymple Robert H",
       "cik": "1183768",
@@ -60429,6 +60577,21 @@
       "symbol": "LARK",
       "ownerName": "LEWIS JIM",
       "ownerCik": "0001260150"
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR/A",
+      "company": "P.A.W. CAPITAL CORP",
+      "filerName": "P.A.W. CAPITAL CORP",
+      "cik": "949853",
+      "accession": "0000949853-26-000021",
+      "filedAt": "2026-12-30",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000021/0000949853-26-000021-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/949853-000094985326000021.json",
+      "holdingsCount": 18,
+      "portfolioValueUsd": 53627079,
+      "reportPeriod": null
     },
     {
       "kind": "insider",
@@ -74954,8 +75117,8 @@
   "bulk13fManagerLimit": 2500,
   "bulk13fValueUnitVersion": 2,
   "securityIndexVersion": 2,
-  "securityIndexBuiltAt": "2026-12-28T21:26:23Z",
-  "securityCount": 23847,
+  "securityIndexBuiltAt": "2026-12-31T11:58:26Z",
+  "securityCount": 23849,
   "securityPortfolioCount": 2500,
-  "securityTickerMappedCount": 11732
+  "securityTickerMappedCount": 11708
 }
