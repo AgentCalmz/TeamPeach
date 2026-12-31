@@ -1,15 +1,69 @@
 {
   "schemaVersion": 1,
   "source": "SEC EDGAR",
-  "updatedAt": "2026-12-31T11:58:27Z",
+  "updatedAt": "2026-12-31T19:44:08Z",
   "warnings": [],
   "counts": {
     "investors": 2500,
-    "insiderFilings": 424,
+    "insiderFilings": 469,
     "ownershipFilings": 0,
-    "institutionalFilings": 43
+    "institutionalFilings": 45
   },
   "investors": [
+    {
+      "cik": "1234074",
+      "name": "SPRUCEGROVE INVESTMENT MANAGEMENT LTD",
+      "portfolios": [
+        {
+          "accession": "0001193125-26-515837",
+          "form": "13F-HR",
+          "filedAt": "2026-12-31",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/1234074-000119312526515837.json",
+          "portfolioValueUsd": 0,
+          "holdingsCount": 1,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1234074/000119312526515837/0001193125-26-515837-index.htm"
+        },
+        {
+          "accession": "0001193125-26-459728",
+          "form": "13F-HR",
+          "filedAt": "2026-11-13",
+          "reportPeriod": "2026-09-30",
+          "portfolioPath": "portfolios/1234074-000119312526459728.json",
+          "portfolioValueUsd": 428493587,
+          "holdingsCount": 41,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1234074/000119312526459728/0001193125-26-459728-index.htm"
+        }
+      ],
+      "latestForm": "13F-HR",
+      "latestFiledAt": "2026-12-31",
+      "latestReportPeriod": null,
+      "portfolioValueUsd": 0,
+      "holdingsCount": 1,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1234074/000119312526515837/0001193125-26-515837-index.htm"
+    },
+    {
+      "cik": "1848237",
+      "name": "SkyView Investment Advisors, LLC",
+      "portfolios": [
+        {
+          "accession": "0001848237-26-000014",
+          "form": "13F-HR",
+          "filedAt": "2026-12-31",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/1848237-000184823726000014.json",
+          "portfolioValueUsd": 421595,
+          "holdingsCount": 32,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1848237/000184823726000014/0001848237-26-000014-index.htm"
+        }
+      ],
+      "latestForm": "13F-HR",
+      "latestFiledAt": "2026-12-31",
+      "latestReportPeriod": null,
+      "portfolioValueUsd": 421595,
+      "holdingsCount": 32,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1848237/000184823726000014/0001848237-26-000014-index.htm"
+    },
     {
       "cik": "949853",
       "name": "P.A.W. CAPITAL CORP",
@@ -52943,28 +52997,6 @@
       "filingUrl": "https://www.sec.gov/Archives/edgar/data/1802080/000142050626002614/0001420506-26-002614-index.htm"
     },
     {
-      "cik": "1234074",
-      "name": "SPRUCEGROVE INVESTMENT MANAGEMENT LTD",
-      "portfolios": [
-        {
-          "accession": "0001193125-26-459728",
-          "form": "13F-HR",
-          "filedAt": "2026-11-13",
-          "reportPeriod": "2026-09-30",
-          "portfolioPath": "portfolios/1234074-000119312526459728.json",
-          "portfolioValueUsd": 428493587,
-          "holdingsCount": 41,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1234074/000119312526459728/0001193125-26-459728-index.htm"
-        }
-      ],
-      "latestForm": "13F-HR",
-      "latestFiledAt": "2026-11-13",
-      "latestReportPeriod": "2026-09-30",
-      "portfolioValueUsd": 428493587,
-      "holdingsCount": 41,
-      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1234074/000119312526459728/0001193125-26-459728-index.htm"
-    },
-    {
       "cik": "2088236",
       "name": "Basepoint Wealth LLC",
       "portfolios": [
@@ -55097,28 +55129,6 @@
       "portfolioValueUsd": 135368981,
       "holdingsCount": 42,
       "filingUrl": "https://www.sec.gov/Archives/edgar/data/1600202/000117266126004980/0001172661-26-004980-index.htm"
-    },
-    {
-      "cik": "1803673",
-      "name": "PAX Financial Group, LLC",
-      "portfolios": [
-        {
-          "accession": "0001104659-26-126675",
-          "form": "13F-HR",
-          "filedAt": "2026-11-13",
-          "reportPeriod": "2026-09-30",
-          "portfolioPath": "portfolios/1803673-000110465926126675.json",
-          "portfolioValueUsd": 687436748,
-          "holdingsCount": 203,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/1803673/000110465926126675/0001104659-26-126675-index.htm"
-        }
-      ],
-      "latestForm": "13F-HR",
-      "latestFiledAt": "2026-11-13",
-      "latestReportPeriod": "2026-09-30",
-      "portfolioValueUsd": 687436748,
-      "holdingsCount": 203,
-      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1803673/000110465926126675/0001104659-26-126675-index.htm"
     }
   ],
   "activities": [
@@ -55269,6 +55279,1656 @@
       "symbol": "NEXN",
       "ownerName": "Johnson Chancelee Roth",
       "ownerCik": "0002153879"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Van Deman Eric Matthew",
+      "filerName": "Van Deman Eric Matthew",
+      "cik": "2102403",
+      "accession": "0001628280-26-081553",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2102403/000162828026081553/0001628280-26-081553-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-29",
+          "shares": 2082.0,
+          "price": 9.99,
+          "valueUsd": 20799.18,
+          "sharesAfter": 2904.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "HALLADOR ENERGY CO",
+      "symbol": "HRNG",
+      "ownerName": "Van Deman Eric Matthew",
+      "ownerCik": "0002102403"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "ZOOZ Strategy Ltd.",
+      "filerName": "ZOOZ Strategy Ltd.",
+      "cik": "1992818",
+      "accession": "0001493152-26-059012",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1992818/000149315226059012/0001493152-26-059012-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-09",
+          "shares": 38824.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 81133.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "ZOOZ Strategy Ltd.",
+      "symbol": "ZOOZ",
+      "ownerName": "THOMSON TODD S",
+      "ownerCik": "0001225707"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Cunningham Alex H.",
+      "filerName": "Cunningham Alex H.",
+      "cik": "2013098",
+      "accession": "0001683168-26-009847",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2013098/000168316826009847/0001683168-26-009847-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-30",
+          "shares": 556528.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 3357702.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Cardiff Lexington Corp",
+      "symbol": "CDIX",
+      "ownerName": "Cunningham Alex H.",
+      "ownerCik": "0002013098"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Brier Jack H.",
+      "filerName": "Brier Jack H.",
+      "cik": "1679388",
+      "accession": "0001437749-26-040969",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1679388/000143774926040969/0001437749-26-040969-index.htm",
+      "transactions": [
+        {
+          "security": "Restricted Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-21",
+          "shares": 28154.0,
+          "price": 1.0,
+          "valueUsd": 28154.0,
+          "sharesAfter": 595954.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "US Alliance Corp",
+      "symbol": "USAC",
+      "ownerName": "Brier Jack H.",
+      "ownerCik": "0001679388"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Loftus Brian P",
+      "filerName": "Loftus Brian P",
+      "cik": "1809659",
+      "accession": "0000912593-26-000299",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1809659/000091259326000299/0000912593-26-000299-index.htm",
+      "transactions": [
+        {
+          "security": "COMMON STOCK, $0.01 PAR VALUE",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-30",
+          "shares": 229.0,
+          "price": 121.24,
+          "valueUsd": 27763.96,
+          "sharesAfter": 15053.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "SUN COMMUNITIES INC",
+      "symbol": "SUI",
+      "ownerName": "Loftus Brian P",
+      "ownerCik": "0001809659"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Panagiotidis Petros Panagiotis",
+      "filerName": "Panagiotidis Petros Panagiotis",
+      "cik": "2118775",
+      "accession": "0001140361-26-050007",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2118775/000114036126050007/0001140361-26-050007-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock, par value $0.001 per share",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 600000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TORO CORP.",
+      "symbol": "TORO",
+      "ownerName": "Panagiotidis Petros Panagiotis",
+      "ownerCik": "0002118775"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Finn Mark Steven",
+      "filerName": "Finn Mark Steven",
+      "cik": "2064118",
+      "accession": "0002064118-26-000006",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2064118/000206411826000006/0002064118-26-000006-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-31",
+          "shares": 500.0,
+          "price": 27.25,
+          "valueUsd": 13625.0,
+          "sharesAfter": 24287.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 500.0,
+          "price": 27.59,
+          "valueUsd": 13795.0,
+          "sharesAfter": 23787.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "BARRETT BUSINESS SERVICES INC",
+      "symbol": "BBSI",
+      "ownerName": "Finn Mark Steven",
+      "ownerCik": "0002064118"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Anderson Craig A.",
+      "filerName": "Anderson Craig A.",
+      "cik": "2026313",
+      "accession": "0001822993-26-000215",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2026313/000182299326000215/0001822993-26-000215-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-30",
+          "shares": 20.24,
+          "price": 111.86,
+          "valueUsd": 2264.05,
+          "sharesAfter": 8247.64,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-30",
+          "shares": 116.33,
+          "price": 111.86,
+          "valueUsd": 13012.67,
+          "sharesAfter": 8131.31,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-30",
+          "shares": 143.61,
+          "price": 111.86,
+          "valueUsd": 16064.21,
+          "sharesAfter": 7987.7,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Share Units",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-30",
+          "shares": 66.59,
+          "price": 111.86,
+          "valueUsd": 7448.76,
+          "sharesAfter": 1583.85,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Jackson Financial Inc.",
+      "symbol": "JXN",
+      "ownerName": "Anderson Craig A.",
+      "ownerCik": "0002026313"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Carmel Sharon",
+      "filerName": "Carmel Sharon",
+      "cik": "1981861",
+      "accession": "0001213900-26-134426",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1981861/000121390026134426/0001213900-26-134426-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 25000.0,
+          "price": 0.7,
+          "valueUsd": 17500.0,
+          "sharesAfter": 3700840.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Beamr Imaging Ltd.",
+      "symbol": "BMR",
+      "ownerName": "Carmel Sharon",
+      "ownerCik": "0001981861"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "JANEY GREGORY S",
+      "filerName": "JANEY GREGORY S",
+      "cik": "1796389",
+      "accession": "0001628280-26-081547",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1796389/000162828026081547/0001628280-26-081547-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 615.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 5510.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 205.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 205.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 205.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 205.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-23",
+          "shares": 205.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 205.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "TORO CO",
+      "symbol": "TTC",
+      "ownerName": "JANEY GREGORY S",
+      "ownerCik": "0001796389"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Smith Maurice S",
+      "filerName": "Smith Maurice S",
+      "cik": "1841752",
+      "accession": "0001841752-26-000038",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1841752/000184175226000038/0001841752-26-000038-index.htm",
+      "transactions": [
+        {
+          "security": "Stock Equivalent Units",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 1447.034,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 17457.171,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "HALLIBURTON CO",
+      "symbol": "HAL",
+      "ownerName": "Smith Maurice S",
+      "ownerCik": "0001841752"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "O'Reilly Timothy M",
+      "filerName": "O'Reilly Timothy M",
+      "cik": "1676421",
+      "accession": "0001676421-26-000011",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1676421/000167642126000011/0001676421-26-000011-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 4175.0,
+          "price": 8.037,
+          "valueUsd": 33554.48,
+          "sharesAfter": 4175.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Invesco Municipal Opportunity Trust",
+      "symbol": "VMO",
+      "ownerName": "O'Reilly Timothy M",
+      "ownerCik": "0001676421"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Gordon Craig D",
+      "filerName": "Gordon Craig D",
+      "cik": "2103811",
+      "accession": "0000919574-26-008665",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2103811/000091957426008665/0000919574-26-008665-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock, par value $0.001 per share",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-29",
+          "shares": 95000.0,
+          "price": 2.0969,
+          "valueUsd": 199205.5,
+          "sharesAfter": 15911514.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Pyxis Oncology, Inc.",
+      "symbol": "PYXS",
+      "ownerName": "GordonMD Global Investments LP, GordonMD Long Biased Master Fund LP, GordonMD Long Biased GP LLC, Gordon Craig D",
+      "ownerCik": "0002039349,0002103789,0002103778,0002103811"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Jackson Stephon A.",
+      "filerName": "Jackson Stephon A.",
+      "cik": "1840036",
+      "accession": "0001840036-26-000005",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1840036/000184003626000005/0001840036-26-000005-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-29",
+          "shares": 21284.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 63940.8864,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-29",
+          "shares": 21284.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 21284.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "Jackson Stephon A.",
+      "ownerCik": "0001840036"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "DULUTH HOLDINGS INC.",
+      "filerName": "DULUTH HOLDINGS INC.",
+      "cik": "1649744",
+      "accession": "0000892712-26-000409",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1649744/000089271226000409/0000892712-26-000409-index.htm",
+      "transactions": [
+        {
+          "security": "Class B Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-29",
+          "shares": 10000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2255225.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "DULUTH HOLDINGS INC.",
+      "symbol": "DLTH",
+      "ownerName": "PUGLIESE STEPHANIE L.",
+      "ownerCik": "0001649740"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Jones Jack W.",
+      "filerName": "Jones Jack W.",
+      "cik": "1928835",
+      "accession": "0001928835-26-000003",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1928835/000192883526000003/0001928835-26-000003-index.htm",
+      "transactions": [
+        {
+          "security": "First Keystone Corporation common stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-31",
+          "shares": 500.0,
+          "price": 18.78,
+          "valueUsd": 9390.0,
+          "sharesAfter": 2100.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "FIRST KEYSTONE CORP",
+      "symbol": "FKYS",
+      "ownerName": "Jones Jack W.",
+      "ownerCik": "0001928835"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Pak Yeong Gwon",
+      "filerName": "Pak Yeong Gwon",
+      "cik": "2050921",
+      "accession": "0002050921-26-000002",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2050921/000205092126000002/0002050921-26-000002-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-30",
+          "shares": 1283.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 2153.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-30",
+          "shares": 414.0,
+          "price": 13.45,
+          "valueUsd": 5568.3,
+          "sharesAfter": 1739.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Unit",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-30",
+          "shares": 1283.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 3848.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "OP Bancorp",
+      "symbol": "OPBK",
+      "ownerName": "Pak Yeong Gwon",
+      "ownerCik": "0002050921"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "ZOOZ Strategy Ltd.",
+      "filerName": "ZOOZ Strategy Ltd.",
+      "cik": "1992818",
+      "accession": "0001493152-26-058986",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1992818/000149315226058986/0001493152-26-058986-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-09",
+          "shares": 38824.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 81133.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "ZOOZ Strategy Ltd.",
+      "symbol": "ZOOZ",
+      "ownerName": "GROSSMAN JONAS",
+      "ownerCik": "0001423905"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "ZOOZ Strategy Ltd.",
+      "filerName": "ZOOZ Strategy Ltd.",
+      "cik": "1992818",
+      "accession": "0001493152-26-058985",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1992818/000149315226058985/0001493152-26-058985-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-09",
+          "shares": 38824.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 81133.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "ZOOZ Strategy Ltd.",
+      "symbol": "ZOOZ",
+      "ownerName": "Zhao Ying Christine",
+      "ownerCik": "0001830101"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "SCHULMAN DANIEL H",
+      "filerName": "SCHULMAN DANIEL H",
+      "cik": "1215315",
+      "accession": "0001215315-26-000056",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1215315/000121531526000056/0001215315-26-000056-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock (unitized)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 182.037,
+          "price": 14.62,
+          "valueUsd": 2661.38,
+          "sharesAfter": 11142.426,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "VERIZON COMMUNICATIONS INC",
+      "symbol": "VZ",
+      "ownerName": "SCHULMAN DANIEL H",
+      "ownerCik": "0001215315"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Russo Joseph J.",
+      "filerName": "Russo Joseph J.",
+      "cik": "1968243",
+      "accession": "0001968243-26-000064",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1968243/000196824326000064/0001968243-26-000064-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock (unitized)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 75.498,
+          "price": 14.62,
+          "valueUsd": 1103.78,
+          "sharesAfter": 86930.429,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "VERIZON COMMUNICATIONS INC",
+      "symbol": "VZ",
+      "ownerName": "Russo Joseph J.",
+      "ownerCik": "0001968243"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Stillwell Mary-Lee",
+      "filerName": "Stillwell Mary-Lee",
+      "cik": "1750052",
+      "accession": "0001750052-26-000062",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1750052/000175005226000062/0001750052-26-000062-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock (unitized)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 39.985,
+          "price": 14.62,
+          "valueUsd": 584.58,
+          "sharesAfter": 17759.124,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "VERIZON COMMUNICATIONS INC",
+      "symbol": "VZ",
+      "ownerName": "Stillwell Mary-Lee",
+      "ownerCik": "0001750052"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Skiadas Anthony T",
+      "filerName": "Skiadas Anthony T",
+      "cik": "1578926",
+      "accession": "0001578926-26-000060",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1578926/000157892626000060/0001578926-26-000060-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock (unitized)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 118.902,
+          "price": 14.62,
+          "valueUsd": 1738.35,
+          "sharesAfter": 150436.114,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "VERIZON COMMUNICATIONS INC",
+      "symbol": "VZ",
+      "ownerName": "Skiadas Anthony T",
+      "ownerCik": "0001578926"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Villanueva Rodriguez Alfonso",
+      "filerName": "Villanueva Rodriguez Alfonso",
+      "cik": "2111103",
+      "accession": "0002111103-26-000053",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2111103/000211110326000053/0002111103-26-000053-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock (unitized)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 118.902,
+          "price": 14.62,
+          "valueUsd": 1738.35,
+          "sharesAfter": 8489.972,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "VERIZON COMMUNICATIONS INC",
+      "symbol": "VZ",
+      "ownerName": "Villanueva Rodriguez Alfonso",
+      "ownerCik": "0002111103"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "JWJ BES, LLC",
+      "filerName": "JWJ BES, LLC",
+      "cik": "2033484",
+      "accession": "0001750240-26-000007",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2033484/000175024026000007/0001750240-26-000007-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-30",
+          "shares": 491159.0,
+          "price": 10.18,
+          "valueUsd": 4999998.62,
+          "sharesAfter": 208637918.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 491159.0,
+          "price": 10.18,
+          "valueUsd": 4999998.62,
+          "sharesAfter": 209129077.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-29",
+          "shares": 245098.0,
+          "price": 10.2,
+          "valueUsd": 2499999.6,
+          "sharesAfter": 208883979.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-29",
+          "shares": 245098.0,
+          "price": 10.2,
+          "valueUsd": 2499999.6,
+          "sharesAfter": 209129077.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "COMSTOCK RESOURCES INC",
+      "symbol": "CRK",
+      "ownerName": "Arkoma Drilling, L.P., Blue Star Exploration Corp, Jones Jerral W., JWJ BES, LLC, Williston Drilling, L.P.",
+      "ownerCik": "0001750173,0001750241,0001750178,0002033484,0001750240"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Venkatesh Vandana",
+      "filerName": "Venkatesh Vandana",
+      "cik": "1950027",
+      "accession": "0001950027-26-000063",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1950027/000195002726000063/0001950027-26-000063-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock (unitized)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 87.335,
+          "price": 14.62,
+          "valueUsd": 1276.84,
+          "sharesAfter": 59683.256,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "VERIZON COMMUNICATIONS INC",
+      "symbol": "VZ",
+      "ownerName": "Venkatesh Vandana",
+      "ownerCik": "0001950027"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Malady Kyle",
+      "filerName": "Malady Kyle",
+      "cik": "1760581",
+      "accession": "0001760581-26-000093",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1760581/000176058126000093/0001760581-26-000093-index.htm",
+      "transactions": [
+        {
+          "security": "Phantom Stock (unitized)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 118.902,
+          "price": 14.62,
+          "valueUsd": 1738.35,
+          "sharesAfter": 432020.134,
+          "ownership": "I",
+          "derivative": true
+        }
+      ],
+      "issuerName": "VERIZON COMMUNICATIONS INC",
+      "symbol": "VZ",
+      "ownerName": "Malady Kyle",
+      "ownerCik": "0001760581"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Mash Beta Ltd",
+      "filerName": "Mash Beta Ltd",
+      "cik": "2167960",
+      "accession": "0001193125-26-515935",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2167960/000119312526515935/0001193125-26-515935-index.htm",
+      "transactions": [
+        {
+          "security": "Call Option (obligation to sell)",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 52251.0,
+          "price": 0.6,
+          "valueUsd": 31350.6,
+          "sharesAfter": 82406.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Call Option (obligation to sell)",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 245.0,
+          "price": 0.63,
+          "valueUsd": 154.35,
+          "sharesAfter": 82406.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Call Option (obligation to sell)",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 258.0,
+          "price": 0.64,
+          "valueUsd": 165.12,
+          "sharesAfter": 82406.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Call Option (obligation to sell)",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 96.0,
+          "price": 0.67,
+          "valueUsd": 64.32,
+          "sharesAfter": 82406.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Call Option (obligation to sell)",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 532.0,
+          "price": 0.68,
+          "valueUsd": 361.76,
+          "sharesAfter": 82406.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Call Option (obligation to sell)",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 1.0,
+          "price": 0.61,
+          "valueUsd": 0.61,
+          "sharesAfter": 82406.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Call Option (obligation to sell)",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 29023.0,
+          "price": 0.6,
+          "valueUsd": 17413.8,
+          "sharesAfter": 82406.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Under Armour, Inc.",
+      "symbol": "UAA",
+      "ownerName": "Frasers Group plc, Mash Holdings Topco Ltd, Mash Holdings Ltd, Mash Beta Ltd, Ashley Michael",
+      "ownerCik": "0002034067,0002167619,0002167657,0002167960,0002162730"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Zafrani Eden",
+      "filerName": "Zafrani Eden",
+      "cik": "2081573",
+      "accession": "0001976408-26-001091",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2081573/000197640826001091/0001976408-26-001091-index.htm",
+      "transactions": [
+        {
+          "security": "Ordinary Shares",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-30",
+          "shares": 120.0,
+          "price": 51.37,
+          "valueUsd": 6164.4,
+          "sharesAfter": 14549.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Nayax Ltd.",
+      "symbol": "NYAX",
+      "ownerName": "Zafrani Eden",
+      "ownerCik": "0002081573"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Huang Andong",
+      "filerName": "Huang Andong",
+      "cik": "1815678",
+      "accession": "0001649989-26-000018",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1815678/000164998926000018/0001649989-26-000018-index.htm",
+      "transactions": [
+        {
+          "security": "Stock Option (Right to Buy)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 62500.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 62500.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Outlook Therapeutics, Inc.",
+      "symbol": "OTLK",
+      "ownerName": "Huang Andong",
+      "ownerCik": "0001815678"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "HSIEH CHUNG HAN",
+      "filerName": "HSIEH CHUNG HAN",
+      "cik": "2114106",
+      "accession": "0002114106-26-000004",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2114106/000211410626000004/0002114106-26-000004-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Shares",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 1000.0,
+          "price": 0.5455,
+          "valueUsd": 545.5,
+          "sharesAfter": 201000.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "OBOOK HOLDINGS INC.",
+      "symbol": "OWLS",
+      "ownerName": "HSIEH CHUNG HAN",
+      "ownerCik": "0002114106"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "WILSON ALAN D",
+      "filerName": "WILSON ALAN D",
+      "cik": "1216704",
+      "accession": "0001216704-26-000006",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1216704/000121670426000006/0001216704-26-000006-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 659.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 43580.4405,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 583.1717,
+          "price": 94.38,
+          "valueUsd": 55039.75,
+          "sharesAfter": 42921.4405,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "WILSON ALAN D",
+      "ownerCik": "0001216704"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "WIJNBERG SANDRA S",
+      "filerName": "WIJNBERG SANDRA S",
+      "cik": "1194455",
+      "accession": "0001194455-26-000017",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1194455/000119445526000017/0001194455-26-000017-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 183.5303,
+          "price": 94.38,
+          "valueUsd": 17321.59,
+          "sharesAfter": 32370.827,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "WIJNBERG SANDRA S",
+      "ownerCik": "0001194455"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Verma Richard R.",
+      "filerName": "Verma Richard R.",
+      "cik": "1737206",
+      "accession": "0001737206-26-000009",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1737206/000173720626000009/0001737206-26-000009-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 68.1967,
+          "price": 94.38,
+          "valueUsd": 6436.4,
+          "sharesAfter": 5019.2749,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "Verma Richard R.",
+      "ownerCik": "0001737206"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "MacLellan Robert F.",
+      "filerName": "MacLellan Robert F.",
+      "cik": "1498935",
+      "accession": "0001498935-26-000008",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1498935/000149893526000008/0001498935-26-000008-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 929.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 61504.0412,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 238.1935,
+          "price": 94.38,
+          "valueUsd": 22480.7,
+          "sharesAfter": 60575.0412,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "MacLellan Robert F.",
+      "ownerCik": "0001498935"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "STEVENS ROBERT J",
+      "filerName": "STEVENS ROBERT J",
+      "cik": "1184258",
+      "accession": "0001184258-26-000006",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1184258/000118425826000006/0001184258-26-000006-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 648.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 26560.4568,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 352.0714,
+          "price": 94.38,
+          "valueUsd": 33228.5,
+          "sharesAfter": 25912.4568,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "STEVENS ROBERT J",
+      "ownerCik": "0001184258"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Smith Cynthia F",
+      "filerName": "Smith Cynthia F",
+      "cik": "1988737",
+      "accession": "0001988737-26-000006",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1988737/000198873726000006/0001988737-26-000006-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 86.7476,
+          "price": 94.38,
+          "valueUsd": 8187.24,
+          "sharesAfter": 8862.6236,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "Smith Cynthia F",
+      "ownerCik": "0001988737"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Golston Allan C.",
+      "filerName": "Golston Allan C.",
+      "cik": "1509370",
+      "accession": "0001509370-26-000010",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1509370/000150937026000010/0001509370-26-000010-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 68.1967,
+          "price": 94.38,
+          "valueUsd": 6436.4,
+          "sharesAfter": 5019.2749,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "Golston Allan C.",
+      "ownerCik": "0001509370"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "DUBLON DINA",
+      "filerName": "DUBLON DINA",
+      "cik": "1160193",
+      "accession": "0001160193-26-000006",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1160193/000116019326000006/0001160193-26-000006-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 135.0375,
+          "price": 94.38,
+          "valueUsd": 12744.84,
+          "sharesAfter": 15788.7614,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "DUBLON DINA",
+      "ownerCik": "0001160193"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "DONNELLY WILLIAM P",
+      "filerName": "DONNELLY WILLIAM P",
+      "cik": "1207928",
+      "accession": "0001207928-26-000013",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1207928/000120792826000013/0001207928-26-000013-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 756.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 14287.5902,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 183.8531,
+          "price": 94.28,
+          "valueUsd": 17333.67,
+          "sharesAfter": 13531.5902,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PRICE T ROWE GROUP INC",
+      "symbol": "TROW",
+      "ownerName": "DONNELLY WILLIAM P",
+      "ownerCik": "0001207928"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Jones Chauncey Tallaferro",
+      "filerName": "Jones Chauncey Tallaferro",
+      "cik": "2022405",
+      "accession": "0001493152-26-058979",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2022405/000149315226058979/0001493152-26-058979-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-15",
+          "shares": 150000.0,
+          "price": 0.1,
+          "valueUsd": 15000.0,
+          "sharesAfter": 1150000.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Stock Option (right to buy)",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-10",
+          "shares": 666667.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 666667.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Common Stock Option",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-01-15",
+          "shares": 250000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 250000.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "American Picture House Corp",
+      "symbol": "APHP",
+      "ownerName": "Jones Chauncey Tallaferro",
+      "ownerCik": "0002022405"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Guerrero Paula L",
+      "filerName": "Guerrero Paula L",
+      "cik": "2051485",
+      "accession": "0002051485-26-000010",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2051485/000205148526000010/0002051485-26-000010-index.htm",
+      "transactions": [
+        {
+          "security": "Citizens, Inc. Class A Common Stock",
+          "code": "L",
+          "action": "Reported transaction",
+          "date": "2026-11-27",
+          "shares": 312.933,
+          "price": 3.17,
+          "valueUsd": 992.0,
+          "sharesAfter": 21315.2941,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Citizens, Inc. Class A Common Stock",
+          "code": "L",
+          "action": "Reported transaction",
+          "date": "2026-10-30",
+          "shares": 266.4876,
+          "price": 3.72,
+          "valueUsd": 991.33,
+          "sharesAfter": 21002.3611,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Citizens, Inc. Class A Common Stock",
+          "code": "L",
+          "action": "Reported transaction",
+          "date": "2026-10-05",
+          "shares": 276.304,
+          "price": 3.59,
+          "valueUsd": 991.93,
+          "sharesAfter": 20735.8735,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Citizens, Inc. Class A Common Stock",
+          "code": "L",
+          "action": "Reported transaction",
+          "date": "2026-08-28",
+          "shares": 255.5181,
+          "price": 3.88,
+          "valueUsd": 991.41,
+          "sharesAfter": 20459.5695,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "CITIZENS, INC.",
+      "symbol": "CIA",
+      "ownerName": "Guerrero Paula L",
+      "ownerCik": "0002051485"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Liu Chang",
+      "filerName": "Liu Chang",
+      "cik": "1843196",
+      "accession": "0001193125-26-515831",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1843196/000119312526515831/0001193125-26-515831-index.htm",
+      "transactions": [
+        {
+          "security": "American depositary shares",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 3847.0,
+          "price": 2.1067,
+          "valueUsd": 8104.47,
+          "sharesAfter": 131665.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "American depositary shares",
+          "code": "L",
+          "action": "Reported transaction",
+          "date": "2026-12-29",
+          "shares": 1212.0,
+          "price": 2.2086,
+          "valueUsd": 2676.82,
+          "sharesAfter": 127818.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "17 Education & Technology Group Inc.",
+      "symbol": "YQ",
+      "ownerName": "Liu Chang",
+      "ownerCik": "0001843196"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Brooks Judson Ryan",
+      "filerName": "Brooks Judson Ryan",
+      "cik": "1761609",
+      "accession": "0001628280-26-081531",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1761609/000162828026081531/0001628280-26-081531-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-30",
+          "shares": 1000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 26475.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Construction Partners, Inc.",
+      "symbol": "ROAD",
+      "ownerName": "Brooks Judson Ryan",
+      "ownerCik": "0001761609"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Pooler Joseph W. Jr.",
+      "filerName": "Pooler Joseph W. Jr.",
+      "cik": "1478247",
+      "accession": "0001104659-26-141856",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1478247/000110465926141856/0001104659-26-141856-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock, par value $0.01 per share",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-31",
+          "shares": 16000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 77001.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Cohen & Company, LLC LTIP Units",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-31",
+          "shares": 160000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Cohen & Co Inc.",
+      "symbol": "COHN",
+      "ownerName": "Pooler Joseph W. Jr.",
+      "ownerCik": "0001478247"
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "SPRUCEGROVE INVESTMENT MANAGEMENT LTD",
+      "filerName": "SPRUCEGROVE INVESTMENT MANAGEMENT LTD",
+      "cik": "1234074",
+      "accession": "0001193125-26-515837",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1234074/000119312526515837/0001193125-26-515837-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/1234074-000119312526515837.json",
+      "holdingsCount": 1,
+      "portfolioValueUsd": 0,
+      "reportPeriod": null
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR",
+      "company": "SkyView Investment Advisors, LLC",
+      "filerName": "SkyView Investment Advisors, LLC",
+      "cik": "1848237",
+      "accession": "0001848237-26-000014",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1848237/000184823726000014/0001848237-26-000014-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/1848237-000184823726000014.json",
+      "holdingsCount": 32,
+      "portfolioValueUsd": 421595,
+      "reportPeriod": null
     },
     {
       "kind": "insider",
@@ -75117,8 +76777,8 @@
   "bulk13fManagerLimit": 2500,
   "bulk13fValueUnitVersion": 2,
   "securityIndexVersion": 2,
-  "securityIndexBuiltAt": "2026-12-31T11:58:26Z",
-  "securityCount": 23849,
+  "securityIndexBuiltAt": "2026-12-31T19:44:08Z",
+  "securityCount": 23848,
   "securityPortfolioCount": 2500,
   "securityTickerMappedCount": 11708
 }
