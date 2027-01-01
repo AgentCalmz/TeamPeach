@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "source": "SEC EDGAR",
-  "updatedAt": "2026-12-31T19:44:08Z",
+  "updatedAt": "2027-01-01T00:58:21Z",
   "warnings": [],
   "counts": {
     "investors": 2500,
-    "insiderFilings": 469,
+    "insiderFilings": 519,
     "ownershipFilings": 0,
-    "institutionalFilings": 45
+    "institutionalFilings": 46
   },
   "investors": [
     {
@@ -69,6 +69,16 @@
       "name": "P.A.W. CAPITAL CORP",
       "portfolios": [
         {
+          "accession": "0000949853-26-000022",
+          "form": "13F-HR/A",
+          "filedAt": "2026-12-31",
+          "reportPeriod": null,
+          "portfolioPath": "portfolios/949853-000094985326000022.json",
+          "portfolioValueUsd": 288362987,
+          "holdingsCount": 76,
+          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000022/0000949853-26-000022-index.htm"
+        },
+        {
           "accession": "0000949853-26-000021",
           "form": "13F-HR/A",
           "filedAt": "2026-12-30",
@@ -87,24 +97,14 @@
           "portfolioValueUsd": 296753507000,
           "holdingsCount": 76,
           "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000020/0000949853-26-000020-index.htm"
-        },
-        {
-          "accession": "0000949853-26-000019",
-          "form": "13F-HR/A",
-          "filedAt": "2026-12-23",
-          "reportPeriod": null,
-          "portfolioPath": "portfolios/949853-000094985326000019.json",
-          "portfolioValueUsd": 59416960000,
-          "holdingsCount": 21,
-          "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000019/0000949853-26-000019-index.htm"
         }
       ],
       "latestForm": "13F-HR/A",
-      "latestFiledAt": "2026-12-30",
+      "latestFiledAt": "2026-12-31",
       "latestReportPeriod": null,
-      "portfolioValueUsd": 53627079,
-      "holdingsCount": 18,
-      "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000021/0000949853-26-000021-index.htm"
+      "portfolioValueUsd": 288362987,
+      "holdingsCount": 76,
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000022/0000949853-26-000022-index.htm"
     },
     {
       "cik": "1670322",
@@ -56933,6 +56933,2081 @@
     {
       "kind": "insider",
       "form": "4",
+      "company": "von Pentz Markwart",
+      "filerName": "von Pentz Markwart",
+      "cik": "1411741",
+      "accession": "0001411741-26-000002",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1411741/000141174126000002/0001411741-26-000002-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 85727.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 57794.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 85727.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Deferred Stock Units",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 57794.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "MERCER INTERNATIONAL INC.",
+      "symbol": "MERCQ",
+      "ownerName": "von Pentz Markwart",
+      "ownerCik": "0001411741"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Saadi Ryan H.",
+      "filerName": "Saadi Ryan H.",
+      "cik": "2011728",
+      "accession": "0001123292-26-001734",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2011728/000112329226001734/0001123292-26-001734-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-29",
+          "shares": 33184679.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 94480368.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Tevogen Inc.",
+      "symbol": "TVGN",
+      "ownerName": "Saadi Ryan H.",
+      "ownerCik": "0002011728"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Rettig Rainer",
+      "filerName": "Rettig Rainer",
+      "cik": "1804365",
+      "accession": "0001804365-26-000002",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1804365/000180436526000002/0001804365-26-000002-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 88711.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 14315.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 88711.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Cash Settled Deferred Stock Unit",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 14315.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "MERCER INTERNATIONAL INC.",
+      "symbol": "MERCQ",
+      "ownerName": "Rettig Rainer",
+      "ownerCik": "0001804365"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Bastola Nirmal",
+      "filerName": "Bastola Nirmal",
+      "cik": "2172946",
+      "accession": "0001193805-26-001701",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2172946/000119380526001701/0001193805-26-001701-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock, $0.001 par value share",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-28",
+          "shares": 57040.0,
+          "price": 0.3506,
+          "valueUsd": 19998.22,
+          "sharesAfter": 346147.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "SRX Global Inc.",
+      "symbol": "SRXH",
+      "ownerName": "Bastola Nirmal",
+      "ownerCik": "0002172946"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "North Janine",
+      "filerName": "North Janine",
+      "cik": "1848169",
+      "accession": "0001848169-26-000002",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1848169/000184816926000002/0001848169-26-000002-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 136922.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 1658.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 2000.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 126837.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 136922.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Cash Settled Deferred Stock Unit",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 69604.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "MERCER INTERNATIONAL INC.",
+      "symbol": "MERCQ",
+      "ownerName": "North Janine",
+      "ownerCik": "0001848169"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Antero Midstream Corp",
+      "filerName": "Antero Midstream Corp",
+      "cik": "1623925",
+      "accession": "0001104659-26-142066",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1623925/000110465926142066/0001104659-26-142066-index.htm",
+      "transactions": [
+        {
+          "security": "Common stock, par value $0.01 per share",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-31",
+          "shares": 237304.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 1263290.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common stock, par value $0.01 per share",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-31",
+          "shares": 237304.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 237304.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Antero Midstream Corp",
+      "symbol": "AM",
+      "ownerName": "Kennedy Michael N.",
+      "ownerCik": "0001477679"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Kennedy Michael N.",
+      "filerName": "Kennedy Michael N.",
+      "cik": "1477679",
+      "accession": "0001104659-26-142064",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1477679/000110465926142064/0001104659-26-142064-index.htm",
+      "transactions": [
+        {
+          "security": "Common stock, par value $0.01 per share",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-31",
+          "shares": 299311.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 785881.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common stock, par value $0.01 per share",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-31",
+          "shares": 299311.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 299311.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "ANTERO RESOURCES Corp",
+      "symbol": "AR",
+      "ownerName": "Kennedy Michael N.",
+      "ownerCik": "0001477679"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Laberge Alice",
+      "filerName": "Laberge Alice",
+      "cik": "1848174",
+      "accession": "0001848174-26-000004",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1848174/000184817426000004/0001848174-26-000004-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 244795.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 2000.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 233730.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 244795.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Deferred Stock Units",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 10094.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Cash Settled Deferred Stock Unit",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 85400.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "MERCER INTERNATIONAL INC.",
+      "symbol": "MERCQ",
+      "ownerName": "Laberge Alice",
+      "ownerCik": "0001848174"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Aguiar Christopher Michael",
+      "filerName": "Aguiar Christopher Michael",
+      "cik": "2172397",
+      "accession": "0001213900-26-134686",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2172397/000121390026134686/0001213900-26-134686-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "A",
+          "action": "Grant or award",
+          "date": "2026-12-30",
+          "shares": 50000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 50000.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Health In Tech, Inc.",
+      "symbol": "HIT",
+      "ownerName": "Aguiar Christopher Michael",
+      "ownerCik": "0002172397"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "TAN WEN YI",
+      "filerName": "TAN WEN YI",
+      "cik": "2133871",
+      "accession": "0001193125-26-516559",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133871/000119312526516559/0001193125-26-516559-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 43560.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 607040.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "TAN WEN YI",
+      "ownerCik": "0002133871"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "LIAO CHING YU",
+      "filerName": "LIAO CHING YU",
+      "cik": "2133614",
+      "accession": "0001193125-26-516557",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133614/000119312526516557/0001193125-26-516557-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 55440.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 677040.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "LIAO CHING YU",
+      "ownerCik": "0002133614"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "KUO LIN-WU",
+      "filerName": "KUO LIN-WU",
+      "cik": "2133612",
+      "accession": "0001193125-26-516553",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133612/000119312526516553/0001193125-26-516553-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 55440.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 857640.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "KUO LIN-WU",
+      "ownerCik": "0002133612"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Javadi Alireza",
+      "filerName": "Javadi Alireza",
+      "cik": "2123843",
+      "accession": "0001193125-26-516551",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2123843/000119312526516551/0001193125-26-516551-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-28",
+          "shares": 309.0,
+          "price": 0.537,
+          "valueUsd": 165.93,
+          "sharesAfter": 8762.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Rani Therapeutics Holdings, Inc.",
+      "symbol": "RANI",
+      "ownerName": "Javadi Alireza",
+      "ownerCik": "0002123843"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Arcus Biosciences, Inc.",
+      "filerName": "Arcus Biosciences, Inc.",
+      "cik": "1724521",
+      "accession": "0001277503-26-000006",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1724521/000127750326000006/0001277503-26-000006-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "G",
+          "action": "Gift",
+          "date": "2026-12-31",
+          "shares": 505050.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Arcus Biosciences, Inc.",
+      "symbol": "RCUS",
+      "ownerName": "KANEKO YASUNORI",
+      "ownerCik": "0001277503"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "LIN MING-YU",
+      "filerName": "LIN MING-YU",
+      "cik": "2133704",
+      "accession": "0001193125-26-516549",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133704/000119312526516549/0001193125-26-516549-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 59400.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 3483605.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "LIN MING-YU",
+      "ownerCik": "0002133704"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "HSU SHU-FEN",
+      "filerName": "HSU SHU-FEN",
+      "cik": "2133605",
+      "accession": "0001193125-26-516545",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133605/000119312526516545/0001193125-26-516545-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 59400.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 1500680.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "HSU SHU-FEN",
+      "ownerCik": "0002133605"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Imran Talat",
+      "filerName": "Imran Talat",
+      "cik": "1869579",
+      "accession": "0001193125-26-516544",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1869579/000119312526516544/0001193125-26-516544-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "F",
+          "action": "Tax withholding or payment",
+          "date": "2026-12-28",
+          "shares": 7928.0,
+          "price": 0.537,
+          "valueUsd": 4257.34,
+          "sharesAfter": 453880.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Rani Therapeutics Holdings, Inc.",
+      "symbol": "RANI",
+      "ownerName": "Imran Talat",
+      "ownerCik": "0001869579"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "LIU SHIH-WEI",
+      "filerName": "LIU SHIH-WEI",
+      "cik": "2133646",
+      "accession": "0001193125-26-516540",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133646/000119312526516540/0001193125-26-516540-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 59400.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2123680.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "LIU SHIH-WEI",
+      "ownerCik": "0002133646"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "SHEN YING-SHENG",
+      "filerName": "SHEN YING-SHENG",
+      "cik": "2133822",
+      "accession": "0001193125-26-516538",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133822/000119312526516538/0001193125-26-516538-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 59400.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 1253680.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "SHEN YING-SHENG",
+      "ownerCik": "0002133822"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "HU CHE-JEN",
+      "filerName": "HU CHE-JEN",
+      "cik": "2133608",
+      "accession": "0001193125-26-516534",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133608/000119312526516534/0001193125-26-516534-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 59400.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 3154680.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "HU CHE-JEN",
+      "ownerCik": "0002133608"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "HSU SHIH-CHIEH",
+      "filerName": "HSU SHIH-CHIEH",
+      "cik": "2133603",
+      "accession": "0001193125-26-516532",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133603/000119312526516532/0001193125-26-516532-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 69300.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2005780.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "HSU SHIH-CHIEH",
+      "ownerCik": "0002133603"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Sindicich Michael Eric",
+      "filerName": "Sindicich Michael Eric",
+      "cik": "2085077",
+      "accession": "0001628280-26-081631",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2085077/000162828026081631/0001628280-26-081631-index.htm",
+      "transactions": [
+        {
+          "security": "Class A Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 23310.0,
+          "price": 4.29,
+          "valueUsd": 99999.9,
+          "sharesAfter": 550573.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Stock Option (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 23310.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Navan, Inc.",
+      "symbol": "NAVN",
+      "ownerName": "Sindicich Michael Eric",
+      "ownerCik": "0002085077"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CHENG TZYY-MING",
+      "filerName": "CHENG TZYY-MING",
+      "cik": "2133595",
+      "accession": "0001193125-26-516529",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133595/000119312526516529/0001193125-26-516529-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 69300.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2798780.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "CHENG TZYY-MING",
+      "ownerCik": "0002133595"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "TZOU SHIH-FANG",
+      "filerName": "TZOU SHIH-FANG",
+      "cik": "2133596",
+      "accession": "0001193125-26-516526",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133596/000119312526516526/0001193125-26-516526-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 59400.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 1402788.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "TZOU SHIH-FANG",
+      "ownerCik": "0002133596"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Harari Michele",
+      "filerName": "Harari Michele",
+      "cik": "2074161",
+      "accession": "0002074161-26-000007",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2074161/000207416126000007/0002074161-26-000007-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 6.08,
+          "valueUsd": 12299.84,
+          "sharesAfter": 63088.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Unit (RSU)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CapsoVision, Inc",
+      "symbol": "CV",
+      "ownerName": "Harari Michele",
+      "ownerCik": "0002074161"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CHEN MING-TSUNG",
+      "filerName": "CHEN MING-TSUNG",
+      "cik": "2133571",
+      "accession": "0001193125-26-516522",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133571/000119312526516522/0001193125-26-516522-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 47520.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2437140.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "CHEN MING-TSUNG",
+      "ownerCik": "0002133571"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CapsoVision, Inc",
+      "filerName": "CapsoVision, Inc",
+      "cik": "1378325",
+      "accession": "0001307275-26-000009",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1378325/000130727526000009/0001307275-26-000009-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 6.08,
+          "valueUsd": 12299.84,
+          "sharesAfter": 6952.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Unit (RSU)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CapsoVision, Inc",
+      "symbol": "CV",
+      "ownerName": "Tsai Chen Lung",
+      "ownerCik": "0001307275"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CHUANG YU-CHIH",
+      "filerName": "CHUANG YU-CHIH",
+      "cik": "2133601",
+      "accession": "0001193125-26-516519",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133601/000119312526516519/0001193125-26-516519-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 47520.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 1151811.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "CHUANG YU-CHIH",
+      "ownerCik": "0002133601"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Shields David Stanley",
+      "filerName": "Shields David Stanley",
+      "cik": "2140339",
+      "accession": "0002140339-26-000006",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2140339/000214033926000006/0002140339-26-000006-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 1710.0,
+          "price": 6.08,
+          "valueUsd": 10396.8,
+          "sharesAfter": 1710.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Unit (RSU)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 1710.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CapsoVision, Inc",
+      "symbol": "CV",
+      "ownerName": "Shields David Stanley",
+      "ownerCik": "0002140339"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "LIN JEN-TSUNG",
+      "filerName": "LIN JEN-TSUNG",
+      "cik": "2133616",
+      "accession": "0001193125-26-516503",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133616/000119312526516503/0001193125-26-516503-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 47520.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 1172140.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "LIN JEN-TSUNG",
+      "ownerCik": "0002133616"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Clark Kyle",
+      "filerName": "Clark Kyle",
+      "cik": "2090083",
+      "accession": "0001193125-26-516501",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2090083/000119312526516501/0001193125-26-516501-index.htm",
+      "transactions": [
+        {
+          "security": "Class A common stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-31",
+          "shares": 15000.0,
+          "price": 14.6607,
+          "valueUsd": 219910.5,
+          "sharesAfter": 4405936.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Class A common stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-30",
+          "shares": 15000.0,
+          "price": 14.784,
+          "valueUsd": 221760.0,
+          "sharesAfter": 4420936.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Class A common stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 15000.0,
+          "price": 15.2107,
+          "valueUsd": 228160.5,
+          "sharesAfter": 4435936.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "BETA Technologies, Inc.",
+      "symbol": "BETA",
+      "ownerName": "Clark Kyle",
+      "ownerCik": "0002090083"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Bluerock Private Real Estate Fund",
+      "filerName": "Bluerock Private Real Estate Fund",
+      "cik": "1551047",
+      "accession": "0001398344-26-022728",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1551047/000139834426022728/0001398344-26-022728-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares of Beneficial Interest",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-31",
+          "shares": 43000.0,
+          "price": 11.6152,
+          "valueUsd": 499453.6,
+          "sharesAfter": 4935986.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Shares of Beneficial Interest",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 75000.0,
+          "price": 11.8822,
+          "valueUsd": 891165.0,
+          "sharesAfter": 4892986.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Common Shares of Beneficial Interest",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-29",
+          "shares": 75000.0,
+          "price": 11.8591,
+          "valueUsd": 889432.5,
+          "sharesAfter": 4817986.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Bluerock Private Real Estate Fund",
+      "symbol": "BPRE",
+      "ownerName": "KAMFAR RAMIN",
+      "ownerCik": "0001111908"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Liu Chitung",
+      "filerName": "Liu Chitung",
+      "cik": "2120081",
+      "accession": "0001193125-26-516498",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2120081/000119312526516498/0001193125-26-516498-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 83160.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 2639757.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "Liu Chitung",
+      "ownerCik": "0002120081"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CHANG OLIVER",
+      "filerName": "CHANG OLIVER",
+      "cik": "2133550",
+      "accession": "0001193125-26-516496",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133550/000119312526516496/0001193125-26-516496-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 89100.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 4730189.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "CHANG OLIVER",
+      "ownerCik": "0002133550"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Saba Capital Management, L.P.",
+      "filerName": "Saba Capital Management, L.P.",
+      "cik": "1510281",
+      "accession": "0001510281-26-000582",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1510281/000151028126000582/0001510281-26-000582-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 2998.0,
+          "price": 5.56,
+          "valueUsd": 16668.88,
+          "sharesAfter": 8010280.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "BNY MELLON STRATEGIC MUNICIPALS, INC.",
+      "symbol": "LEO",
+      "ownerName": "Saba Capital Management, L.P.",
+      "ownerCik": "0001510281"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "HUNG KUEI-CHUN",
+      "filerName": "HUNG KUEI-CHUN",
+      "cik": "2133611",
+      "accession": "0001193125-26-516493",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133611/000119312526516493/0001193125-26-516493-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 79200.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 3800366.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "HUNG KUEI-CHUN",
+      "ownerCik": "0002133611"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "ROBINS CHAD M",
+      "filerName": "ROBINS CHAD M",
+      "cik": "1780649",
+      "accession": "0001780649-26-000022",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1780649/000178064926000022/0001780649-26-000022-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-31",
+          "shares": 42835.0,
+          "price": 30.88,
+          "valueUsd": 1322744.8,
+          "sharesAfter": 1168612.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-30",
+          "shares": 38732.0,
+          "price": 31.34,
+          "valueUsd": 1213860.88,
+          "sharesAfter": 1211447.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 48122.0,
+          "price": 31.68,
+          "valueUsd": 1524504.96,
+          "sharesAfter": 1250179.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "Adaptive Biotechnologies Corp",
+      "symbol": "ADPT",
+      "ownerName": "ROBINS CHAD M",
+      "ownerCik": "0001780649"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "WU CHUNG-HSIEN",
+      "filerName": "WU CHUNG-HSIEN",
+      "cik": "2133590",
+      "accession": "0001193125-26-516491",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2133590/000119312526516491/0001193125-26-516491-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 79200.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 3606384.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "WU CHUNG-HSIEN",
+      "ownerCik": "0002133590"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Park Han Kyung",
+      "filerName": "Park Han Kyung",
+      "cik": "2027437",
+      "accession": "0001140361-26-050077",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2027437/000114036126050077/0001140361-26-050077-index.htm",
+      "transactions": [
+        {
+          "security": "COMMON STOCK",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-30",
+          "shares": 10000.0,
+          "price": 19.82,
+          "valueUsd": 198200.0,
+          "sharesAfter": 84715.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "PHOTRONICS INC",
+      "symbol": "PLAB",
+      "ownerName": "Park Han Kyung",
+      "ownerCik": "0002027437"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CapsoVision, Inc",
+      "filerName": "CapsoVision, Inc",
+      "cik": "1378325",
+      "accession": "0001235498-26-000007",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1378325/000123549826000007/0001235498-26-000007-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 6.08,
+          "valueUsd": 12299.84,
+          "sharesAfter": 6932.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Unit (RSU)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CapsoVision, Inc",
+      "symbol": "CV",
+      "ownerName": "GOUW JULIA S",
+      "ownerCik": "0001235498"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Hsu Ming-Chih",
+      "filerName": "Hsu Ming-Chih",
+      "cik": "2120083",
+      "accession": "0001193125-26-516489",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2120083/000119312526516489/0001193125-26-516489-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 128700.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 8274520.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "Hsu Ming-Chih",
+      "ownerCik": "0002120083"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Wang Jason Shi",
+      "filerName": "Wang Jason Shi",
+      "cik": "2120078",
+      "accession": "0001193125-26-516487",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2120078/000119312526516487/0001193125-26-516487-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 253440.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 32402000.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "Wang Jason Shi",
+      "ownerCik": "0002120078"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Saba Capital Management, L.P.",
+      "filerName": "Saba Capital Management, L.P.",
+      "cik": "1510281",
+      "accession": "0001510281-26-000581",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1510281/000151028126000581/0001510281-26-000581-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "P",
+          "action": "Open-market purchase",
+          "date": "2026-12-30",
+          "shares": 4246.0,
+          "price": 10.09,
+          "valueUsd": 42842.14,
+          "sharesAfter": 4747976.0,
+          "ownership": "I",
+          "derivative": false
+        }
+      ],
+      "issuerName": "NEW GERMANY FUND INC",
+      "symbol": "GF",
+      "ownerName": "Saba Capital Management, L.P.",
+      "ownerCik": "0001510281"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "King Wen-Herng Henry",
+      "filerName": "King Wen-Herng Henry",
+      "cik": "2074258",
+      "accession": "0002074258-26-000007",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2074258/000207425826000007/0002074258-26-000007-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 6.08,
+          "valueUsd": 12299.84,
+          "sharesAfter": 27642.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Unit (RSU)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CapsoVision, Inc",
+      "symbol": "CV",
+      "ownerName": "King Wen-Herng Henry",
+      "ownerCik": "0002074258"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Hung Chia-Tsung",
+      "filerName": "Hung Chia-Tsung",
+      "cik": "2120082",
+      "accession": "0001193125-26-516484",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2120082/000119312526516484/0001193125-26-516484-index.htm",
+      "transactions": [
+        {
+          "security": "Common Shares",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-08-10",
+          "shares": 253440.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 62988452.0,
+          "ownership": "D",
+          "derivative": false
+        }
+      ],
+      "issuerName": "UNITED MICROELECTRONICS CORP",
+      "symbol": "UMC",
+      "ownerName": "Hung Chia-Tsung",
+      "ownerCik": "0002120082"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "CORRICK THOMAS KEVIN",
+      "filerName": "CORRICK THOMAS KEVIN",
+      "cik": "1607859",
+      "accession": "0001607859-26-000002",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1607859/000160785926000002/0001607859-26-000002-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "D",
+          "action": "Disposition to issuer",
+          "date": "2026-12-30",
+          "shares": 141201.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 141201.0,
+          "price": null,
+          "valueUsd": null,
+          "sharesAfter": 141201.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Deferred Stock Units",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 64323.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "MERCER INTERNATIONAL INC.",
+      "symbol": "MERCQ",
+      "ownerName": "CORRICK THOMAS KEVIN",
+      "ownerCik": "0001607859"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Kuo Hui Ying",
+      "filerName": "Kuo Hui Ying",
+      "cik": "2074262",
+      "accession": "0002074262-26-000007",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2074262/000207426226000007/0002074262-26-000007-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 6.08,
+          "valueUsd": 12299.84,
+          "sharesAfter": 17286.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Restricted Stock Unit (RSU)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-31",
+          "shares": 2023.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "CapsoVision, Inc",
+      "symbol": "CV",
+      "ownerName": "Kuo Hui Ying",
+      "ownerCik": "0002074262"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Revolution Medicines, Inc.",
+      "filerName": "Revolution Medicines, Inc.",
+      "cik": "1628171",
+      "accession": "0001193125-26-516481",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1628171/000119312526516481/0001193125-26-516481-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 85000.0,
+          "price": 0.54,
+          "valueUsd": 45900.0,
+          "sharesAfter": 328445.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 85000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 243445.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 30000.0,
+          "price": 4.73,
+          "valueUsd": 141900.0,
+          "sharesAfter": 273445.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 2600.0,
+          "price": 173.8443,
+          "valueUsd": 451995.18,
+          "sharesAfter": 270845.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 2042.0,
+          "price": 175.1851,
+          "valueUsd": 357727.97,
+          "sharesAfter": 268803.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 7956.0,
+          "price": 176.2167,
+          "valueUsd": 1401980.07,
+          "sharesAfter": 260847.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 6090.0,
+          "price": 177.3315,
+          "valueUsd": 1079948.83,
+          "sharesAfter": 254757.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 6110.0,
+          "price": 178.0042,
+          "valueUsd": 1087605.66,
+          "sharesAfter": 248647.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 1400.0,
+          "price": 179.4307,
+          "valueUsd": 251202.98,
+          "sharesAfter": 247247.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 3102.0,
+          "price": 180.2788,
+          "valueUsd": 559224.84,
+          "sharesAfter": 244145.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 700.0,
+          "price": 181.6071,
+          "valueUsd": 127124.97,
+          "sharesAfter": 243445.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "J",
+          "action": "Other transaction",
+          "date": "2026-12-29",
+          "shares": 85000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 679060.0,
+          "ownership": "I",
+          "derivative": false
+        },
+        {
+          "security": "Stock Option (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 85000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 59493.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Stock Option (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 30000.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 314085.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Revolution Medicines, Inc.",
+      "symbol": "RVMD",
+      "ownerName": "GOLDSMITH MARK A",
+      "ownerCik": "0001246842"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Sandler Alan B.",
+      "filerName": "Sandler Alan B.",
+      "cik": "1835966",
+      "accession": "0001193125-26-516480",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/1835966/000119312526516480/0001193125-26-516480-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 35825.0,
+          "price": 58.84,
+          "valueUsd": 2107943.0,
+          "sharesAfter": 79524.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 9524.0,
+          "price": 173.8248,
+          "valueUsd": 1655507.4,
+          "sharesAfter": 70000.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 6099.0,
+          "price": 174.9593,
+          "valueUsd": 1067076.77,
+          "sharesAfter": 63901.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 7634.0,
+          "price": 175.9066,
+          "valueUsd": 1342870.98,
+          "sharesAfter": 56267.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 7064.0,
+          "price": 176.9199,
+          "valueUsd": 1249762.17,
+          "sharesAfter": 49203.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 3600.0,
+          "price": 177.8456,
+          "valueUsd": 640244.16,
+          "sharesAfter": 45603.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 1100.0,
+          "price": 178.9055,
+          "valueUsd": 196796.05,
+          "sharesAfter": 44503.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 2699.0,
+          "price": 180.2038,
+          "valueUsd": 486370.06,
+          "sharesAfter": 41804.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 401.0,
+          "price": 181.17,
+          "valueUsd": 72649.17,
+          "sharesAfter": 41403.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "S",
+          "action": "Open-market sale",
+          "date": "2026-12-29",
+          "shares": 600.0,
+          "price": 181.7433,
+          "valueUsd": 109045.98,
+          "sharesAfter": 40803.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Stock Option (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-29",
+          "shares": 35825.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 125475.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Revolution Medicines, Inc.",
+      "symbol": "RVMD",
+      "ownerName": "Sandler Alan B.",
+      "ownerCik": "0001835966"
+    },
+    {
+      "kind": "insider",
+      "form": "4",
+      "company": "Ciongoli Gregory Austin",
+      "filerName": "Ciongoli Gregory Austin",
+      "cik": "2023732",
+      "accession": "0001628280-26-081625",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/2023732/000162828026081625/0001628280-26-081625-index.htm",
+      "transactions": [
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-30",
+          "shares": 22337.0,
+          "price": 0.008,
+          "valueUsd": 178.7,
+          "sharesAfter": 22337.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Common Stock",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-30",
+          "shares": 119369.0,
+          "price": 0.008,
+          "valueUsd": 954.95,
+          "sharesAfter": 141706.0,
+          "ownership": "D",
+          "derivative": false
+        },
+        {
+          "security": "Pre-Funded Warrant (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-30",
+          "shares": 22337.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        },
+        {
+          "security": "Pre-Funded Warrant (Right to Buy)",
+          "code": "M",
+          "action": "Option exercise or conversion",
+          "date": "2026-12-30",
+          "shares": 119369.0,
+          "price": 0.0,
+          "valueUsd": 0.0,
+          "sharesAfter": 0.0,
+          "ownership": "D",
+          "derivative": true
+        }
+      ],
+      "issuerName": "Gossamer Bio, Inc.",
+      "symbol": "GOSS",
+      "ownerName": "Ciongoli Gregory Austin",
+      "ownerCik": "0002023732"
+    },
+    {
+      "kind": "institutional",
+      "form": "13F-HR/A",
+      "company": "P.A.W. CAPITAL CORP",
+      "filerName": "P.A.W. CAPITAL CORP",
+      "cik": "949853",
+      "accession": "0000949853-26-000022",
+      "filedAt": "2026-12-31",
+      "filingUrl": "https://www.sec.gov/Archives/edgar/data/949853/000094985326000022/0000949853-26-000022-index.htm",
+      "transactions": [],
+      "portfolioPath": "portfolios/949853-000094985326000022.json",
+      "holdingsCount": 76,
+      "portfolioValueUsd": 288362987,
+      "reportPeriod": null
+    },
+    {
+      "kind": "insider",
+      "form": "4",
       "company": "Dalrymple Robert H",
       "filerName": "Dalrymple Robert H",
       "cik": "1183768",
@@ -76777,8 +78852,8 @@
   "bulk13fManagerLimit": 2500,
   "bulk13fValueUnitVersion": 2,
   "securityIndexVersion": 2,
-  "securityIndexBuiltAt": "2026-12-31T19:44:08Z",
-  "securityCount": 23848,
+  "securityIndexBuiltAt": "2027-01-01T00:58:21Z",
+  "securityCount": 23846,
   "securityPortfolioCount": 2500,
-  "securityTickerMappedCount": 11708
+  "securityTickerMappedCount": 11683
 }
